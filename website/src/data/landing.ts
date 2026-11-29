@@ -3,8 +3,6 @@ import type { SkillCategory, SkillId } from "./skills";
 /** Number of files in chann-mode/skills/chann/playbooks; verify:landing checks it. */
 export const playbookCount = 30;
 
-export const shortInstallCommand = "npx skills add chann/skills";
-
 /** One node per phase of the flow diagram: the category and the two skills shown in it. */
 export const lifecyclePhases: ReadonlyArray<{
   category: SkillCategory;

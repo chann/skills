@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { CopyButton } from "./components/CopyButton";
 import { GitHubMark } from "./components/GitHubMark";
 import { HeadingLink } from "./components/HeadingLink";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
@@ -18,7 +19,7 @@ import { Reveal } from "./components/Reveal";
 import { SkillExplorer } from "./components/SkillExplorer";
 import { Lines, withFlags } from "./components/Text";
 import { TaglineReveal } from "./components/TaglineReveal";
-import { agents } from "./data/agents";
+import { agents, installCommand } from "./data/agents";
 import { SupportAgents } from "./components/SupportAgents";
 import { ThemeToggle } from "./components/ThemeToggle";
 import {
@@ -26,13 +27,13 @@ import {
   lifecyclePhases,
   playbookCount,
   routerGroups,
-  shortInstallCommand,
 } from "./data/landing";
 import { categoryOrder, type SkillId } from "./data/skills";
 import { formatMessage, getContent, getLocalizedSkills } from "./i18n/content";
 import type { Locale, ProductPreviewContent } from "./i18n/types";
 
 const repositoryName = "chann/skills";
+const fullInstallCommand = installCommand();
 const benefitIcons = [Repeat, TerminalWindow, Brain] as const;
 const routerIcons = [Code, Bug, ShieldCheck, RocketLaunch] as const;
 
@@ -208,6 +209,11 @@ export function App({ locale }: AppProps) {
                 {formatMessage(content.hero.primaryAction, { count: skills.length })}
                 <ArrowRight size={17} weight="bold" aria-hidden="true" />
               </a>
+            </div>
+            <div className="install-command hero__install">
+              <span aria-hidden="true">$</span>
+              <code tabIndex={0}>{fullInstallCommand}</code>
+              <CopyButton value={fullInstallCommand} content={content.copy} label={content.install.copyLabel} />
             </div>
             <p className="hero__meta">
               {formatMessage(content.hero.proof, {
@@ -520,7 +526,7 @@ export function App({ locale }: AppProps) {
               <span>{repositoryName}</span>
             </a>
             <p>{content.footer.tagline}</p>
-            <code>{shortInstallCommand}</code>
+            <code>{fullInstallCommand}</code>
           </div>
           <nav aria-label={landing.footer.product}>
             <h3>{landing.footer.product}</h3>

@@ -439,6 +439,11 @@ code {
   margin-top: 34px;
 }
 
+.hero__install {
+  max-width: 100%;
+  text-align: left;
+}
+
 .button {
   display: inline-flex;
   min-height: 48px;
@@ -1831,6 +1836,7 @@ code {
   border-radius: var(--radius-sm);
   color: var(--ink-soft);
   font-size: var(--text-meta);
+  overflow-wrap: anywhere;
 }
 
 .site-footer nav {
