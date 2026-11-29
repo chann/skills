@@ -11,6 +11,6 @@ export const agents = [
   { id: "opencode", name: "OpenCode", directory: sharedDirectory, docs: "https://opencode.ai/docs/skills/" },
 ] as const;
 
-export function installCommand(agentIds: string) {
+export function installCommand(agentIds = "claude-code codex") {
   return `npx skills add chann/skills --skill '*' --agent ${agentIds} --global --yes`;
 }

@@ -54,7 +54,6 @@ export interface InstallContent {
   resultsLabel: string;
   skillResult: string;
   linkResult: string;
-  platformsResult: string;
   exploreAction: string;
   githubAction: string;
   license: string;

@@ -106,7 +106,7 @@
     "title": "対応エージェント",
     "description": "エージェントを選ぶと、グローバルインストール用のコマンドをコピーし、スキルの保存先を確認できます。",
     "directory": "スキルディレクトリ",
-    "all": "対応エージェント8種すべて",
+    "all": "すべてのスキル",
     "docs": "エージェントのドキュメント"
   },
   "faq": {
@@ -136,7 +136,7 @@
       },
       {
         "question": "インストールすると、PCに何が追加されますか？",
-        "answer": "スキルの実体は ~/.agents/skills に保存されます。Claude Code、Antigravity CLI、Grok Build のスキルディレクトリには、その実体へのリンクが作成されます。"
+        "answer": "既定のコマンドは ~/.agents/skills にスキルをインストールし、~/.claude/skills にリンクを作成します。Antigravity CLI や Grok Build を使う場合は、該当するエージェントのインストールコマンドを選んでください。"
       },
       {
         "question": "スキルが勝手にコミットやプッシュをしませんか？",
@@ -159,14 +159,13 @@
   "install": {
     "label": "スキルを入手",
     "title": ["{count}個のスキルを、", "ひとつのコマンドで。"],
-    "description": "このコマンドは、対応する8種類すべてのエージェントにスキルをグローバルインストールします。",
-    "cardTitle": "8種類すべてにインストール",
-    "cardDescription": "各エージェントが同じスキルを共有します。",
-    "copyLabel": "コマンドをコピー",
+    "description": "エージェントをまだインストールしていなくても、すべてのスキルをグローバルにインストールできます。",
+    "cardTitle": "すべてのスキルをインストール",
+    "cardDescription": "スキルは ~/.agents/skills に保存され、~/.claude/skills からリンクされます。",
+    "copyLabel": "インストールコマンドをコピー",
     "resultsLabel": "インストール結果",
     "skillResult": "{count}個のスキル",
     "linkResult": "いつでも削除できるグローバルリンク",
-    "platformsResult": "対応エージェント8種",
     "exploreAction": "{count}個のスキルを見る",
     "githubAction": "GitHubで見る",
     "license": "MIT License · open source"

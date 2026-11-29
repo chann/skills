@@ -1,4 +1,5 @@
 import re
+import shlex
 import unittest
 from pathlib import Path
 
@@ -144,21 +145,23 @@ class InstallationDocsTests(unittest.TestCase):
             with self.subTest(doc=path.relative_to(ROOT)):
                 self.assertIsNone(invalid_selector.search(path.read_text(encoding="utf-8")))
 
-    def test_root_install_command_targets_every_supported_agent(self) -> None:
-        agents = (
-            "claude-code", "codex", "antigravity-cli", "grok", "pi",
-            "gemini-cli", "github-copilot", "opencode",
+    def test_root_install_command_targets_shared_and_claude_directories(self) -> None:
+        expected = shlex.split(
+            "npx skills add chann/skills --skill '*' --agent claude-code codex --global --yes"
         )
         for path in ROOT_SELECTOR_DOCS:
             text = path.read_text(encoding="utf-8")
             with self.subTest(doc=path.relative_to(ROOT)):
                 command = re.search(
-                    r"npx skills add chann/skills \\\n.*?--yes", text, re.DOTALL
+                    r"^```bash\n(npx skills add chann/skills\b.*?)\n```$",
+                    text,
+                    re.MULTILINE | re.DOTALL,
                 )
                 self.assertIsNotNone(command)
-                listed = command.group(0).replace("\\", " ").split()
-                for agent in agents:
-                    self.assertIn(agent, listed)
+                self.assertEqual(
+                    shlex.split(command.group(1).replace("\\\n", " ")),
+                    expected,
+                )
                 self.assertNotRegex(text, r"npx skills[^\n]* is Claude Code only")
 
     def test_plugin_readmes_install_every_packaged_skill_by_exact_selector(self) -> None:

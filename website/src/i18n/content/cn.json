@@ -106,7 +106,7 @@
     "title": "支持的智能体",
     "description": "选择智能体，即可复制全局安装命令并查看技能目录。",
     "directory": "技能目录",
-    "all": "全部 8 种智能体",
+    "all": "全部技能",
     "docs": "智能体文档"
   },
   "faq": {
@@ -136,7 +136,7 @@
       },
       {
         "question": "安装后，电脑里会新增什么？",
-        "answer": "技能文件保存在 ~/.agents/skills 中。安装程序会在 Claude Code、Antigravity CLI 和 Grok Build 的技能目录中创建指向这些文件的链接。"
+        "answer": "默认命令将技能安装到 ~/.agents/skills，并在 ~/.claude/skills 中创建链接。如果使用 Antigravity CLI 或 Grok Build，请选择对应的智能体并运行其安装命令。"
       },
       {
         "question": "技能会自行提交或推送吗？",
@@ -159,14 +159,13 @@
   "install": {
     "label": "获取技能",
     "title": ["一个命令，", "安装{count}个技能。"],
-    "description": "此命令会为全部 8 种受支持的智能体全局安装技能。",
-    "cardTitle": "为全部 8 种智能体安装技能",
-    "cardDescription": "各智能体共用同一份技能文件。",
-    "copyLabel": "复制命令",
+    "description": "即使还未安装智能体，也可以全局安装所有技能。",
+    "cardTitle": "安装全部技能",
+    "cardDescription": "技能保存在 ~/.agents/skills 中，并通过链接在 ~/.claude/skills 中使用。",
+    "copyLabel": "复制安装命令",
     "resultsLabel": "安装结果",
     "skillResult": "{count}个技能",
     "linkResult": "可随时删除的全局链接",
-    "platformsResult": "支持 8 种智能体",
     "exploreAction": "查看{count}个技能",
     "githubAction": "在GitHub中查看",
     "license": "MIT License · open source"

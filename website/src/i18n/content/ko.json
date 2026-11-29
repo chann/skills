@@ -106,7 +106,7 @@
     "title": "지원 에이전트",
     "description": "에이전트를 선택하면 전역 설치 명령을 복사하고 스킬 폴더 경로를 확인할 수 있습니다.",
     "directory": "스킬 폴더",
-    "all": "에이전트 8종 전체",
+    "all": "모든 스킬",
     "docs": "에이전트 문서"
   },
   "faq": {
@@ -136,7 +136,7 @@
       },
       {
         "question": "설치하면 내 컴퓨터에 무엇이 생기나요?",
-        "answer": "스킬 원본은 ~/.agents/skills에 설치됩니다. Claude Code, Antigravity CLI, Grok Build의 스킬 폴더에는 이 원본을 가리키는 링크가 생깁니다."
+        "answer": "기본 명령은 ~/.agents/skills에 스킬을 설치하고 ~/.claude/skills에 링크를 만듭니다. Antigravity CLI나 Grok Build를 쓰려면 해당 에이전트를 선택해 설치하세요."
       },
       {
         "question": "스킬이 마음대로 커밋하거나 푸시하지 않나요?",
@@ -159,14 +159,13 @@
   "install": {
     "label": "Get skills",
     "title": ["{count}개 스킬을,", "한 명령으로."],
-    "description": "이 명령은 지원 에이전트 8종 모두에 스킬을 전역 설치합니다.",
-    "cardTitle": "에이전트 8종에 함께 설치",
-    "cardDescription": "에이전트들이 같은 스킬 원본을 사용합니다.",
-    "copyLabel": "명령 복사",
+    "description": "에이전트를 미리 설치하지 않아도 모든 스킬을 전역으로 설치할 수 있습니다.",
+    "cardTitle": "모든 스킬 설치",
+    "cardDescription": "스킬은 ~/.agents/skills에 저장되고 ~/.claude/skills에서 링크로 연결됩니다.",
+    "copyLabel": "설치 명령 복사",
     "resultsLabel": "설치 결과",
     "skillResult": "{count}개 스킬",
     "linkResult": "언제든 제거할 수 있는 전역 연결",
-    "platformsResult": "지원 에이전트 8종",
     "exploreAction": "{count}개 스킬 탐색",
     "githubAction": "GitHub에서 보기",
     "license": "MIT License · open source"

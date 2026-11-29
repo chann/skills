@@ -70,34 +70,17 @@ Eight stages, one row per workflow. Each name links to its plugin README.
 
 ## Installation
 
-Install all skills globally for Claude Code, Codex, Antigravity CLI, Grok
-Build, Pi, Gemini CLI, GitHub Copilot CLI, and OpenCode (recommended):
+Install all skills globally in the shared skills directory and link them for
+Claude Code. You can run this before installing a coding agent.
 
 ```bash
-npx skills add chann/skills \
-  --skill '*' \
-  --agent claude-code codex antigravity-cli grok pi gemini-cli \
-    github-copilot opencode \
-  --global \
-  --yes
+npx skills add chann/skills --skill '*' --agent claude-code codex --global --yes
 ```
 
-The explicit agent list is intentional. With `skills@1.5.19`, using `--global
---yes` without `--agent` can add the project-only PromptScript adapter. Every
-skill then reports one misleading failure even though installation succeeded
-for the supported targets.
-
-The command above selects every skill and excludes PromptScript. It also keeps
-the default symlink mode because it does not use `--copy`. Add other agent IDs
-that support global installation if needed, but continue to list the targets
-explicitly until
-[the upstream fix](https://github.com/vercel-labs/skills/pull/1561) lands. This
-prevents this CLI version from falling back to copy mode.
-
-Verified with `skills@1.9.0` in a clean temporary `HOME`. The installer writes
-one copy to `~/.agents/skills/<name>/`, which Codex, Pi, Gemini CLI, GitHub
-Copilot CLI, and OpenCode read from directly. It then symlinks that copy into
-the agents that use their own directory:
+The installer stores one copy in `~/.agents/skills/<name>/` and links it from
+`~/.claude/skills/<name>/`. Codex, Pi, Gemini CLI, GitHub Copilot CLI, and
+OpenCode read the shared directory directly. For Antigravity CLI or Grok
+Build, replace `claude-code codex` with that agent's ID from the table below.
 
 | Agent | `--agent` ID | Global path |
 |---|---|---|

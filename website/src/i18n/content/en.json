@@ -106,7 +106,7 @@
     "title": "Supported agents",
     "description": "Select an agent to copy its global install command and see its skills directory.",
     "directory": "Skills directory",
-    "all": "All eight agents",
+    "all": "All skills",
     "docs": "Agent docs"
   },
   "faq": {
@@ -136,7 +136,7 @@
       },
       {
         "question": "What gets added to my computer?",
-        "answer": "Most agents read the shared copy in ~/.agents/skills. The installer adds links for Claude Code, Antigravity CLI, and Grok Build."
+        "answer": "The default command installs skills in ~/.agents/skills and links them from ~/.claude/skills. For Antigravity CLI or Grok Build, select that agent to get its install command."
       },
       {
         "question": "Can a skill commit or push on its own?",
@@ -159,14 +159,13 @@
   "install": {
     "label": "Get skills",
     "title": ["Install {count} skills", "with one command."],
-    "description": "This command installs the skills globally for all eight supported agents.",
-    "cardTitle": "Install for all eight agents",
-    "cardDescription": "The installer keeps one shared copy of each skill.",
-    "copyLabel": "Copy command",
+    "description": "Install every skill globally, even before installing a coding agent.",
+    "cardTitle": "Install all skills",
+    "cardDescription": "Skills are stored in ~/.agents/skills and linked from ~/.claude/skills.",
+    "copyLabel": "Copy install command",
     "resultsLabel": "Installation results",
     "skillResult": "{count} skills",
     "linkResult": "Removable global links",
-    "platformsResult": "8 supported agents",
     "exploreAction": "Explore {count} skills",
     "githubAction": "View on GitHub",
     "license": "MIT License · open source"

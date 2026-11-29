@@ -5,8 +5,6 @@ import { formatMessage } from "../i18n/content";
 import type { SiteContent } from "../i18n/types";
 import { CopyButton } from "./CopyButton";
 
-const allAgentIds = agents.map((agent) => agent.id).join(" ");
-
 export function SupportAgents({ content, install, copy, skillCount }: {
   content: SiteContent["platforms"];
   install: SiteContent["install"];
@@ -14,7 +12,7 @@ export function SupportAgents({ content, install, copy, skillCount }: {
   skillCount: number;
 }) {
   const [selected, setSelected] = useState<(typeof agents)[number] | null>(null);
-  const command = installCommand(selected?.id ?? allAgentIds);
+  const command = installCommand(selected?.id);
 
   return (
     <div className="agents__picker" id="agents">
@@ -44,7 +42,6 @@ export function SupportAgents({ content, install, copy, skillCount }: {
           <ul className="install-notes" aria-label={install.resultsLabel}>
             <li><CheckCircle size={17} weight="fill" aria-hidden="true" /> {formatMessage(install.skillResult, { count: skillCount })}</li>
             <li><CheckCircle size={17} weight="fill" aria-hidden="true" /> {install.linkResult}</li>
-            <li><CheckCircle size={17} weight="fill" aria-hidden="true" /> {install.platformsResult}</li>
           </ul>
         )}
       </div>

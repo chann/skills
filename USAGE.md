@@ -7,24 +7,16 @@ This repository exposes 29 canonical workflows and 33 installable Codex selector
 ### All skills at once (recommended)
 
 ```bash
-npx skills add chann/skills \
-  --skill '*' \
-  --agent claude-code codex antigravity-cli grok pi gemini-cli \
-    github-copilot opencode \
-  --global \
-  --yes
+npx skills add chann/skills --skill '*' --agent claude-code codex --global --yes
 ```
 
-`--global` installs for your user, `--yes` skips prompts, and omitting `--copy`
-keeps the installer's default symlink mode. The explicit agent list avoids the
-`skills@1.5.19` bugs that can implicitly target the project-only PromptScript
-adapter or fall back to copy mode during non-interactive global installs.
-Verified with `skills@1.9.0` in a clean temporary `HOME`: one copy lands in
-`~/.agents/skills/<name>/`, read directly by Codex, Pi, Gemini CLI, GitHub
-Copilot CLI, and OpenCode, with symlinks at `~/.claude/skills/` (Claude Code),
-`~/.gemini/config/skills/` (Antigravity CLI), and `~/.grok/skills/` (Grok
-Build). Drop `--global` to install into the current project.
-[README.md](README.md#installation) has the per-agent table.
+`--global` installs for your user and `--yes` skips the installer's prompts.
+The installer stores skills in `~/.agents/skills/` and links them from
+`~/.claude/skills/`, even when no coding agent is installed. Codex, Pi, Gemini
+CLI, GitHub Copilot CLI, and OpenCode read the shared directory directly. For
+Antigravity CLI or Grok Build, replace `claude-code codex` with that agent's ID
+from the [installation table](README.md#installation). Drop `--global` to
+install into the current project.
 
 ### A single skill
 

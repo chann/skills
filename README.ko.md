@@ -70,35 +70,17 @@ $chann this endpoint got slow, find out why and fix it
 
 ## 설치 방법
 
-Claude Code, Codex, Antigravity CLI, Grok Build, Pi, Gemini CLI, GitHub
-Copilot CLI, OpenCode에 모든 스킬을 전역으로 설치하려면 다음 명령을 사용합니다
-(권장).
+다음 명령은 모든 스킬을 공용 디렉토리에 전역으로 설치하고 Claude Code에서도
+읽을 수 있게 연결합니다. 코딩 에이전트를 설치하기 전에도 실행할 수 있습니다.
 
 ```bash
-npx skills add chann/skills \
-  --skill '*' \
-  --agent claude-code codex antigravity-cli grok pi gemini-cli \
-    github-copilot opencode \
-  --global \
-  --yes
+npx skills add chann/skills --skill '*' --agent claude-code codex --global --yes
 ```
 
-에이전트 목록은 의도적으로 직접 지정했습니다. `skills@1.5.19`에서 `--agent`
-없이 `--global --yes`를 쓰면 프로젝트 설치만 지원하는 PromptScript 어댑터가
-자동으로 추가될 수 있습니다. 그러면 지원하는 에이전트에는 정상적으로
-설치되어도 스킬마다 실패가 하나씩 표시됩니다.
-
-위 명령은 모든 스킬을 선택하되 지원하지 않는 PromptScript는 제외합니다.
-`--copy`를 쓰지 않으므로 기본 symlink 방식도 유지됩니다. 전역 설치를 지원하는
-다른 에이전트가 필요하면 ID를 추가하세요. 다만 이 CLI 버전이 copy 방식으로
-바뀌지 않도록 `--agent` 뒤의 대상 목록은 계속 직접 적어야 합니다.
-[업스트림 수정](https://github.com/vercel-labs/skills/pull/1561)이 반영되기
-전까지 이 목록이 필요합니다.
-
-깨끗한 임시 `HOME`에서 `skills@1.9.0`으로 확인했습니다. 설치 도구는 사본을
-`~/.agents/skills/<이름>/`에 한 번만 쓰고, Codex, Pi, Gemini CLI, GitHub Copilot
-CLI, OpenCode는 이 경로를 직접 읽습니다. 자체 디렉토리를 쓰는 에이전트에는 이
-사본으로 symlink를 만듭니다.
+설치 도구는 스킬을 `~/.agents/skills/<이름>/`에 저장하고
+`~/.claude/skills/<이름>/`에 링크를 만듭니다. Codex, Pi, Gemini CLI, GitHub
+Copilot CLI, OpenCode는 공용 디렉토리를 직접 읽습니다. Antigravity CLI나 Grok
+Build를 쓰려면 명령의 `claude-code codex`를 아래 표의 해당 에이전트 ID로 바꾸세요.
 
 | 에이전트 | `--agent` ID | 전역 경로 |
 |---|---|---|
