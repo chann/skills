@@ -19,7 +19,7 @@ The catalog is organized in eight stages, the same grouping the website uses: mo
 
 | Plugin | Version | Skills | Responsibility |
 |---|---|---|---|
-| `chann-mode` | 0.5.0 | `chann` | The one entry point: restate the goal and the smallest change, match one of 30 playbooks, route each step to the skill that owns it when installed, apply named principles, and reply with labelled evidence |
+| `chann-mode` | 0.6.0 | `chann` | The one entry point: restate the goal and the smallest change, match one of 30 playbooks, route each step to the skill that owns it when installed, apply named principles, and reply with labelled evidence |
 | `understand` | 0.1.0 | `how`, `why` | Read-only answers about a codebase, split by source of truth: `how` from the code with `file:line` citations, `why` from the commit, pull-request, and issue record, with inference and gaps labelled |
 | `research-brief` | 0.1.0 | `research-brief` | Answer a technical question from primary sources and persist a cited brief under `.research/` — tiered sources, version-pinned claims, a contradiction ledger, and mandatory open questions |
 | `recall` | 2.0.0 | `recall`, `catchup` | `recall` mines Claude Code, Codex, opencode, and agy history read-only into a date-ranged report or a topic brief for resuming work; `catchup` tells you what moved in this conversation after your last message |
@@ -182,7 +182,7 @@ Generated from the filesystem. Every skill directory also holds `agents/openai.y
 
 ```
 skills/
-├── chann-mode/                           # plugin (v0.5.0)
+├── chann-mode/                           # plugin (v0.6.0)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/chann.md
 │   ├── skills/chann/

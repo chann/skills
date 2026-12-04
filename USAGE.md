@@ -578,7 +578,7 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 | `.work-summaries/` | `recall` | Markdown work reports, written only on request; gitignored |
 | `.bug-hunts/` | `bug-hunt` | Diagnosis records; gitignored |
 | `.research/` | `research-brief` | Cited briefs; gitignored |
-| `.instruction-audits/` | `prune-instructions` | Audit record with the pre-registered ablation and its scorecard |
+| `.instruction-audits/` | `prune-instructions` | Audit record with the pre-registered ablation and its scorecard; gitignored |
 | `~/.claude/settings.json` | `long-task` | Stop hook installed under `hooks.Stop` on first run |
 
 `.build-reinstall.yaml` is optional read-only project configuration. The skill
