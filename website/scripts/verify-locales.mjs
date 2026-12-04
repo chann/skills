@@ -4,7 +4,25 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const requiredLocales = ["ko", "en", "jp", "cn"];
-const requiredSkillFields = ["summary", "whenToUse", "result"];
+const requiredSkillFields = ["summary", "whenToUse", "result", "example"];
+// Examples that are only a selector with arguments read the same in every locale.
+const argumentOnlyExamples = new Set([
+  "build-reinstall",
+  "catchup",
+  "diff-summary",
+  "diff-viewer",
+  "gen-docs",
+  "git-cleanup",
+  "git-commit",
+  "git-merge",
+  "git-resolve-conflicts",
+  "interrogate",
+  "plan-summary",
+  "reflect",
+  "skill-audit",
+  "unslop",
+]);
+const localeScript = { ko: /[가-힣]/, jp: /[ぁ-ゖァ-ヺ]/, cn: /[一-鿿]/ };
 
 function keyPaths(value, prefix = "") {
   if (Array.isArray(value)) {
@@ -85,6 +103,24 @@ for (const locale of requiredLocales) {
         throw new Error(`${locale}: ${id}.${field} must be a non-empty string.`);
       }
     }
+
+    const example = content.skills[id].example;
+    if (example !== `$${id}` && !example.startsWith(`$${id} `)) {
+      throw new Error(`${locale}: ${id}.example must start with $${id}.`);
+    }
+    const englishExample = localizedContent.en.skills[id].example;
+    if (argumentOnlyExamples.has(id)) {
+      if (example !== englishExample) {
+        throw new Error(`${locale}: ${id}.example is argument-only and must match English.`);
+      }
+    } else if (locale !== "en" && !localeScript[locale].test(example)) {
+      throw new Error(`${locale}: ${id}.example is not translated.`);
+    }
+  }
+
+  const request = content.productPreview?.request ?? "";
+  if (!request.startsWith("$chann ") || (locale !== "en" && !localeScript[locale].test(request))) {
+    throw new Error(`${locale}: productPreview.request must be a translated $chann request.`);
   }
 
   const expectedLengths = [

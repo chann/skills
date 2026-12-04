@@ -93,7 +93,7 @@ function ProductPreview({ content, skillCount }: ProductPreviewProps) {
 
             <div className="run-card">
               <span className="run-card__prompt">›</span>
-              <code>$chann this endpoint got slow, find out why and fix it</code>
+              <code>{content.request}</code>
             </div>
 
             <div className="proof-row">

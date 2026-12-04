@@ -243,6 +243,7 @@
     "kicker": "ENTRY POINT",
     "title": ["Say the task once.", "It routes to the right skill."],
     "lede": "It restates the goal, picks a playbook, and hands each step to the skill that owns it. The final reply labels its evidence.",
+    "request": "$chann this endpoint got slow, find out why and fix it",
     "proof": ["playbook matched", "steps routed to skills", "evidence-labelled reply"]
   },
   "copy": {
@@ -308,147 +309,176 @@
     "chann": {
       "summary": "Chooses from 30 playbooks shared by Claude Code and Codex, then uses installed skills or follows the playbook directly.",
       "whenToUse": "Invoke it for a feature, trace analysis, repeatable benchmark, visual comparison, agent evaluation, or pull request monitoring",
-      "result": "The task outcome and evidence from the selected playbook, such as a trace diagnosis, benchmark results, image diffs, or PR status"
+      "result": "The task outcome and evidence from the selected playbook, such as a trace diagnosis, benchmark results, image diffs, or PR status",
+      "example": "$chann diagnose the slowdown from captures/startup.cpuprofile"
     },
     "how": {
       "summary": "Reads the code and explains how a part of the codebase works and where new code belongs.",
       "whenToUse": "When you need to understand an unfamiliar subsystem or know which module owns something",
-      "result": "An overview, key concepts, runtime flow, a file:line map, and gotchas. Every claim is cited, and anything unread is marked inferred"
+      "result": "An overview, key concepts, runtime flow, a file:line map, and gotchas. Every claim is cited, and anything unread is marked inferred",
+      "example": "$how how does the session refresh flow work"
     },
     "why": {
       "summary": "Finds why code is built this way in git history, blame, pull-request and issue discussion, and design notes.",
       "whenToUse": "When you need a reason the code itself cannot show, such as why a flag is still off or why one approach was chosen",
-      "result": "A decision timeline that quotes the authors, inferences marked, and what the record does not answer"
+      "result": "A decision timeline that quotes the authors, inferences marked, and what the record does not answer",
+      "example": "$why why is the retry limit still set to 3"
     },
     "research-brief": {
       "summary": "Answer a technical question from primary sources, with every claim tiered and version-pinned.",
       "whenToUse": "When behavior or a specification must be confirmed against official sources you can check again later",
-      "result": "A bottom-line answer with confidence, a tiered claim table, a contradiction ledger, and open questions"
+      "result": "A bottom-line answer with confidence, a tiered claim table, a contradiction ledger, and open questions",
+      "example": "$research-brief does Postgres 17 support incremental backups natively"
     },
     "recall": {
       "summary": "Builds a date-ranged report from local agent history (Claude Code, Codex, opencode, agy), or a short brief on where one topic stands now.",
       "whenToUse": "When you want a summary of what you did this week, or need to know where you left off before resuming earlier work",
-      "result": "A Markdown report, or a short brief whose branch, PR, and file claims are checked against live git"
+      "result": "A Markdown report, or a short brief whose branch, PR, and file claims are checked against live git",
+      "example": "$recall this week"
     },
     "catchup": {
       "summary": "Tells you what changed in this conversation while you were away and which decisions are waiting on you.",
       "whenToUse": "When you come back to an agent that kept working and need to catch up fast",
-      "result": "What waits on you first, then what happened, then each decision you must make. Live branch, PR, CI, and agent state are checked first, read-only"
+      "result": "What waits on you first, then what happened, then each decision you must make. Live branch, PR, CI, and agent state are checked first, read-only",
+      "example": "$catchup"
     },
     "diff-summary": {
       "summary": "Explains a change's purpose, behavior, structure, and test impact with evidence. --md gives Markdown only, and --quiz adds a comprehension quiz.",
       "whenToUse": "When you need to understand fast why a range such as main..dev, a branch, a commit, or a PR changed",
-      "result": "Korean and English Markdown plus an interactive HTML summary. --md skips the HTML, and --quiz adds a quiz with answers"
+      "result": "Korean and English Markdown plus an interactive HTML summary. --md skips the HTML, and --quiz adds a quiz with answers",
+      "example": "$diff-summary main..dev --quiz"
     },
     "plan-summary": {
       "summary": "Summarizes the plans, PRDs, specs, and design documents you name as aligned Korean and English reports. --md and --quiz also work.",
       "whenToUse": "When a team needs to grasp a document's goals, scope, decisions, dependencies, risks, and open questions quickly",
-      "result": "Korean and English PS-* Markdown cards plus a self-contained bilingual HTML report. --md gives Markdown only, and --quiz adds matching QZ-* questions"
+      "result": "Korean and English PS-* Markdown cards plus a self-contained bilingual HTML report. --md gives Markdown only, and --quiz adds matching QZ-* questions",
+      "example": "$plan-summary docs/billing-prd.md --md"
     },
     "diff-viewer": {
       "summary": "Render the current Git diff as a readable standalone HTML page.",
       "whenToUse": "When you want to inspect the raw patch in a browser without analysis",
-      "result": "A unified or split-view HTML diff"
+      "result": "A unified or split-view HTML diff",
+      "example": "$diff-viewer"
     },
     "review-me": {
       "summary": "Review every important choice in a plan or design so nothing is left unresolved.",
       "whenToUse": "Before implementation, when ambiguous choices, boundaries, and failure or recovery conditions must be resolved",
-      "result": "Resolved choices, completion criteria for each one, acceptance examples, and an explicit deferral list"
+      "result": "Resolved choices, completion criteria for each one, acceptance examples, and an explicit deferral list",
+      "example": "$review-me review our billing migration plan"
     },
     "arena": {
       "summary": "Runs one prompt on several candidates, has a judge from another vendor score them against a hidden rubric, and grafts the best parts of the others into the winner by hand.",
       "whenToUse": "When you want competing designs or drafts and only the best one kept. Not for mechanical tasks whose shape is already settled",
-      "result": "The finished artifact, the base chosen and why, the judge's verdict, each graft with its source, what was rejected and why, and the verification result"
+      "result": "The finished artifact, the base chosen and why, the judge's verdict, each graft with its source, what was rejected and why, and the verification result",
+      "example": "$arena give me three landing page hero designs and keep the best one"
     },
     "bug-hunt": {
       "summary": "Reproduce first, falsify hypotheses in a ledger, and pin the fix with a check that failed first.",
       "whenToUse": "When a bug's cause is not obvious, a test fails intermittently, or something suddenly got slower",
-      "result": "A recorded reproduction, a falsification ledger, a failing-first check, and a record under .bug-hunts/"
+      "result": "A recorded reproduction, a falsification ledger, a failing-first check, and a record under .bug-hunts/",
+      "example": "$bug-hunt the checkout test fails about one run in five"
     },
     "gen-docs": {
       "summary": "Create or update core project docs while preserving existing wording.",
       "whenToUse": "When README, architecture, or usage docs have drifted from the code",
-      "result": "README, README.ko, ARCHITECTURE, and USAGE"
+      "result": "README, README.ko, ARCHITECTURE, and USAGE",
+      "example": "$gen-docs"
     },
     "unslop": {
       "summary": "Rewrites AI-written Korean or English so it reads like a person wrote it, without changing the meaning.",
       "whenToUse": "When text sounds machine-made: translation-ese, literal jargon, filler openers, or inflated vocabulary",
-      "result": "The rewritten text and a short note on what kind of change was made. Text that is already fine is barely touched"
+      "result": "The rewritten text and a short note on what kind of change was made. Text that is already fine is barely touched",
+      "example": "$unslop docs/release-notes.md"
     },
     "no-comments": {
       "summary": "Removes comments that only narrate the code, and encodes a real constraint in a type, test, or lint.",
       "whenToUse": "When comments restate the code, commented-out code is still in the file, or a comment is doing a job a type or test should do",
-      "result": "The comments deleted, any constraint encoded, and the outside-rule comments kept and marked for review"
+      "result": "The comments deleted, any constraint encoded, and the outside-rule comments kept and marked for review",
+      "example": "$no-comments strip the narration comments in this diff"
     },
     "make-bot-ui": {
       "summary": "Builds a page whose controls wake a bot through a webhook you supply. The sender key stays on the server.",
       "whenToUse": "When you want buttons or a small page that wake a bot, and you already have a webhook URL",
-      "result": "A page that talks only to a local server, and a server that sends the webhook POST with the key kept out of the page and the chat"
+      "result": "A page that talks only to a local server, and a server that sends the webhook POST with the key kept out of the page and the chat",
+      "example": "$make-bot-ui a ping button for the webhook I will give you"
     },
     "build-reinstall": {
       "summary": "Build the current project, reinstall it with project-owned commands, and verify that the installed result matches the new build.",
       "whenToUse": "After code work is complete and a local app or CLI must be replaced with the new build",
-      "result": "Build, reinstall, smoke-check, and SHA-256 installed-artifact evidence"
+      "result": "Build, reinstall, smoke-check, and SHA-256 installed-artifact evidence",
+      "example": "$build-reinstall"
     },
     "interrogate": {
       "summary": "Tries to break a code change and reports defects tagged with severity and proof level. It never applies fixes.",
       "whenToUse": "When you review a PR, commit, branch, or working tree before merging",
-      "result": "A Markdown review and an offline bilingual HTML review, each finding carrying its proof level (cited, traced, ran, reproduced) and the proof. --md gives Markdown only"
+      "result": "A Markdown review and an offline bilingual HTML review, each finding carrying its proof level (cited, traced, ran, reproduced) and the proof. --md gives Markdown only",
+      "example": "$interrogate main..HEAD --md"
     },
     "blast-radius": {
       "summary": "Finds what a change could break outside its diff and proves the fact it is safe because of, running real code in a temporary directory.",
       "whenToUse": "When even a small change makes you worry about its reach before you merge",
-      "result": "The safety fact with its proof level, risks with file:line, what was checked and cleared, and the cheapest check to run before merging"
+      "result": "The safety fact with its proof level, risks with file:line, what was checked and cleared, and the cheapest check to run before merging",
+      "example": "$blast-radius the auth middleware change"
     },
     "git-commit": {
       "summary": "Groups changes into Conventional Commits. Choose a one-time commit, verified checkpoints, deployment, or a local subject rewrite.",
       "whenToUse": "Use gcpr to push each verified checkpoint to the same-name remote source branch. Use gcprm to also integrate the source into main when the work is complete.",
-      "result": "gcprm runs checks on the integrated main, pushes main if they pass, and keeps the source branch. Use gcr for local checkpoints or gcprd to also deploy the pushed main once through documented repository settings."
+      "result": "gcprm runs checks on the integrated main, pushes main if they pass, and keeps the source branch. Use gcr for local checkpoints or gcprd to also deploy the pushed main once through documented repository settings.",
+      "example": "$git-commit push realtime merge-main"
     },
     "git-merge": {
       "summary": "Merges the current branch into main, dev, or a local branch you name, and deletes the merged source branch unless it is protected.",
       "whenToUse": "When you fold a feature branch into main or dev. With no argument it merges into the repository default branch",
-      "result": "A confirmed plan, a merge that is not pushed, and a source branch deleted only with git branch -d"
+      "result": "A confirmed plan, a merge that is not pushed, and a source branch deleted only with git branch -d",
+      "example": "$git-merge dev"
     },
     "git-resolve-conflicts": {
       "summary": "Finish a stopped merge or rebase while keeping both intents, and record what was dropped.",
       "whenToUse": "When a merge, rebase, or cherry-pick has stopped on conflicts and must be completed rather than aborted",
-      "result": "A classified conflict inventory, a resolution ledger, the project's check results, and a completed operation"
+      "result": "A classified conflict inventory, a resolution ledger, the project's check results, and a completed operation",
+      "example": "$git-resolve-conflicts"
     },
     "git-cleanup": {
       "summary": "Removes local branches that are already merged and worktrees that are finished, after you confirm one plan.",
       "whenToUse": "When merged branches and finished worktrees have piled up and you want them cleared safely",
-      "result": "Each worktree removed and branch deleted with the proof it was merged, plus what was kept and why. --force and -D are never used"
+      "result": "Each worktree removed and branch deleted with the proof it was merged, plus what was kept and why. --force and -D are never used",
+      "example": "$git-cleanup"
     },
     "swarm": {
       "summary": "Fans work out to subagents or hands it to another coding agent or model, then returns one report.",
       "whenToUse": "When you want parallel work through subagents, a second opinion from another model, or the load spread across quota. To race candidates for one winner, use arena",
-      "result": "The done-predicate verdict, a table of each worker's PASS, ISSUES, or BLOCKED result, why each route was chosen, and a call tree"
+      "result": "The done-predicate verdict, a table of each worker's PASS, ISSUES, or BLOCKED result, why each route was chosen, and a call tree",
+      "example": "$swarm use subagents to review this diff"
     },
     "long-task": {
       "summary": "Run a large project end to end through milestones and verification cycles.",
       "whenToUse": "When delegating an autonomous implementation that will take several hours",
-      "result": "An execution record covering planning, parallel work, review, and completion checks"
+      "result": "An execution record covering planning, parallel work, review, and completion checks",
+      "example": "$long-task build the project end to end"
     },
     "handoff": {
       "summary": "Writes an evidence-based handoff document for frontend, backend, or the next session. Pick frontend, backend, or session.",
       "whenToUse": "When API changes go to client developers, server changes go to backend developers, or this session must be picked up by a fresh agent",
-      "result": "A document under .handoffs/ that separates what is proven from what is not and ends with a prompt to continue from"
+      "result": "A document under .handoffs/ that separates what is proven from what is not and ends with a prompt to continue from",
+      "example": "$handoff session so a new agent can continue tomorrow"
     },
     "skill-forge": {
       "summary": "Author a skill package against the contract and publish every surface it needs.",
       "whenToUse": "When adding, renaming, or repairing a skill so it follows the same rules as the rest",
-      "result": "SKILL.md, Codex descriptor, slash command, evals, catalog, four locales, counts, and tests"
+      "result": "SKILL.md, Codex descriptor, slash command, evals, catalog, four locales, counts, and tests",
+      "example": "$skill-forge add a skill that triages a failing CI run"
     },
     "skill-audit": {
       "summary": "Check every packaged skill against the nine contract rules and report what fails.",
       "whenToUse": "Before a merge or release, to confirm packages and the catalog have not drifted apart",
-      "result": "A violation list naming rule, skill, and file, plus a non-zero exit code"
+      "result": "A violation list naming rule, skill, and file, plus a non-zero exit code",
+      "example": "$skill-audit"
     },
     "reflect": {
       "summary": "Keeps only the lessons from a session or repository history that will still hold later, and puts each where it is enforced most strongly.",
       "whenToUse": "When you want what this work taught turned into a rule so the same mistake is not repeated. Choose session (the default) or repo",
-      "result": "Three lists to approve before any edit: Accepted, Rejected, and Backlog. After approval, each edit is proven by a check that fails on the past mistake first"
+      "result": "Three lists to approve before any edit: Accepted, Rejected, and Backlog. After approval, each edit is proven by a check that fails on the past mistake first",
+      "example": "$reflect repo"
     }
   },
   "notFound": {

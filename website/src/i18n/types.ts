@@ -6,6 +6,7 @@ export interface SkillCopy {
   summary: string;
   whenToUse: string;
   result: string;
+  example: string;
 }
 
 export interface MetadataContent {
@@ -68,6 +69,7 @@ export interface ProductPreviewContent {
   kicker: string;
   title: string[];
   lede: string;
+  request: string;
   proof: string[];
 }
 
