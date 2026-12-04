@@ -97,6 +97,8 @@
     "result": "成果物",
     "exampleRequest": "リクエスト例",
     "exampleCopy": "例をコピー",
+    "readme": "パッケージの README を読む",
+    "skillSource": "SKILL.md の原文を読む",
     "aliases": "エイリアス",
     "emptyTitle": "一致するスキルがありません",
     "emptyDescription": "検索語を短くするか、別のカテゴリーを選んでください。",

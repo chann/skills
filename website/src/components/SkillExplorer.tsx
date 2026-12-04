@@ -7,18 +7,21 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { categoryOrder, type SkillCategory } from "../data/skills";
 import { formatMessage, type LocalizedSkill } from "../i18n/content";
-import type { CatalogContent, SiteContent } from "../i18n/types";
+import type { CatalogContent, Locale, SiteContent } from "../i18n/types";
 import { CopyButton } from "./CopyButton";
 import { HeadingLink } from "./HeadingLink";
 import { withFlags } from "./Text";
 
 type Filter = "all" | SkillCategory;
 
+const repositoryFiles = "https://github.com/chann/skills/blob/main";
+
 function linkedSkillId(skills: LocalizedSkill[]) {
   return skills.find((skill) => `#skill-${skill.id}` === window.location.hash)?.id;
 }
 
 interface SkillExplorerProps {
+  locale: Locale;
   skills: LocalizedSkill[];
   categories: SiteContent["categories"];
   content: CatalogContent;
@@ -26,6 +29,7 @@ interface SkillExplorerProps {
 }
 
 export function SkillExplorer({
+  locale,
   skills,
   categories,
   content,
@@ -287,6 +291,29 @@ export function SkillExplorer({
                   content={copyContent}
                   label={content.exampleCopy}
                 />
+              </div>
+
+              <div className="skill-detail__links">
+                <a
+                  className="button button--quiet"
+                  href={`${repositoryFiles}/${selected.packageDir}/${
+                    locale === "ko" ? "README.ko.md" : "README.md"
+                  }`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {content.readme}
+                  <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
+                </a>
+                <a
+                  className="button button--quiet"
+                  href={`${repositoryFiles}/${selected.packageDir}/skills/${selected.id}/SKILL.md`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {content.skillSource}
+                  <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
+                </a>
               </div>
 
               {selected.aliases?.length ? (

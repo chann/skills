@@ -31,6 +31,8 @@ export interface CatalogContent {
   result: string;
   exampleRequest: string;
   exampleCopy: string;
+  readme: string;
+  skillSource: string;
   aliases: string;
   emptyTitle: string;
   emptyDescription: string;

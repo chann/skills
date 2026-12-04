@@ -97,6 +97,8 @@
     "result": "결과",
     "exampleRequest": "예시 요청",
     "exampleCopy": "예시 복사",
+    "readme": "패키지 README 보기",
+    "skillSource": "SKILL.md 원문 보기",
     "aliases": "별칭",
     "emptyTitle": "일치하는 스킬이 없습니다",
     "emptyDescription": "검색어를 줄이거나 다른 분류를 선택해보세요.",

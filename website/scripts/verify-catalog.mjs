@@ -77,6 +77,28 @@ if (!catalogSource.includes("export const skillDefinitions")) {
   throw new Error("Canonical catalog must export skillDefinitions.");
 }
 const catalog = catalogSkillNames(catalogSource);
+
+// Every skill links to its package README (en, ko) and its SKILL.md; each file must exist.
+const packageDirs = new Map(
+  [...catalogSource.matchAll(/^\s*id:\s*"([^"]+)",\n(?:.*\n){2}\s*packageDir:\s*"([^"]+)",$/gm)]
+    .map((match) => [match[1], match[2]]),
+);
+const missingLinkTargets = [];
+for (const id of catalog) {
+  const dir = packageDirs.get(id);
+  if (!dir) {
+    missingLinkTargets.push(`${id}: packageDir`);
+    continue;
+  }
+  for (const file of ["README.md", "README.ko.md", `skills/${id}/SKILL.md`]) {
+    if (!(await exists(path.join(repositoryRoot, dir, file)))) {
+      missingLinkTargets.push(`${id}: ${dir}/${file}`);
+    }
+  }
+}
+if (missingLinkTargets.length) {
+  throw new Error(`Skill detail links point to missing files:\n${missingLinkTargets.join("\n")}`);
+}
 const aliasTokens = catalogAliasTokens(catalogSource);
 const aliasNames = [...new Set(aliasTokens.map((alias) => alias.slice(1)))];
 const duplicatedCatalogIds = [...new Set(duplicates(catalog))];

@@ -97,6 +97,8 @@
     "result": "Result",
     "exampleRequest": "Example request",
     "exampleCopy": "Copy example",
+    "readme": "Read the package README",
+    "skillSource": "Read the SKILL.md source",
     "aliases": "Aliases",
     "emptyTitle": "No matching skills",
     "emptyDescription": "Try a shorter query or choose another category.",

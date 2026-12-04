@@ -97,6 +97,8 @@
     "result": "产出",
     "exampleRequest": "请求示例",
     "exampleCopy": "复制示例",
+    "readme": "阅读软件包 README",
+    "skillSource": "阅读 SKILL.md 原文",
     "aliases": "别名",
     "emptyTitle": "没有匹配的技能",
     "emptyDescription": "请缩短搜索词，或选择其他分类。",

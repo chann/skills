@@ -1540,6 +1540,19 @@ code {
   color: var(--ink-soft);
 }
 
+.skill-detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.skill-detail__links .button {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: var(--text-small);
+}
+
 .empty-state {
   display: grid;
   min-height: 500px;

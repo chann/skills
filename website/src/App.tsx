@@ -395,6 +395,7 @@ export function App({ locale }: AppProps) {
           </Reveal>
           <Reveal delay={0.06}>
             <SkillExplorer
+              locale={locale}
               skills={skills}
               categories={content.categories}
               content={content.catalog}
