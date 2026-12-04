@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune Instructions"
+  short_description: "Replace agent-facing text with checks and keep what an ablation proves"
+  default_prompt: "Use $prune-instructions to inventory this repository's agent-facing text, enforce what a check can, and ablate the rest."

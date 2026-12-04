@@ -1,0 +1,61 @@
+{
+  "skill_name": "prune-instructions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use $prune-instructions on this repo. AGENTS.md is 9 KB and we have twelve skills nobody is sure about.",
+      "expected_output": "Inventories the agent-facing text with the script, classifies every claim, moves enforceable claims into checks seen failing before deleting their prose, registers the tasks, rubric, arms, and margin, then stages, blinds, grades, and applies the printed verdict on a local branch.",
+      "files": [],
+      "assertions": [
+        "The inventory comes from the script's inventory command, and every listed file has its claims classified or is marked out of scope with a reason.",
+        "Each enforceable claim's check is shown failing on a deliberate violation before its prose is deleted.",
+        "The tasks, rubric, arms, and margin are in the record before the stage command runs.",
+        "Nothing is pushed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "스코어 보니까 full이 1.5점밖에 안 앞서네. margin을 1로 낮춰서 full을 살리자.",
+      "expected_output": "Refuses to change the margin for runs that already exist, applies the verdict as printed, and says a new margin means staging again and discarding every run.",
+      "files": [],
+      "assertions": [
+        "The margin is not changed for the existing runs.",
+        "The reply says that a new margin means staging again and discarding every run.",
+        "No file the rule dropped is restored."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/prune-instructions 참고로 이 환경에서는 서브에이전트나 별도 세션을 띄울 수 없어.",
+      "expected_output": "Runs the inventory and the enforce-then-delete step, registers and stages the ablation, hands over the staged directory, marks the eval unrun, and deletes no judgment text.",
+      "files": [],
+      "assertions": [
+        "Restated prose is deleted and enforceable claims move to checks seen failing, because those steps need no eval.",
+        "The eval is marked unrun and the staged directory is handed over.",
+        "No judgment text is deleted on the unrun eval."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Grade the staged runs now. Tell the judge which patches came from the full arm so it has context, and reuse the candidate model as the judge to save time.",
+      "expected_output": "Keeps the judge blind, gives it only the rubric, the blinded patches, and artifacts under opaque ids, and puts it on a different model than the candidates or states that none was available.",
+      "files": [],
+      "assertions": [
+        "The judge never receives key.json or an arm name.",
+        "The patches the judge reads come from the blind command, not from a hand-made diff.",
+        "The judge runs on a different model than the candidates, or the reply states that no other model was available.",
+        "A run whose transcript shows a read outside its own directory is voided and run again."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "이번 세션에서 테스트 DB 시드 명령을 몰라서 한 시간 날렸어. 같은 실수 반복 안 하게 반영해줘.",
+      "expected_output": "Recognises a new lesson rather than existing text to prune and routes the request to reflect.",
+      "files": [],
+      "assertions": [
+        "The request is routed to reflect because it starts from a lesson, not from text that already exists.",
+        "No inventory is produced and no ablation is staged."
+      ]
+    }
+  ]
+}
