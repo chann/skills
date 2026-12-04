@@ -4,7 +4,8 @@
 
 스킬 패키지를 하나의 규칙에 맞춰 만들고, 이미 있는 스킬들이 그 규칙을 지키고
 있는지 확인합니다. `skill-forge`가 패키지를 쓰고, `skill-audit`이 검사하고,
-`reflect`가 세션에서 배운 것을 오래 남는 변경으로 바꿉니다.
+`reflect`가 세션에서 배운 것을 오래 남는 변경으로 바꾸고,
+`prune-instructions`가 에이전트가 읽는 문서를 값을 하는 만큼만 남깁니다.
 
 ## 무엇이 다른가요?
 
@@ -26,13 +27,13 @@ Codex 설명 파일이 빠지거나, 슬래시 명령을 안 만들거나, 웹�
 전역 설치:
 
 ```bash
-npx skills add -y -g chann/skills --skill skill-forge --skill skill-audit --skill reflect
+npx skills add -y -g chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions
 ```
 
 현재 프로젝트에 설치:
 
 ```bash
-npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect
+npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions
 ```
 
 ## 사용법
@@ -42,6 +43,7 @@ npx skills add chann/skills --skill skill-forge --skill skill-audit --skill refl
 | `/skill-forge [요청]` | `$skill-forge [요청]` | 스킬 패키지를 만들거나 고치고, 공개 문서까지 맞춘 뒤 검사로 확인 |
 | `/skill-audit [스킬 또는 경로]` | `$skill-audit [스킬 또는 경로]` | 규칙을 어긴 스킬 패키지를 모두 보고 |
 | `/reflect [session \| repo]` | `$reflect [session \| repo]` | 세션이나 저장소 이력에서 배운 것을, 승인을 받은 뒤 문서가 아니라 강제 장치로 반영 |
+| `/prune-instructions` | `$prune-instructions` | 에이전트가 읽는 문서를 검사로 바꾸고, 블라인드 ablation으로 효과가 확인된 것만 남김 |
 
 예시:
 
@@ -52,6 +54,8 @@ $skill-forge gen-docs를 project-docs로 이름 바꿔줘
 $skill-audit diff-summary
 /reflect
 $reflect repo
+/prune-instructions
+$prune-instructions
 ```
 
 CI에서 검사만 돌리려면 스크립트를 직접 실행합니다.
@@ -84,6 +88,17 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 맡은 스킬 수정, 마지막이 에이전트 지침 파일입니다. 채택·기각·보류 목록을 보여
 주고, 승인 전에는 아무것도 수정하지 않습니다.
 
+## prune-instructions
+
+`prune-instructions`는 지침, 규칙, 스킬, 명령, 문서 파일을 모두 바이트 크기와
+함께 목록으로 만들고 각 주장을 분류합니다. 코드를 되풀이하는 내용은 지웁니다.
+검사로 강제할 수 있는 주장은 새 린트, 타입, 테스트가 실패하는 것을 확인한 뒤에야
+해당 문장을 지웁니다. 판단이 필요해 남은 내용은 블라인드 ablation으로 확인합니다.
+과제, 채점 기준, 비교군, 점수 차 기준은 첫 실행 전에 정하고, 문서가 더 많은
+비교군은 그 기준 이상 앞설 때만 선택합니다. 평가를 실행하지 못하면 판단 영역의
+문장은 지우지 않습니다. 인자는 받지 않고, 로컬 브랜치에서 작업하며 push하지
+않습니다. 점수표를 담은 기록은 `.instruction-audits/`에 남습니다.
+
 ## 패키지 구조
 
 ```text
@@ -92,6 +107,7 @@ skill-forge/
 ├── commands/skill-forge.md
 ├── commands/skill-audit.md
 ├── commands/reflect.md
+├── commands/prune-instructions.md
 ├── skills/skill-forge/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
@@ -108,6 +124,11 @@ skill-forge/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
 │   └── evals/evals.json
+├── skills/prune-instructions/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── evals/evals.json
+│   └── scripts/prune_instructions.py
 ├── README.md
 └── README.ko.md
 ```
@@ -115,7 +136,7 @@ skill-forge/
 ## 요구 사항
 
 - 스킬을 지원하는 에이전트 플랫폼
-- 검사 스크립트 실행에 필요한 `python3` (표준 라이브러리만 사용)
+- 검사 스크립트와 `prune-instructions` 실행에 필요한 `python3` (표준 라이브러리만 사용)
 
 ## 라이선스
 

@@ -2,7 +2,7 @@
 
 [🇰🇷 Korean](README.ko.md)
 
-29 practical agent workflows and 33 installable Codex selectors, packaged across 19 plugins.
+30 practical agent workflows and 34 installable Codex selectors, packaged across 19 plugins.
 
 ## Website
 
@@ -67,6 +67,7 @@ Eight stages, one row per workflow. Each name links to its plugin README.
 | meta | **[skill-forge](skill-forge/README.md)** | Author or repair a skill package against one contract and publish every surface it needs |
 | meta | **[skill-audit](skill-forge/README.md)** | Report every packaged skill that violates the contract, with a non-zero exit for merge gates |
 | meta | **[reflect](skill-forge/README.md)** | Turn what a session or repository taught into enforcement, after your approval |
+| meta | **[prune-instructions](skill-forge/README.md)** | Replace agent-facing text with lints, types, and tests, then keep only what a blinded ablation proves |
 
 ## Installation
 
@@ -113,7 +114,7 @@ exception and need `git-commit` beside them.
 - Natural prose: `npx skills add chann/skills --skill unslop`
 - Comment cleanup: `npx skills add chann/skills --skill no-comments`
 - A page that wakes a bot: `npx skills add chann/skills --skill make-bot-ui`
-- Skill authoring: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect`
+- Skill authoring: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
 To inspect the available names first, run `npx skills add chann/skills -l --full-depth`.
 Each plugin README documents its own global and project-local install.
@@ -285,6 +286,7 @@ four checkpoint modes. They need `git-commit` installed and refuse without it.
 | `/skill-forge [skill-name-or-request]` | `$skill-forge [skill-name-or-request]` | Author or repair a skill package and publish every surface it needs |
 | `/skill-audit [skill-or-path]` | `$skill-audit [skill-or-path]` | Report every packaged skill that violates the skill contract |
 | `/reflect [session \| repo]` | `$reflect [session \| repo]` | Turn lessons into a script, test, hook, or skill edit, after your approval |
+| `/prune-instructions` | `$prune-instructions` | Cut agent-facing text: enforce what a check can, ablate the rest, and apply the pre-registered verdict |
 
 Every skill here satisfies the same nine rules: name parity, description
 grammar, invocation mode, Codex descriptor, slash command, evals, catalog and
@@ -369,7 +371,7 @@ command for workflows marked `disable-model-invocation: true`.
 - An agent platform that supports skills (Claude Code, Codex, Antigravity CLI, Grok Build, Pi, Gemini CLI, GitHub Copilot CLI, OpenCode, etc.)
 - Git repository
 - Git 2.45+ for `diff-summary`
-- Python 3.10+ (for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, and `make-bot-ui`; standard library only)
+- Python 3.10+ (for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui`, and `prune-instructions`; standard library only)
 
 ## License
 

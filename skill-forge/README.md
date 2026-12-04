@@ -4,7 +4,8 @@
 
 Author skill packages against one contract, and prove every packaged skill still
 satisfies it. `skill-forge` writes the package; `skill-audit` checks it;
-`reflect` turns what a session taught into a lasting change.
+`reflect` turns what a session taught into a lasting change;
+`prune-instructions` cuts agent-facing text down to what earns its context.
 
 ## Why it is different
 
@@ -25,13 +26,13 @@ their executable form and exits non-zero, so it works as a merge gate.
 Global:
 
 ```bash
-npx skills add -y -g chann/skills --skill skill-forge --skill skill-audit --skill reflect
+npx skills add -y -g chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions
 ```
 
 Project-local:
 
 ```bash
-npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect
+npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions
 ```
 
 ## Usage
@@ -41,6 +42,7 @@ npx skills add chann/skills --skill skill-forge --skill skill-audit --skill refl
 | `/skill-forge [request]` | `$skill-forge [request]` | Create or repair a skill package, then publish and prove it |
 | `/skill-audit [skill or path]` | `$skill-audit [skill or path]` | Report every packaged skill that violates the contract |
 | `/reflect [session \| repo]` | `$reflect [session \| repo]` | Turn lessons from the session or repository history into enforcement, after your approval |
+| `/prune-instructions` | `$prune-instructions` | Replace agent-facing text with checks, then keep only what a blinded ablation proves |
 
 Examples:
 
@@ -51,6 +53,8 @@ $skill-forge rename gen-docs to project-docs
 $skill-audit diff-summary
 /reflect
 $reflect repo
+/prune-instructions
+$prune-instructions
 ```
 
 Run the auditor directly when you want it in CI:
@@ -84,6 +88,17 @@ hook first; then an edit to the skill that owns the behavior; the agent
 instruction file last. It presents Accepted, Rejected, and Backlog and edits
 nothing until you approve.
 
+## Prune instructions
+
+`prune-instructions` inventories every instruction, rule, skill, command, and
+doc file by byte size and classifies each claim. It deletes what restates the
+code, and deletes the prose for an enforceable claim only after the new lint,
+type, or test has been seen failing. What is left to judgment goes through a
+blinded ablation whose tasks, rubric, arms, and margin are fixed before the first
+run; a larger arm wins only by at least the margin. If the eval does not run, no
+judgment text is deleted. It takes no argument, works on a local branch, never
+pushes, and leaves a record with the scorecard under `.instruction-audits/`.
+
 ## Package layout
 
 ```text
@@ -92,6 +107,7 @@ skill-forge/
 ├── commands/skill-forge.md
 ├── commands/skill-audit.md
 ├── commands/reflect.md
+├── commands/prune-instructions.md
 ├── skills/skill-forge/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
@@ -108,6 +124,11 @@ skill-forge/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
 │   └── evals/evals.json
+├── skills/prune-instructions/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── evals/evals.json
+│   └── scripts/prune_instructions.py
 ├── README.md
 └── README.ko.md
 ```
@@ -115,7 +136,7 @@ skill-forge/
 ## Requirements
 
 - An agent platform that supports skills
-- `python3` for the auditor (standard library only)
+- `python3` for the auditor and `prune-instructions` (standard library only)
 
 ## License
 
