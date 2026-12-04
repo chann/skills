@@ -17,8 +17,8 @@ and fill it as each step finishes. Work on a local branch and never push.
 ## 1. Inventory and classify
 
 Run `python3 "$S" inventory` in the repository. It lists every instruction,
-rule, skill, command, and doc file with its byte size and kind; `root` files
-load into every session. In the record, list each file's claims and give every
+rule, skill, command, and doc file with its byte size and kind; `root` marks
+the files a host loads on its own. In the record, list each file's claims and give every
 claim one class:
 
 - **restates** — the code, the types, or a config file already says it.
