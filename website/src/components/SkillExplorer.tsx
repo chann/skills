@@ -14,6 +14,10 @@ import { withFlags } from "./Text";
 
 type Filter = "all" | SkillCategory;
 
+function linkedSkillId(skills: LocalizedSkill[]) {
+  return skills.find((skill) => `#skill-${skill.id}` === window.location.hash)?.id;
+}
+
 interface SkillExplorerProps {
   skills: LocalizedSkill[];
   categories: SiteContent["categories"];
@@ -29,8 +33,13 @@ export function SkillExplorer({
 }: SkillExplorerProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<LocalizedSkill["id"]>(skills[0].id);
+  const [selectedId, setSelectedId] = useState<LocalizedSkill["id"]>(
+    () => linkedSkillId(skills) ?? skills[0].id,
+  );
+  const [linkVisit, setLinkVisit] = useState(0);
   const reduceMotion = useReducedMotion();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLElement>(null);
 
   const filtered = useMemo(() => {
@@ -59,22 +68,35 @@ export function SkillExplorer({
 
   useEffect(() => {
     const openFromHash = () => {
-      const linked = skills.find((skill) => `#skill-${skill.id}` === window.location.hash);
-      if (!linked) return;
+      const id = linkedSkillId(skills);
+      if (!id) return;
       setFilter("all");
       setQuery("");
-      setSelectedId(linked.id);
-      window.requestAnimationFrame(() => {
-        detailRef.current?.scrollIntoView({
-          behavior: reduceMotion ? "auto" : "smooth",
-          block: "center",
-        });
-      });
+      setSelectedId(id);
+      setLinkVisit((visit) => visit + 1);
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
+
+  // A link to a skill shows the explorer with that skill's row and its detail both in view.
+  useEffect(() => {
+    if (!linkVisit) return;
+    const frame = window.requestAnimationFrame(() => {
+      const list = listRef.current;
+      const row = list?.querySelector<HTMLElement>(`[data-skill-id="${selectedId}"]`);
+      if (list && row) {
+        const offset = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        list.scrollTop += offset - (list.clientHeight - row.offsetHeight) / 2;
+      }
+      bodyRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [linkVisit]);
 
   const selectSkill = (id: LocalizedSkill["id"]) => {
     setSelectedId(id);
@@ -169,8 +191,9 @@ export function SkillExplorer({
       </div>
 
       {selected ? (
-        <div className="explorer__body">
+        <div className="explorer__body" ref={bodyRef}>
           <div
+            ref={listRef}
             className="skill-list"
             id="skill-list"
             role="group"
@@ -181,6 +204,7 @@ export function SkillExplorer({
                 <motion.button
                   layout={!reduceMotion}
                   key={skill.id}
+                  data-skill-id={skill.id}
                   type="button"
                   className={`skill-row${
                     selected.id === skill.id ? " is-selected" : ""

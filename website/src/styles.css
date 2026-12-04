@@ -147,7 +147,8 @@ code {
 #tagline,
 #lifecycle,
 #router,
-#install {
+#install,
+.explorer__body {
   scroll-margin-top: 92px;
 }
 
