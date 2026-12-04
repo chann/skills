@@ -58,6 +58,7 @@ next, when to pause, and the final reply.
 | A fork an experiment can settle | none, inline | prototype |
 | Several competing attempts at one artifact | `arena` | prototype |
 | Measure the behavior of a skill, prompt, model, or agent setup | none, inline | eval |
+| Cut agent instructions, rules, skills, and docs down to what an ablation proves | `prune-instructions` | eval |
 | An ask still too vague to plan, or a spec to write first | `review-me` | spec |
 | A plan or design with open decisions | `review-me`, `plan-summary` | plan |
 | Review a change for defects and reach | `interrogate`, `blast-radius` | review |

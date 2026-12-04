@@ -141,6 +141,7 @@ spec, api-design, ui, security, instrumentation, migration, ci, launch
 | 실험으로 정할 수 있는 갈림길 | 없음, 직접 진행 | prototype |
 | 같은 결과물을 두고 경쟁하는 여러 시도 | `arena` | prototype |
 | 스킬, 프롬프트, 모델, 에이전트 구성 평가 | 없음, 직접 진행 | eval |
+| 에이전트 지침, 규칙, 스킬, 문서를 ablation으로 증명된 것만 남기기 | `prune-instructions` | eval |
 | 계획하기엔 아직 모호한 요청, 또는 먼저 써야 하는 스펙 | `review-me` | spec |
 | 열린 결정이 남은 계획이나 설계 | `review-me`, `plan-summary` | plan |
 | 변경의 결함과 영향 범위 리뷰 | `interrogate`, `blast-radius` | review |
