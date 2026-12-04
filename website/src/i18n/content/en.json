@@ -481,6 +481,12 @@
       "whenToUse": "When you want what this work taught turned into a rule so the same mistake is not repeated. Choose session (the default) or repo",
       "result": "Three lists to approve before any edit: Accepted, Rejected, and Backlog. After approval, each edit is proven by a check that fails on the past mistake first",
       "example": "$reflect repo"
+    },
+    "prune-instructions": {
+      "summary": "Inventories every instruction, rule, skill, command, and doc file by byte size, and cuts agent-facing text down to what earns its context.",
+      "whenToUse": "When your AGENTS.md, agent instructions, skills, and docs have grown and you want to keep only what actually helps",
+      "result": "Text that restates the code is deleted, and each enforceable claim moves into a lint, type, or test seen failing before its prose goes. A blinded ablation with a prune rule fixed before the first run then deletes what fails it, leaving a scorecard under .instruction-audits/. Works on a local branch and never pushes",
+      "example": "$prune-instructions"
     }
   },
   "notFound": {

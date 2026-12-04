@@ -40,7 +40,8 @@ export type SkillId =
   | "handoff"
   | "skill-forge"
   | "skill-audit"
-  | "reflect";
+  | "reflect"
+  | "prune-instructions";
 
 export interface SkillDefinition {
   id: SkillId;
@@ -316,5 +317,14 @@ export const skillDefinitions = [
     claudeSelector: "/reflect",
     codexSelector: "$reflect",
     tags: ["lessons", "session", "repo", "enforcement"],
+  },
+  {
+    id: "prune-instructions",
+    title: "Prune Instructions",
+    category: "meta",
+    packageDir: "skill-forge",
+    claudeSelector: "/prune-instructions",
+    codexSelector: "$prune-instructions",
+    tags: ["instructions", "agents-md", "docs", "ablation", "eval", "lint", "context"],
   },
 ] as const satisfies readonly SkillDefinition[];
