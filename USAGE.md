@@ -1,6 +1,6 @@
 # skills — Usage
 
-This repository exposes 29 canonical workflows and 33 installable Codex selectors across 19 workflow plugins. The 33 selectors are the 29 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
+This repository exposes 30 canonical workflows and 34 installable Codex selectors across 19 workflow plugins. The 34 selectors are the 30 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
 
 ## Installation
 
@@ -24,7 +24,7 @@ install into the current project.
 npx skills add -y -g chann/skills --skill gen-docs
 ```
 
-Use `--skill <name>` with the actual skill name. The 33 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `bug-hunt`, `gen-docs`, `unslop`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, and `reflect`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
+Use `--skill <name>` with the actual skill name. The 34 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `bug-hunt`, `gen-docs`, `unslop`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
 
 Every skill works when installed alone. The four aliases are the one exception: each runs the installed `git-commit` with a fixed mode and refuses when `git-commit` is missing.
 
@@ -46,7 +46,7 @@ Every skill works when installed alone. The four aliases are the one exception: 
 | Comment cleanup | `npx skills add chann/skills --skill no-comments` |
 | A page that wakes a bot | `npx skills add chann/skills --skill make-bot-ui` |
 | Bug hunting and research | `npx skills add chann/skills --skill bug-hunt --skill research-brief` |
-| Skill authoring | `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect` |
+| Skill authoring | `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions` |
 
 To inspect the available names first, run `npx skills add chann/skills -l --full-depth`.
 
@@ -117,6 +117,7 @@ For the deepest per-skill detail, see each plugin's own README: [chann-mode](cha
 > /skill-forge add a CI triage skill       # author a package and publish every surface
 > /skill-audit                             # report packages that break the skill contract
 > /reflect repo                            # turn repeated mistakes into enforcement
+> /prune-instructions                     # keep only the agent text that earns its context
 ```
 
 ### Explicit selectors
@@ -160,6 +161,7 @@ command reference below.
 | Skill package authoring | `/skill-forge` | `$skill-forge` |
 | Skill contract audit | `/skill-audit` | `$skill-audit` |
 | Lessons into enforcement | `/reflect` | `$reflect` |
+| Agent-instruction pruning | `/prune-instructions` | `$prune-instructions` |
 
 ### Migrating from the previous lineup
 
@@ -530,15 +532,16 @@ does not trigger a reinstall automatically.
 
 Codex invokes `$handoff [frontend | backend | session] [scope]`. The audience is resolved from the argument, then the request's wording, then the diff, and the first line says which one was chosen and why. Scopes can be the current working tree, staged changes, a commit range such as `HEAD~5..HEAD`, a branch comparison such as `main...feature`, or user-provided session context; the user-specified scope is preserved and unverified tests, deploys, or runtime behavior are marked unverified. `frontend` says `client action 없음` when nothing client-visible changed. `session` hands off the session itself, so its scope is the conversation plus the repository state; every claim that something works names the command that proved it, everything else is recorded as unproven, and the document ends with a copyable resume prompt. Secrets are redacted from quoted commands and logs, and nothing is committed or pushed. To rebuild your own context from past work, use `recall`.
 
-### skill-forge, skill-audit, and reflect
+### skill-forge, skill-audit, reflect, and prune-instructions
 
 | Command | Action |
 |---|---|
 | `/skill-forge [skill name or request]` | Author or repair a skill package and publish its catalog entry, four locales, counts, and tests in the same change |
 | `/skill-audit [skill or repository path]` | Report every packaged skill that violates a contract rule, with the rule, skill, and file |
 | `/reflect [session \| repo]` | Keep the lessons that will still hold in six months, route each to the strongest enforcement that works, and stop at Accepted, Rejected, and Backlog lists before editing anything |
+| `/prune-instructions` | Inventory agent-facing text, replace enforceable claims with checks, and keep the rest only where a blinded ablation shows a measurable gain |
 
-Codex invokes the same workflows as `$skill-forge`, `$skill-audit`, and `$reflect`. The audit is read-only unless the
+Codex invokes the same workflows as `$skill-forge`, `$skill-audit`, `$reflect`, and `$prune-instructions`. The audit is read-only unless the
 user asks for the repairs, and neither authoring workflow relaxes a contract rule to make
 a package pass. Run the auditor directly to use it as a merge gate:
 
@@ -548,6 +551,8 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 ```
 
 `reflect` takes `session` (this conversation, the default) or `repo` (recent commits, reverts, review comments, and agent-instruction files). It prefers a script, lint, test, or hook, then an edit to the skill that owns the behavior, and the agent-instruction file last. Edits happen only after you approve.
+
+`prune-instructions` takes no argument. It works on a local branch and never pushes. It inventories every instruction, rule, skill, command, and doc file by byte size and classifies each claim as restating the code, enforceable, or judgment. A restating claim is deleted; an enforceable one is deleted only after its new check has been seen failing. The tasks, rubric, arms, and margin of the ablation are fixed before the first run, and a larger arm wins only by at least the margin. If the eval does not run, no judgment text is deleted. The record is `.instruction-audits/<YYYY-MM-DD>-<slug>.md`.
 
 ## Configuration
 
@@ -573,6 +578,7 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 | `.work-summaries/` | `recall` | Markdown work reports, written only on request; gitignored |
 | `.bug-hunts/` | `bug-hunt` | Diagnosis records; gitignored |
 | `.research/` | `research-brief` | Cited briefs; gitignored |
+| `.instruction-audits/` | `prune-instructions` | Audit record with the pre-registered ablation and its scorecard |
 | `~/.claude/settings.json` | `long-task` | Stop hook installed under `hooks.Stop` on first run |
 
 `.build-reinstall.yaml` is optional read-only project configuration. The skill
@@ -664,5 +670,5 @@ commands.
 - An agent platform that supports skills (Claude Code, Codex, Antigravity CLI, Grok Build, Pi, Gemini CLI, GitHub Copilot CLI, OpenCode, …)
 - A Git repository
 - Git 2.45+ for `diff-summary`
-- Python 3.10+ for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, and `make-bot-ui` (standard library only — nothing to install)
+- Python 3.10+ for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui`, and `prune-instructions` (standard library only — nothing to install)
 - `gh` is optional; `why` reads pull-request and issue threads through it, and a `recall` brief uses it for PR state

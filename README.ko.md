@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-소프트웨어 엔지니어링을 위한 29개의 실용적인 에이전트 워크플로와 33개의 설치 가능한 Codex selector를 19개 플러그인으로 제공합니다.
+소프트웨어 엔지니어링을 위한 30개의 실용적인 에이전트 워크플로와 34개의 설치 가능한 Codex selector를 19개 플러그인으로 제공합니다.
 
 ## Website
 
@@ -67,6 +67,7 @@ $chann this endpoint got slow, find out why and fix it
 | meta | **[skill-forge](skill-forge/README.ko.md)** | 스킬 패키지를 하나의 규칙에 맞춰 만들거나 고치고, 필요한 공개 문서까지 함께 갱신 |
 | meta | **[skill-audit](skill-forge/README.ko.md)** | 규칙을 어긴 스킬 패키지를 모두 보고. 위반이 있으면 0이 아닌 종료 코드를 돌려줌 |
 | meta | **[reflect](skill-forge/README.ko.md)** | 세션이나 저장소에서 배운 것을 승인을 받은 뒤 실제 장치로 바꿈 |
+| meta | **[prune-instructions](skill-forge/README.ko.md)** | 에이전트가 읽는 문서를 린트, 타입, 테스트로 바꾸고, 블라인드 ablation으로 효과가 확인된 것만 남김 |
 
 ## 설치 방법
 
@@ -112,7 +113,7 @@ Build를 쓰려면 명령의 `claude-code codex`를 아래 표의 해당 에이�
 - 자연스러운 문장: `npx skills add chann/skills --skill unslop`
 - 주석 정리: `npx skills add chann/skills --skill no-comments`
 - 봇을 깨우는 페이지: `npx skills add chann/skills --skill make-bot-ui`
-- 스킬 작성: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect`
+- 스킬 작성: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
 설치 가능한 이름을 먼저 보려면 `npx skills add chann/skills -l --full-depth`를 실행하세요.
 플러그인마다 전역 설치와 프로젝트 설치 방법이 각 README에 있습니다.
@@ -285,6 +286,7 @@ Pi에서는 `/skill:diff-summary --md`처럼 `/skill:이름`을 사용합니다.
 | `/skill-forge [스킬-이름-또는-요청]` | `$skill-forge [스킬-이름-또는-요청]` | 스킬 패키지를 만들거나 고치고 공개 문서까지 함께 갱신 |
 | `/skill-audit [스킬-또는-경로]` | `$skill-audit [스킬-또는-경로]` | 규칙을 어긴 스킬 패키지를 모두 보고 |
 | `/reflect [session \| repo]` | `$reflect [session \| repo]` | 배운 것을 스크립트, 테스트, 훅, 스킬 수정으로 바꿈. 승인을 받은 뒤 적용 |
+| `/prune-instructions` | `$prune-instructions` | 에이전트가 읽는 문서 줄이기. 검사할 수 있는 것은 검사로 바꾸고, 나머지는 ablation한 뒤 미리 정한 판정을 적용 |
 
 이 저장소의 모든 스킬은 같은 규칙 9개를 지킵니다. 이름 일치, 설명 문법, 호출
 방식 선언, Codex 설명 파일, 슬래시 명령, eval, 카탈로그와 4개 언어 동기화,
@@ -366,7 +368,7 @@ Antigravity CLI에서는 `/이름`, Pi에서는 `/skill:이름`을 씁니다.
 - 스킬을 지원하는 에이전트 플랫폼 (Claude Code, Codex, Antigravity CLI, Grok Build, Pi, Gemini CLI, GitHub Copilot CLI, OpenCode 등)
 - Git 저장소
 - `diff-summary` 사용 시 Git 2.45+
-- Python 3.10+ (`interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui` 사용 시 필요. 표준 라이브러리만 사용)
+- Python 3.10+ (`interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui`, `prune-instructions` 사용 시 필요. 표준 라이브러리만 사용)
 
 ## 라이선스
 
