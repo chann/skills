@@ -19,6 +19,7 @@ const argumentOnlyExamples = new Set([
   "interrogate",
   "plan-summary",
   "reflect",
+  "prune-instructions",
   "skill-audit",
   "unslop",
 ]);
@@ -53,8 +54,8 @@ const canonicalIds = [...skillsSource.matchAll(/^\s+id: "([^"]+)",$/gm)].map(
   (match) => match[1],
 );
 
-if (canonicalIds.length !== 29 || new Set(canonicalIds).size !== 29) {
-  throw new Error(`Expected 29 unique canonical skill IDs, found ${canonicalIds.length}.`);
+if (canonicalIds.length !== 30 || new Set(canonicalIds).size !== 30) {
+  throw new Error(`Expected 30 unique canonical skill IDs, found ${canonicalIds.length}.`);
 }
 
 const localizedContent = Object.fromEntries(
@@ -91,7 +92,7 @@ for (const locale of requiredLocales) {
   const localizedIds = Object.keys(content.skills ?? {});
   const missing = canonicalIds.filter((id) => !localizedIds.includes(id));
   const extra = localizedIds.filter((id) => !canonicalIds.includes(id));
-  if (localizedIds.length !== 29 || missing.length || extra.length) {
+  if (localizedIds.length !== 30 || missing.length || extra.length) {
     throw new Error(
       `${locale}: skill IDs differ (missing: ${missing.join(", ") || "none"}; extra: ${extra.join(", ") || "none"}).`,
     );
