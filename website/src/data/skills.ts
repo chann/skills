@@ -1,3 +1,5 @@
+import type { LocalizedSkill } from "../i18n/content";
+
 export const categoryOrder = [
   "mode",
   "understand",
@@ -64,7 +66,7 @@ export const skillDefinitions = [
     packageDir: "chann-mode",
     claudeSelector: "/chann",
     codexSelector: "$chann",
-    tags: ["router", "playbook", "evidence", "trace", "benchmark", "visual parity", "design reference", "eval", "pull request"],
+    tags: ["router", "playbook", "explicit selector", "evidence", "trace", "benchmark", "visual parity", "design reference", "eval", "pull request"],
   },
   {
     id: "how",
@@ -145,7 +147,7 @@ export const skillDefinitions = [
     packageDir: "review-me",
     claudeSelector: "/review-me",
     codexSelector: "$review-me",
-    tags: ["review", "decision", "design", "plan", "interview"],
+    tags: ["review", "decision", "design", "plan", "interview", "explicit selector"],
   },
   {
     id: "arena",
@@ -217,7 +219,7 @@ export const skillDefinitions = [
     packageDir: "build-reinstall",
     claudeSelector: "/build-reinstall",
     codexSelector: "$build-reinstall",
-    tags: ["build", "install", "verify", "sha256"],
+    tags: ["build", "install", "reinstall", "local app", "cli", "verify", "sha256"],
   },
   {
     id: "interrogate",
@@ -245,7 +247,7 @@ export const skillDefinitions = [
     claudeSelector: "/git-commit",
     codexSelector: "$git-commit",
     aliases: ["/gcr", "$gcr", "/gcpr", "$gcpr", "/gcprm", "$gcprm", "/gcprd", "$gcprd"],
-    tags: ["git", "commit", "push", "merge", "deploy", "rewrite"],
+    tags: ["git", "commit", "checkpoint", "push", "merge", "deploy", "rewrite"],
   },
   {
     id: "git-merge",
@@ -254,7 +256,7 @@ export const skillDefinitions = [
     packageDir: "git-skill",
     claudeSelector: "/git-merge",
     codexSelector: "$git-merge",
-    tags: ["git", "merge", "branch", "safety"],
+    tags: ["git", "local merge", "branch", "safety"],
   },
   {
     id: "git-resolve-conflicts",
@@ -338,3 +340,28 @@ export const skillDefinitions = [
     tags: ["instructions", "agents-md", "docs", "ablation", "eval", "lint", "context"],
   },
 ] as const satisfies readonly SkillDefinition[];
+
+export function filterSkills(
+  skills: LocalizedSkill[],
+  query: string,
+  filter: "all" | SkillCategory,
+) {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  return skills.filter((skill) => {
+    const matchesFilter = filter === "all" || skill.category === filter;
+    const haystack = [
+      skill.id,
+      skill.title,
+      skill.summary,
+      skill.whenToUse,
+      skill.codexSelector,
+      skill.claudeSelector,
+      skill.example,
+      ...(skill.aliases ?? []),
+      ...skill.tags,
+    ]
+      .join(" ")
+      .toLocaleLowerCase();
+    return matchesFilter && (!normalizedQuery || haystack.includes(normalizedQuery));
+  });
+}

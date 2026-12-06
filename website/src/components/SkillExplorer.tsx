@@ -5,7 +5,7 @@ import {
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { categoryOrder, type SkillCategory } from "../data/skills";
+import { categoryOrder, filterSkills, type SkillCategory } from "../data/skills";
 import { formatMessage, type LocalizedSkill } from "../i18n/content";
 import type { CatalogContent, Locale, SiteContent } from "../i18n/types";
 import { CopyButton } from "./CopyButton";
@@ -46,26 +46,7 @@ export function SkillExplorer({
   const listRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLElement>(null);
 
-  const filtered = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    return skills.filter((skill) => {
-      const matchesFilter = filter === "all" || skill.category === filter;
-      const haystack = [
-        skill.id,
-        skill.title,
-        skill.summary,
-        skill.whenToUse,
-        skill.codexSelector,
-        skill.claudeSelector,
-        skill.example,
-        ...(skill.aliases ?? []),
-        ...skill.tags,
-      ]
-        .join(" ")
-        .toLocaleLowerCase();
-      return matchesFilter && (!normalizedQuery || haystack.includes(normalizedQuery));
-    });
-  }, [filter, query]);
+  const filtered = useMemo(() => filterSkills(skills, query, filter), [skills, query, filter]);
 
   const selected =
     filtered.find((skill) => skill.id === selectedId) ?? filtered[0] ?? null;
