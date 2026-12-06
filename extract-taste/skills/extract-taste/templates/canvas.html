@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clay and Ink</title>
+  <style>
+    :root {
+      --ground: #f4ece4;
+      --paper: #fffaf4;
+      --ink: #29201c;
+      --line: #ccb7aa;
+      --accent: #894630;
+      --display: Georgia, serif;
+      --body: system-ui, sans-serif;
+      --gap: 1rem;
+      --radius: .5rem;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ground);
+      font: 1rem/1.55 var(--body);
+    }
+    main { max-width: 72rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    header { max-width: 55ch; margin-bottom: calc(2 * var(--gap)); }
+    h1, h2, .display { font-family: var(--display); line-height: 1.1; }
+    h1 { font-size: clamp(2.75rem, 7vw, 5rem); margin: 0; }
+    h2 { margin-top: 0; font-size: 1.5rem; }
+    .display { font-size: 2rem; }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: var(--gap);
+    }
+    .examples section {
+      min-width: 0;
+      padding: var(--gap);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      overflow-wrap: anywhere;
+    }
+    .swatches { list-style: none; padding: 0; display: grid; gap: .5rem; }
+    .swatches li { display: flex; align-items: center; gap: .625rem; }
+    .swatches span {
+      width: 1.75rem;
+      height: 1.75rem;
+      flex: none;
+      background: var(--swatch);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    summary:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Clay and Ink</h1>
+      <ul>
+        <li>Set serif headings at 1.1 line height and body text at 1.55.</li>
+        <li>Keep sections 1rem apart and give each example the same inner padding.</li>
+        <li>Use a 1px warm border for depth and reserve rust for actions.</li>
+      </ul>
+    </header>
+    <div class="examples">
+      <section aria-labelledby="palette">
+        <h2 id="palette">Palette</h2>
+        <ul class="swatches">
+          <li><span style="--swatch: var(--ground)"></span>Ground #f4ece4</li>
+          <li><span style="--swatch: var(--paper)"></span>Paper #fffaf4</li>
+          <li><span style="--swatch: var(--ink)"></span>Ink #29201c</li>
+          <li><span style="--swatch: var(--line)"></span>Edge #ccb7aa</li>
+          <li><span style="--swatch: var(--accent)"></span>Action #894630</li>
+        </ul>
+      </section>
+      <section aria-labelledby="type">
+        <h2 id="type">Typography</h2>
+        <p class="display">A room for making</p>
+        <p>Georgia for headings. System sans at 1rem for reading.</p>
+      </section>
+      <section aria-labelledby="trait">
+        <h2 id="trait">Editorial panel</h2>
+        <p class="display">Open studio</p>
+        <p>Bring a sketchbook. The workbench is open on Saturday.</p>
+      </section>
+      <section aria-labelledby="application">
+        <h2 id="application">New application · pickup notice</h2>
+        <details>
+          <summary>Collect your prints</summary>
+          <p>Stop by the front desk between noon and four.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-소프트웨어 엔지니어링을 위한 30개의 실용적인 에이전트 워크플로와 34개의 설치 가능한 Codex selector를 19개 플러그인으로 제공합니다.
+소프트웨어 엔지니어링을 위한 31개의 실용적인 에이전트 워크플로와 35개의 설치 가능한 Codex selector를 20개 플러그인으로 제공합니다.
 
 ## Website
 
@@ -49,6 +49,7 @@ $chann this endpoint got slow, find out why and fix it
 | understand | **[diff-viewer](diff-summary/README.ko.md)** | 작업 트리의 원본 diff를 분석 없이 브라우저용 HTML로 렌더링 |
 | design | **[review-me](review-me/README.ko.md)** | 계획과 설계의 결정을 한 번에 하나씩 끝까지 검토. 직접 호출할 때만 실행 |
 | design | **[arena](swarm/README.ko.md)** | 하나의 산출물에 여러 시안을 경쟁시키고, 다른 벤더의 심사자가 점수를 매기면 가장 좋은 시안에 나머지의 장점을 옮겨 붙임 |
+| design | **[extract-taste](extract-taste/README.ko.md)** | 참고 화면에서 디자인 규칙과 CSS 토큰을 뽑아 다른 화면에도 쓸 수 있는 HTML 캔버스로 정리 |
 | build | **[bug-hunt](bug-hunt/README.ko.md)** | 버그를 재현하고 가설을 반증하며 원인을 좁힌 뒤, 먼저 실패한 검사로 수정을 고정 |
 | build | **[gen-docs](doc-skill/README.ko.md)** | README, 한국어 README, 아키텍처, 사용법 문서를 기존 문체를 유지하며 생성하거나 갱신 |
 | build | **[unslop](unslop/README.ko.md)** | AI가 쓴 한국어·영어 글을 뜻은 그대로 두고 사람이 쓴 것처럼 고쳐 씀 |
@@ -113,6 +114,7 @@ Build를 쓰려면 명령의 `claude-code codex`를 아래 표의 해당 에이�
 - 자연스러운 문장: `npx skills add chann/skills --skill unslop`
 - 주석 정리: `npx skills add chann/skills --skill no-comments`
 - 봇을 깨우는 페이지: `npx skills add chann/skills --skill make-bot-ui`
+- 참고 화면에서 디자인 규칙 추출: `npx skills add chann/skills --skill extract-taste`
 - 스킬 작성: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
 설치 가능한 이름을 먼저 보려면 `npx skills add chann/skills -l --full-depth`를 실행하세요.
@@ -216,6 +218,12 @@ Pi에서는 `/skill:diff-summary --md`처럼 `/skill:이름`을 사용합니다.
 | `/no-comments [파일 또는 diff]` | `$no-comments [파일 또는 diff]` | 설명용 주석을 지우고, 동의하면 제약을 코드로 옮김 |
 
 검토 프롬프트는 보고만 합니다. 받아들인 삭제만 적용합니다. 거절된 검토가 받아들인 항목을 버리지 않습니다. 확인해 볼 수 없는 바깥 규칙 주석은 남기고 검토로 표시합니다.
+
+### extract-taste → [상세](extract-taste/README.ko.md)
+
+| Claude Code | Codex | 동작 |
+|---|---|---|
+| `/extract-taste [참고 자료 또는 요청]` | `$extract-taste [참고 자료 또는 요청]` | 재사용할 디자인 캔버스를 `taste/`에 저장 |
 
 ### make-bot-ui → [상세](make-bot-ui/README.ko.md)
 

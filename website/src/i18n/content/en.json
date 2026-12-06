@@ -309,7 +309,7 @@
   },
   "skills": {
     "chann": {
-      "summary": "Chooses from 30 playbooks shared by Claude Code and Codex, then uses installed skills or follows the playbook directly.",
+      "summary": "Chooses one of 30 playbooks shared by Claude Code and Codex, then uses installed skills or follows the playbook directly. It can also route design extraction from a visual reference.",
       "whenToUse": "Invoke it for a feature, trace analysis, repeatable benchmark, visual comparison, agent evaluation, or pull request monitoring",
       "result": "The task outcome and evidence from the selected playbook, such as a trace diagnosis, benchmark results, image diffs, or PR status",
       "example": "$chann diagnose the slowdown from captures/startup.cpuprofile"
@@ -373,6 +373,12 @@
       "whenToUse": "When you want competing designs or drafts and only the best one kept. Not for mechanical tasks whose shape is already settled",
       "result": "The finished artifact, the base chosen and why, the judge's verdict, each graft with its source, what was rejected and why, and the verification result",
       "example": "$arena give me three landing page hero designs and keep the best one"
+    },
+    "extract-taste": {
+      "summary": "Turn a visual reference into an HTML canvas of design rules you can apply elsewhere.",
+      "whenToUse": "When you want to study color, type, spacing, or motion in a site, screenshot, app, or clip and carry it into new work",
+      "result": "A standalone HTML file under taste/ with CSS tokens, design rules, visual examples, and an original application",
+      "example": "$extract-taste extract the visual style of this screenshot"
     },
     "bug-hunt": {
       "summary": "Reproduce first, falsify hypotheses in a ledger, and pin the fix with a check that failed first.",

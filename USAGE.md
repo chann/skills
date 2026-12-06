@@ -1,6 +1,6 @@
 # skills — Usage
 
-This repository exposes 30 canonical workflows and 34 installable Codex selectors across 19 workflow plugins. The 34 selectors are the 30 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
+This repository exposes 31 canonical workflows and 35 installable Codex selectors across 20 workflow plugins. The 35 selectors are the 31 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
 
 ## Installation
 
@@ -24,7 +24,7 @@ install into the current project.
 npx skills add -y -g chann/skills --skill gen-docs
 ```
 
-Use `--skill <name>` with the actual skill name. The 34 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `bug-hunt`, `gen-docs`, `unslop`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
+Use `--skill <name>` with the actual skill name. The 35 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `bug-hunt`, `gen-docs`, `unslop`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
 
 Every skill works when installed alone. The four aliases are the one exception: each runs the installed `git-commit` with a fixed mode and refuses when `git-commit` is missing.
 
@@ -45,6 +45,7 @@ Every skill works when installed alone. The four aliases are the one exception: 
 | Natural prose | `npx skills add chann/skills --skill unslop` |
 | Comment cleanup | `npx skills add chann/skills --skill no-comments` |
 | A page that wakes a bot | `npx skills add chann/skills --skill make-bot-ui` |
+| Reusable design rules from a visual reference | `npx skills add chann/skills --skill extract-taste` |
 | Bug hunting and research | `npx skills add chann/skills --skill bug-hunt --skill research-brief` |
 | Skill authoring | `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions` |
 
@@ -144,6 +145,7 @@ command reference below.
 | Natural-prose rewrite | `/unslop` | `$unslop` |
 | Narration-comment cleanup | `/no-comments` | `$no-comments` |
 | Bot UI over a webhook | `/make-bot-ui` | `$make-bot-ui` |
+| Design canvas from a visual reference | `/extract-taste` | `$extract-taste` |
 | Build and reinstall | `/build-reinstall` | `$build-reinstall` |
 | Adversarial code review | `/interrogate` | `$interrogate` |
 | Change blast radius | `/blast-radius` | `$blast-radius` |
@@ -406,6 +408,15 @@ Codex invokes the same contract as `$unslop [text-or-file]`. In Korean the skill
 | `/no-comments [files or diff]` | Remove comments that only narrate the code. Encode a real constraint in a type, test, or lint when you agree |
 
 Codex invokes the same workflow as `$no-comments [files or diff]`. With no argument the scope is the current diff against the default branch, including the working tree. The reviewer prompt in the skill reports through a general subagent, or inline when the host has no subagent tool. The reviewer does not edit application code. A rejected review does not abort accepted findings. A comment about an outside rule that cannot be checked is kept and marked for review. A read-only defect review stays with `interrogate`.
+
+### extract-taste
+
+Attach a screenshot and ask “이 화면의 디자인 취향 뽑아줘,” or run
+`/extract-taste [reference or request]` in Claude Code or
+`$extract-taste [reference or request]` in Codex. The skill saves a standalone
+HTML canvas under `taste/<style-name>/index.html` with CSS tokens, design rules,
+working examples, and an original application. The canvas opens offline and
+omits identifying reference details. See the [package README](extract-taste/README.md).
 
 ### make-bot-ui
 

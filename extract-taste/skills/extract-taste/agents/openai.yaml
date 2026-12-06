@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Taste"
+  short_description: "Turn a visual reference into reusable rules and an offline HTML canvas"
+  default_prompt: "Use $extract-taste to extract design rules from my reference and build a reusable HTML canvas."

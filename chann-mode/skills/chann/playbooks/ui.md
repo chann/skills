@@ -2,6 +2,13 @@
 
 **You own what a person sees, hears, and can operate, on every input device.**
 
+For a design reference canvas, follow `extract-taste` when installed. Otherwise
+inspect the reference, record visual rules with measured values and estimates,
+and build an offline HTML canvas with original examples. Ask for an accessible
+reference if there is nothing to inspect. Keep reference
+identifiers and raw assets out of the canvas. Check the rendered canvas using
+the applicable steps below.
+
 1. Read what the project already has before adding anything: its design
    tokens, components, spacing and type scales, and its own checks. Build from
    those. A new color, size, or component needs a reason the existing ones

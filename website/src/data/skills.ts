@@ -23,6 +23,7 @@ export type SkillId =
   | "diff-viewer"
   | "review-me"
   | "arena"
+  | "extract-taste"
   | "bug-hunt"
   | "gen-docs"
   | "unslop"
@@ -63,7 +64,7 @@ export const skillDefinitions = [
     packageDir: "chann-mode",
     claudeSelector: "/chann",
     codexSelector: "$chann",
-    tags: ["router", "playbook", "evidence", "trace", "benchmark", "visual parity", "eval", "pull request"],
+    tags: ["router", "playbook", "evidence", "trace", "benchmark", "visual parity", "design reference", "eval", "pull request"],
   },
   {
     id: "how",
@@ -154,6 +155,15 @@ export const skillDefinitions = [
     claudeSelector: "/arena",
     codexSelector: "$arena",
     tags: ["design", "compare", "judge", "candidates"],
+  },
+  {
+    id: "extract-taste",
+    title: "Extract Taste",
+    category: "design",
+    packageDir: "extract-taste",
+    claudeSelector: "/extract-taste",
+    codexSelector: "$extract-taste",
+    tags: ["design", "visual style", "design tokens", "screenshot", "canvas", "디자인 취향"],
   },
   {
     id: "bug-hunt",

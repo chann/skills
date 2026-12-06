@@ -133,6 +133,7 @@ spec, api-design, ui, security, instrumentation, migration, ci, launch
 | 새 동작이나 바뀐 동작 | 없음, 직접 진행 | feature |
 | API, 모듈 경계, 공개 인터페이스 설계 | 없음, 직접 진행 | api-design |
 | 사람이 조작하는 화면을 만들거나 바꾸기 | 없음, 직접 진행 | ui |
+| 참고 화면에서 재사용할 디자인 규칙 뽑기 | `extract-taste` | ui |
 | 마이그레이션 전후 화면 일치 검증 | 없음, 직접 진행 | visual-parity |
 | 구조만 바꾸고 동작은 그대로 | 없음, 직접 진행 | refactoring |
 | 코드를 다시 말하는 주석, 또는 주석을 지워 달라는 요청 | `no-comments` | refactoring |

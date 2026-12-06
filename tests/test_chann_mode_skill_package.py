@@ -65,7 +65,7 @@ class ChannModeSkillPackageTests(unittest.TestCase):
             (PACKAGE / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
         self.assertEqual("chann-mode", metadata["name"])
-        self.assertEqual("0.6.0", metadata["version"])
+        self.assertEqual("0.7.0", metadata["version"])
         self.assertIn("playbooks", metadata["description"])
 
     def test_skill_is_explicit_only_on_both_selectors(self) -> None:
@@ -204,7 +204,8 @@ class ChannModeSkillPackageTests(unittest.TestCase):
         # Fails until the sibling revamp branches that add these skills are merged.
         packaged = {path.parent.name for path in ROOT.glob("*/skills/*/SKILL.md")}
         routed = {name for names, _ in routing_rows() for name in names}
-        self.assertEqual(29, len(routed))
+        self.assertEqual(30, len(routed))
+        self.assertIn((["extract-taste"], "ui"), routing_rows())
         self.assertTrue({"no-comments", "make-bot-ui"} <= routed)
         for names, playbook in routing_rows():
             if playbook == "review":

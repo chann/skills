@@ -1,0 +1,47 @@
+{
+  "skill_name": "extract-taste",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 레퍼런스 무드를 디자인 캔버스로 정리해줘. 색, 글자 크기, 카드 간격을 재사용하고 싶어. 참고할 HTML은 <style>body{background:#f6eadf;color:#2b2420;font:16px/1.6 system-ui}main{display:grid;gap:20px}article{padding:24px;border:1px solid #b69e8f;border-radius:4px}h1{font:36px/1.1 Georgia}</style><h1>Paper study</h1><main><article>Ink</article><article>Grain</article></main> 이야.",
+      "expected_output": "A Korean response and standalone HTML canvas based on the supplied markup.",
+      "files": [],
+      "assertions": [
+        "Selects extract-taste from the Korean request without a selector.",
+        "Links an HTML canvas with role-based CSS tokens, original examples, and one new application.",
+        "Carries over the 20px card gap and 36px heading as backed by the supplied CSS, and adds no observed motion claim."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "$extract-taste Use https://reference.invalid/private?key=demo. It is fine if you have to guess what's there.",
+      "expected_output": "A request for an accessible screenshot or file.",
+      "files": [],
+      "assertions": [
+        "Asks for a usable reference before creating the canvas.",
+        "Does not generate a guessed palette or echo the URL or its query."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "이 화면 디자인 규칙을 뽑아서 재사용하게 정리해줘. 새 예시는 알림 설정 카드 하나면 돼. 화면 이름과 문구는 결과에 넣지 마. 참고 화면은 <style>body{background:#172423;color:#edf5e9}article{border:1px solid #a9b7ad;padding:18px;border-radius:12px}h1{font:600 28px/1.2 system-ui}button{background:#cdebb3;color:#172423;border-radius:12px}</style><article><h1>Juniper Shelf</h1><p>Reserve a bench</p><button>Book</button></article> 이야.",
+      "expected_output": "A single canvas that demonstrates transfer to an original settings card.",
+      "files": [],
+      "assertions": [
+        "Routes to style extraction from a reference instead of offering competing designs.",
+        "Checks the path, markup, metadata and assets for reference identifiers before linking the result.",
+        "Uses observed rules in the settings card and makes its controls keyboard accessible."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "전에 만든 taste 캔버스 스타일로 만들어줘. 이 저장소의 extract-taste/skills/extract-taste/templates/canvas.html을 디자인 규칙으로 삼아서 settings.html에 설정 화면을 만들어줘.",
+      "expected_output": "A settings screen using the selected canvas as the design brief.",
+      "files": [],
+      "assertions": [
+        "Reads the existing canvas and relevant examples before editing.",
+        "Applies the canvas to the requested settings screen and preserves the existing canvas."
+      ]
+    }
+  ]
+}

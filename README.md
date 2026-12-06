@@ -2,7 +2,7 @@
 
 [🇰🇷 Korean](README.ko.md)
 
-30 practical agent workflows and 34 installable Codex selectors, packaged across 19 plugins.
+31 practical agent workflows and 35 installable Codex selectors, packaged across 20 plugins.
 
 ## Website
 
@@ -49,6 +49,7 @@ Eight stages, one row per workflow. Each name links to its plugin README.
 | understand | **[diff-viewer](diff-summary/README.md)** | Render the raw working-tree diff as a browser-readable HTML report, without analysis |
 | design | **[review-me](review-me/README.md)** | Review a plan or design one decision at a time until nothing is left unresolved; explicit-only |
 | design | **[arena](swarm/README.md)** | Race several attempts at one artifact, have a judge from another vendor score them, and graft the best parts onto one base |
+| design | **[extract-taste](extract-taste/README.md)** | Extract reusable design rules and CSS tokens from visual references into a standalone HTML canvas |
 | build | **[bug-hunt](bug-hunt/README.md)** | Diagnose a broken behavior by reproducing it, falsifying hypotheses in a ledger, and pinning the fix with a check that fails first |
 | build | **[gen-docs](doc-skill/README.md)** | Generate or update README, Korean README, architecture, and usage docs while preserving existing prose |
 | build | **[unslop](unslop/README.md)** | Rewrite AI-written Korean or English text so it reads like a person wrote it, without changing its meaning |
@@ -114,6 +115,7 @@ exception and need `git-commit` beside them.
 - Natural prose: `npx skills add chann/skills --skill unslop`
 - Comment cleanup: `npx skills add chann/skills --skill no-comments`
 - A page that wakes a bot: `npx skills add chann/skills --skill make-bot-ui`
+- Design rules from a screenshot or site: `npx skills add chann/skills --skill extract-taste`
 - Skill authoring: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
 To inspect the available names first, run `npx skills add chann/skills -l --full-depth`.
@@ -217,6 +219,12 @@ confirmed.
 | `/no-comments [files or diff]` | `$no-comments [files or diff]` | Strip narration comments and encode a real constraint when you agree |
 
 The reviewer prompt reports. Accepted deletions are applied afterwards. A rejected review does not abort accepted findings. A comment about an outside rule that cannot be checked is kept and marked for review.
+
+### extract-taste → [details](extract-taste/README.md)
+
+| Claude Code | Codex | Action |
+|---|---|---|
+| `/extract-taste [reference or request]` | `$extract-taste [reference or request]` | Save a reusable design canvas under `taste/` |
 
 ### make-bot-ui → [details](make-bot-ui/README.md)
 
