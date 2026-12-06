@@ -1,6 +1,6 @@
 ---
 name: long-task
-description: Use when the user asks to build a project end-to-end, run autonomous multi-hour or multi-day development, or orchestrate multi-milestone work without human intervention. Trigger phrases include "build this whole project", "implement this end-to-end", "do this autonomously", "run a long task", "long-running agent", "build it from scratch and don't ask", "/long-task", or "$long-task". Also use for lifecycle subcommands such as `/long-task status`, `/long-task pause`, `/long-task resume`, `/long-task clear`, and `/long-task complete`.
+description: Use when the user asks "이 프로젝트 처음부터 끝까지 진행해줘" or "밤새 단계별로 검증하면서 완성해줘" for a whole project, or requests autonomous multi-hour, multi-day, or multi-milestone development. Trigger phrases include "build this whole project", "implement this end-to-end", "do this autonomously", "run a long task", "long-running agent", "build it from scratch and don't ask", "/long-task", or "$long-task". Also use for lifecycle subcommands such as `/long-task status`, `/long-task pause`, `/long-task resume`, `/long-task clear`, and `/long-task complete`. Keeps progress in `.agent/` and delivers verified milestones. For parallelizing a single bounded task use swarm.
 ---
 
 # Long-Task Orchestrator

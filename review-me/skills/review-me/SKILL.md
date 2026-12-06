@@ -1,6 +1,6 @@
 ---
 name: review-me
-description: Use only when the user explicitly invokes "/review-me" in Claude Code or "$review-me" in Codex to review a plan, design, or consequential decision one question at a time. Runs a read-only decision-tree interview and ends with a confirmed record in which every consequential branch is resolved, ruled out, or deliberately deferred. For defects in a Git diff use interrogate instead.
+description: Use only when the user explicitly invokes "/review-me" in Claude Code or "$review-me" in Codex to review a plan, design, or consequential decision one question at a time, for example "$review-me 이 설계를 질문 하나씩 검토해줘". Runs a read-only decision-tree interview and ends with a confirmed record in which every consequential branch is resolved, ruled out, or deliberately deferred. For defects in a Git diff use interrogate instead.
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,10 @@ leaf-complete decision record: every consequential branch is resolved, ruled
 out with a reason, or deliberately deferred with a safe default.
 
 ## Session contract
+
+- Start the interview only on `/review-me` or `$review-me` from the user.
+  A general design review such as "이 설계 검토해줘" can be answered directly.
+  After an explicit start, continue the interview from the user's answers.
 
 - Keep exactly one decision question active. Wait for its answer before asking
   the next question.

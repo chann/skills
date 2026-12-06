@@ -7,8 +7,9 @@
    first; never ask what the code already answers.
 2. Close the gaps one question at a time, each with your guess and the
    reasoning behind it attached, so the user corrects a guess instead of
-   composing an answer. Use `review-me` when installed. Stop when you can
-   predict the answers to the next three questions you would ask. When several
+   composing an answer. Use an installed `review-me` only when the user
+   explicitly invokes `/review-me` or `$review-me`. Stop when you can predict
+   the answers to the next three questions you would ask. When several
    rounds do not get there, say which foundational piece is missing.
 3. When the ask is still a raw idea, widen before narrowing: name three to
    five distinct directions, one of them nobody asked for, then pick one

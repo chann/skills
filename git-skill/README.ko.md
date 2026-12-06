@@ -74,7 +74,11 @@ ln -s "$(pwd)/skills/git-skill" ~/.claude/skills/git-skill
 | `/git-resolve-conflicts` | `$git-resolve-conflicts` | 충돌로 멈춘 merge, rebase, cherry-pick, revert를 중단하지 않고 마무리 |
 | `/git-cleanup` | `$git-cleanup` | 끝난 워크트리를 제거하고 보호 브랜치에 머지된 로컬 브랜치를 삭제 |
 
-`gcr`, `gcpr`, `gcprm`, `gcprd`는 직접 호출할 때만 동작하는 별칭입니다. 자연어 요청으로는 시작되지 않고, 설치된 `git-commit`을 정해진 모드로 실행합니다.
+`gcr`, `gcpr`, `gcprm`, `gcprd`는 직접 호출할 때만 동작하는 별칭입니다. 설치된 `git-commit`을 정해진 모드로 실행합니다. 자연어로 요청하면
+`git-commit`이 범위를 판단합니다. “로컬에만 커밋해줘”는 로컬 커밋,
+“커밋하고 원격에도 올려줘”는 소스 브랜치 푸시까지 요청합니다. “배포는
+나중에”라면 배포를 보류하고, “현재 브랜치를 로컬 메인에 합쳐줘. 푸시는
+보류”라면 `git-merge`에서 계획을 확인받고 로컬에서 머지합니다.
 
 **예시:**
 
@@ -83,8 +87,10 @@ ln -s "$(pwd)/skills/git-skill" ~/.claude/skills/git-skill
 > 변경사항 의미 단위로 커밋해줘
 > 커밋하고 푸시해줘
 > 작업 중간중간 커밋 푸시해줘
-> $gcpr
-> $gcprm
+> $gcr 한국어 문구 수정해줘
+> $gcpr 작업 이어줘
+> $gcprm 승인한 변경 진행해줘
+> $gcprd 승인한 변경 진행해줘
 > 끝나면 main에 머지하고 배포해줘
 > /git-commit rewrite HEAD~5
 > dev에 머지해줘

@@ -91,8 +91,10 @@ natural language, and they run the installed `git-commit` with a fixed mode.
 > 변경사항 의미 단위로 커밋해줘
 > 커밋하고 푸시해줘
 > keep committing and pushing meaningful checkpoints as you work
-> $gcpr
-> $gcprm
+> $gcr 한국어 문구 수정해줘
+> $gcpr 작업 이어줘
+> $gcprm 승인한 변경 진행해줘
+> $gcprd 승인한 변경 진행해줘
 > 끝나면 main에 머지하고 배포해줘
 > /git-commit rewrite HEAD~5
 > dev에 머지해줘

@@ -37,6 +37,8 @@ npx skills add chann/skills --skill review-me
 
 ## Usage
 
+Start the interview by invoking `/review-me` or `$review-me`.
+
 | Claude Code | Codex | Action |
 |---|---|---|
 | `/review-me [topic]` | `$review-me [topic]` | Review one decision at a time until every relevant choice is resolved |

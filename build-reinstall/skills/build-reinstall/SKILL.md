@@ -1,6 +1,6 @@
 ---
 name: build-reinstall
-description: Use when the user explicitly invokes "/build-reinstall" or "$build-reinstall", or explicitly asks to build and reinstall a local app or CLI after finishing development work, including "빌드하고 다시 설치해줘", "새로 빌드해서 설치까지", or "rebuild and reinstall the CLI". Builds with project-owned commands, reinstalls only a proven build, and verifies that the installed copy matches it. Never start it on its own as a post-completion step.
+description: Use when the user explicitly invokes "/build-reinstall" or "$build-reinstall", or explicitly asks to build and reinstall a local app or CLI including "빌드하고 다시 설치해줘", "빌드해서 내 컴퓨터에 다시 깔아줘", "새로 빌드해서 설치까지", or "rebuild and reinstall the CLI". Builds with project-owned commands, reinstalls only a proven build, and verifies that the installed copy matches it. Never start it on its own as a post-completion step.
 ---
 
 # Build and Reinstall
@@ -8,8 +8,11 @@ description: Use when the user explicitly invokes "/build-reinstall" or "$build-
 Build first, reinstall only the proven output, then verify the installed result.
 Do not treat a successful build or install command as end-to-end proof.
 
-Run this workflow only after an explicit request. Do not turn it into an
-automatic completion hook.
+Run this workflow only on the selector or a direct request for both building
+and reinstalling. For "빌드만 해줘", follow the project's build instructions.
+A completion notice such as "작업 끝" leaves the installed copy alone. If the
+user says "설치는 보류", wait for a later request to reinstall. Keep installation
+out of automatic completion hooks.
 
 ## Discovery and configuration
 

@@ -4,8 +4,9 @@
 
 Build the current project, reinstall the newly built local app or CLI with the
 project's own commands, and verify that the installed copy matches the build.
-The workflow is explicit-only: finishing another task never triggers it
-automatically.
+Invoke the selector or ask directly for both steps, for example "rebuild and
+reinstall the CLI". A build-only request ends after the build. A completion
+notice or a request to defer installation leaves the installed copy alone.
 
 ## Installation
 

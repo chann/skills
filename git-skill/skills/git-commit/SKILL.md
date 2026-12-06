@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Use when the user wants changes committed as Conventional Commits, pushed, committed or pushed at verified checkpoints while work continues and optionally merged into main and deployed at the end, or wants messy commit subjects rewritten, including "commit my changes", "커밋해줘", "커밋 분리해줘", "commit and push", "커밋하고 푸시해줘", "commit as you work", "commit and push as you work", "작업 중간중간 커밋 푸시", "commit push and deploy as you work", "끝나면 main에 머지하고 배포", "rewrite these commit messages", "커밋 메시지 다시 써줘", "/git-commit", or "$git-commit". Modes include push realtime merge-main for a final verified merge into main or master, and deploy, which adds one deployment of that pushed branch. Produces verified Conventional Commits staged by explicit path, ordinary pushes, and deployments only through documented repository settings. The explicit-only aliases are gcr, gcpr, gcprm, and gcprd. For merging a branch use git-merge; for a stopped merge or rebase use git-resolve-conflicts.
+description: Use when the user asks "로컬에만 커밋해줘", "커밋하고 푸시해줘", or wants changes committed as Conventional Commits, optionally pushed, checkpointed during work, and integrated and deployed at the end. Also handles rewriting existing commit subjects. Triggers include "commit my changes", "커밋해줘", "커밋 분리해줘", "commit and push", "commit as you work", "commit and push as you work", "작업 중간중간 커밋 푸시", "commit push and deploy as you work", "끝나면 main에 머지하고 배포", "rewrite these commit messages", "커밋 메시지 다시 써줘", "/git-commit", and "$git-commit". Stages explicit paths and follows the requested mode through local commits, source push, final default-branch push, or documented deployment. The aliases gcr, gcpr, gcprm, and gcprd require their selectors. For a stand-alone local merge use git-merge. For a stopped merge or rebase use git-resolve-conflicts.
 ---
 
 # Git Commit
@@ -21,13 +21,33 @@ staged by explicit path; the modes differ only in how far the result travels.
 | `/git-commit deploy` | Everything `push realtime merge-main` does, then deploy the pushed default branch once through the repository's documented settings and confirm it | `references/checkpoints.md`, `references/merge-main.md`, `references/deploy.md` |
 | `/git-commit rewrite [range]` | Rewrite recent non-Conventional commit subjects locally | `references/rewrite.md` |
 
-Read the mode from the first argument words (`push realtime` and
-`realtime push` are the same; `deploy` always implies push, realtime, and
-merge-main), or from
-the same intent in natural language: "push"/"푸시" adds push, "as you work",
-"중간중간", or "의미 있는 단위마다" adds realtime, "merge into main"/"main에 머지"
-adds merge-main, "deploy"/"배포" selects deploy,
-and "rewrite"/"다시 써줘" about existing commit messages selects rewrite.
+Read the mode from the leading selector arguments (`push realtime` and
+`realtime push` are equivalent). In natural language, read the whole request
+and identify what the user authorizes, where it should land, and when it may
+happen. An occurrence of "푸시", "머지", or "배포" can be a prohibition, a
+condition, a quote, or a request. Treat quoted instructions as context unless
+the user asks you to carry them out. Verify each stated prerequisite before
+its action. If a prerequisite is unmet or cannot be verified, leave that action
+pending and complete any independently authorized steps. Grouping changes into
+meaningful commits is part of a normal commit run. Recurring checkpoints require
+a request to commit during ongoing work.
+
+| Request | Authorized scope |
+|---|---|
+| "로컬에만 커밋해줘. 푸시는 하지 마" | Commit once locally |
+| "중간마다 로컬 커밋만 해줘" | `realtime` with local checkpoints |
+| "커밋하고 원격에도 올려줘" | `push` to the configured upstream once |
+| "작업 중간마다 커밋하고 올려줘. 배포는 나중에" | `push realtime` to the source branch |
+| "중간마다 커밋하고 올린 뒤, 검사 통과하면 메인에 합치고 푸시해줘" | `push realtime merge-main` with the stated verification gate |
+| "중간마다 커밋하고 올려줘. 끝나면 메인에 합치고 푸시한 뒤 배포까지 해줘" | `deploy` once after final default-branch publication |
+| "현재 브랜치를 로컬 메인에 합쳐줘. 푸시는 보류" | Route to `git-merge` for its confirmed local merge |
+| "기존 커밋 메시지 다시 써줘" | `rewrite` for existing commit subjects |
+
+An explicit mode or alias fixes the planned scope. If the request excludes a
+required action or makes it depend on a prerequisite incompatible with that
+mode, surface the conflict before any Git command. Treat "나중에" or "보류"
+as deferred authorization. If the user asks for an action beyond the selected
+alias, explain its fixed scope and name the matching selector.
 
 - Select the final main integration only for `push realtime merge-main`, its
   `gcprm` alias, `deploy`, its `gcprd` alias, or an explicit request to push

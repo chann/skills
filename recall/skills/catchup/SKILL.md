@@ -1,6 +1,6 @@
 ---
 name: catchup
-description: Use when the user asks what happened in this conversation while they were away, including "지금까지 뭐 바뀌었어?", "자리 비운 동안 뭐 했는지 알려줘", "나 없는 동안 어떻게 됐어", "catch me up on this chat", "what changed since my last message", "what did I miss", "/catchup", or "$catchup". Produces a plain-language reply that opens with what waits on the user, then what happened, then each decision they must make, with live branch, PR, CI, and agent state checked first. Read-only. For other sessions or history use recall, and for a document another agent will read use handoff session.
+description: Use when the user asks "자리 비운 사이 이 대화에서 뭐 했어?" or otherwise wants to catch up on this conversation, including "지금까지 뭐 바뀌었어?", "자리 비운 동안 뭐 했는지 알려줘", "나 없는 동안 어떻게 됐어", "catch me up on this chat", "what changed since my last message", "what did I miss", "/catchup", or "$catchup". Produces a plain-language reply that opens with what waits on the user, then what happened, then each decision they must make, with live branch, PR, CI, and agent state checked first. Read-only. For other sessions or history use recall, and for a document another agent will read use handoff session.
 ---
 
 # Catchup

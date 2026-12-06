@@ -5,6 +5,8 @@ argument-hint: "[topic]"
 
 Use the **review-me** skill for a leaf-complete decision-tree review.
 
+Example: `/review-me 이 설계를 질문 하나씩 검토해줘`.
+
 Review target:
 - Use `$ARGUMENTS` when it is non-empty.
 - Otherwise use the plan, design, or decision already under discussion.

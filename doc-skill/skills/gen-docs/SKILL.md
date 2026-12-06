@@ -1,6 +1,6 @@
 ---
 name: gen-docs
-description: Use when a software project needs README, README.ko, ARCHITECTURE, or USAGE documentation created, refreshed, reorganized, translated, or kept in sync without clobbering existing prose, including explicit "/gen-docs" or "$gen-docs"
+description: Use when the user asks "리드미 갱신해줘", "README 갱신해줘", or "설치 문서를 지금 코드에 맞춰줘" for a software project. Creates, refreshes, reorganizes, translates, or syncs README, README.ko, ARCHITECTURE, or USAGE documentation while preserving existing prose. Select with "/gen-docs" or "$gen-docs". For a summary of a plan or spec use plan-summary. For wording edits alone use unslop.
 ---
 
 # Documentation Generator

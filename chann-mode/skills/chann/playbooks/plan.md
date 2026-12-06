@@ -5,8 +5,9 @@
 1. A change of one or two files whose approach is obvious needs no plan. Say
    that in one line and switch to the playbook that does the work.
 2. Settle every open question an experiment can settle by running it, under
-   the prototype playbook. Bring the user only product or preference calls;
-   when `review-me` is installed, use it for those, one decision at a time.
+   the prototype playbook. Bring the user only product or preference calls,
+   one decision at a time. Use an installed `review-me` for those decisions
+   only when the user explicitly invokes `/review-me` or `$review-me`.
 3. Write the plan to a file. Open with the goal, the done check, and the units
    in landing order with their dependency graph: which units start from the
    default branch and which wait for which.

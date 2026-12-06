@@ -1,6 +1,6 @@
 ---
 name: git-merge
-description: Use when the user asks to merge the current branch into main, dev, or another local branch and delete the merged source branch unless it is protected, including "merge to main", "main에 머지해줘", "merge this into dev", "dev에 머지해줘", "develop에 합쳐줘", "merge this branch into release and delete it", "/git-merge", or "$git-merge". Takes an optional target (main, dev, or a local branch name; dev falls back to develop; no argument means the repository default branch), shows a plan, waits for confirmation, merges without pushing, and deletes the source with git branch -d only. Refuses a dirty working tree and never force-deletes. To bulk-clean branches and worktrees that are already merged use git-cleanup; for a merge that stopped on conflicts use git-resolve-conflicts.
+description: Use when the user asks to merge the current branch into main, dev, or another local branch and delete the merged source branch unless it is protected, including "merge to main", "main에 머지해줘", "현재 브랜치를 로컬 메인에 합쳐줘. 푸시는 보류", "merge this into dev", "dev에 머지해줘", "develop에 합쳐줘", "merge this branch into release and delete it", "/git-merge", or "$git-merge". Takes an optional target (main, dev, or a local branch name; dev falls back to develop; no argument means the repository default branch), shows a plan, waits for confirmation, merges without pushing, and deletes the source with git branch -d only. Refuses a dirty working tree and never force-deletes. To bulk-clean branches and worktrees that are already merged use git-cleanup; for a merge that stopped on conflicts use git-resolve-conflicts.
 ---
 
 # Git Merge
@@ -8,6 +8,10 @@ description: Use when the user asks to merge the current branch into main, dev, 
 Merge the current branch into a target branch, then delete the source branch
 locally with `git branch -d` unless it is protected. Never `--force`, never
 `git branch -D`, never auto-resolve conflicts, never push.
+
+For "현재 브랜치를 로컬 메인에 합쳐줘. 푸시는 보류", resolve the local
+`main` target, show the usual plan, and wait for confirmation before merging.
+Apply the same local source-branch rules after the merge.
 
 ## Protected source branches
 

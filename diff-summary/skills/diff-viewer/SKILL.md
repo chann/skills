@@ -1,6 +1,6 @@
 ---
 name: diff-viewer
-description: Use when the user asks to render, inspect, open, or share the current git diff as a browser-readable HTML report, or explicitly invokes /diff-viewer, $diff-viewer, "diff viewer", "HTML diff", "split diff", or "unified diff".
+description: Use when the user asks "지금 diff를 HTML로 열어줘" or "수정 전후를 좌우로 보여줘" for the current Git changes, or asks to render, inspect, open, or share the current git diff as a browser-readable HTML report. Triggers include "/diff-viewer", "$diff-viewer", "diff viewer", "HTML diff", "split diff", and "unified diff". Displays the raw patch in HTML. For an explanation of the changes use diff-summary.
 ---
 
 # Diff Viewer
