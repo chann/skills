@@ -68,5 +68,15 @@
         "The missing context is recorded as unknown rather than inferred as done, tested, or approved."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "첨부한 설계 문서에서 목표와 범위, 미정 사항을 뽑아 요약해줘.",
+      "expected_skill": "plan-summary"
+    },
+    {
+      "prompt": "설계 문서는 빼고 이번 브랜치의 구현 diff에서 바뀐 동작만 요약해줘.",
+      "expected_skill": "diff-summary"
+    }
   ]
 }

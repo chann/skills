@@ -47,6 +47,8 @@ reporting them, because they cluster by cause:
 |---|---|
 | Many `C6` on one plugin | The plugin predates the evals rule |
 | `C2` with `C3` on one skill | The opening clause and the invocation flag drifted apart |
+| `C4` on a selector-only skill | Check the Codex implicit-invocation policy against the frontmatter |
+| `C6` on Korean first requests | Check both the positive and the neighboring or out-of-scope case in `routing` |
 | `C7` right after a rename | The catalog kept the old id |
 | `C9` alone | A skill was added or removed without updating the published counts |
 

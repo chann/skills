@@ -45,5 +45,15 @@
         "Does not read any agent history store"
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "내가 자리 비운 사이 이 채팅에서 어디까지 진행됐어?",
+      "expected_skill": "catchup"
+    },
+    {
+      "prompt": "지난달 다른 세션들에서 진행하던 결제 작업은 어디까지 갔지?",
+      "expected_skill": "recall"
+    }
   ]
 }

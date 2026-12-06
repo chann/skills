@@ -84,7 +84,7 @@
   "catalog": {
     "label": "Skill catalog",
     "title": ["Every workflow you need,", "all in one place."],
-    "description": "Tell chann the task first and it routes you to the right skill, or search by task or deliverable to choose yourself. Variants such as --md, --quiz, push, and realtime are arguments, not separate skills.",
+    "description": "Search by task or deliverable. To route a task to a playbook, start your request with $chann or /chann. Use --md, --quiz, push, and realtime as arguments to a skill.",
     "categoryNavigation": "Browse by category",
     "searchLabel": "Search skills",
     "searchPlaceholder": "Search tasks, deliverables, or skill names",
@@ -310,7 +310,7 @@
   "skills": {
     "chann": {
       "summary": "Chooses one of 30 playbooks shared by Claude Code and Codex, then uses installed skills or follows the playbook directly. It can also route design extraction from a visual reference.",
-      "whenToUse": "Invoke it for a feature, trace analysis, repeatable benchmark, visual comparison, agent evaluation, or pull request monitoring",
+      "whenToUse": "Use $chann or /chann to request a feature, trace analysis, repeatable benchmark, visual comparison, agent evaluation, or pull request monitoring.",
       "result": "The task outcome and evidence from the selected playbook, such as a trace diagnosis, benchmark results, image diffs, or PR status",
       "example": "$chann diagnose the slowdown from captures/startup.cpuprofile"
     },
@@ -363,10 +363,10 @@
       "example": "$diff-viewer"
     },
     "review-me": {
-      "summary": "Review every important choice in a plan or design so nothing is left unresolved.",
-      "whenToUse": "Before implementation, when ambiguous choices, boundaries, and failure or recovery conditions must be resolved",
+      "summary": "Review the important decisions in a plan or design in a one-question-at-a-time interview.",
+      "whenToUse": "Use $review-me or /review-me to resolve design decisions, boundaries, and recovery conditions before implementation.",
       "result": "Resolved choices, completion criteria for each one, acceptance examples, and an explicit deferral list",
-      "example": "$review-me review our billing migration plan"
+      "example": "$review-me review our billing migration plan one question at a time"
     },
     "arena": {
       "summary": "Runs one prompt on several candidates, has a judge from another vendor score them against a hidden rubric, and grafts the best parts of the others into the winner by hand.",
@@ -388,7 +388,7 @@
     },
     "gen-docs": {
       "summary": "Create or update core project docs while preserving existing wording.",
-      "whenToUse": "When README, architecture, or usage docs have drifted from the code",
+      "whenToUse": "When the README, developer onboarding instructions, architecture guide, or usage docs have drifted from the code",
       "result": "README, README.ko, ARCHITECTURE, and USAGE",
       "example": "$gen-docs"
     },
@@ -412,7 +412,7 @@
     },
     "build-reinstall": {
       "summary": "Build the current project, reinstall it with project-owned commands, and verify that the installed result matches the new build.",
-      "whenToUse": "After code work is complete and a local app or CLI must be replaced with the new build",
+      "whenToUse": "When you explicitly request both a new build and a reinstall of a local app or CLI.",
       "result": "Build, reinstall, smoke-check, and SHA-256 installed-artifact evidence",
       "example": "$build-reinstall"
     },
@@ -430,14 +430,14 @@
     },
     "git-commit": {
       "summary": "Groups changes into Conventional Commits. Choose a one-time commit, verified checkpoints, deployment, or a local subject rewrite.",
-      "whenToUse": "Use gcpr to push each verified checkpoint to the same-name remote source branch. Use gcprm to also integrate the source into main when the work is complete.",
-      "result": "gcprm runs checks on the integrated main, pushes main if they pass, and keeps the source branch. Use gcr for local checkpoints or gcprd to also deploy the pushed main once through documented repository settings.",
+      "whenToUse": "Ask for local commits, checkpoint pushes, or final integration and deployment as needed. Invoke a Git alias by typing its selector explicitly.",
+      "result": "gcr commits verified checkpoints locally. gcpr also pushes them to the working branch. gcprm then merges into the default branch, verifies it, and pushes it. gcprd also deploys the pushed default branch once using the repository’s documented settings.",
       "example": "$git-commit push realtime merge-main"
     },
     "git-merge": {
       "summary": "Merges the current branch into main, dev, or a local branch you name, and deletes the merged source branch unless it is protected.",
-      "whenToUse": "When you fold a feature branch into main or dev. With no argument it merges into the repository default branch",
-      "result": "A confirmed plan, a merge that is not pushed, and a source branch deleted only with git branch -d",
+      "whenToUse": "For a local-only merge into main, dev, or another target branch. With no argument, it uses the repository’s default branch.",
+      "result": "A confirmed plan, a local merge, and safe deletion of the source branch with git branch -d, unless it is protected.",
       "example": "$git-merge dev"
     },
     "git-resolve-conflicts": {

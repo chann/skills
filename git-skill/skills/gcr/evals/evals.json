@@ -42,5 +42,17 @@
         "The reply names /gcpr or /git-commit push realtime as the way to request pushes."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "/gcr 화면의 한국어 날짜 표기를 수정해줘.",
+      "expected_skill": "gcr",
+      "expected_mode": "realtime"
+    },
+    {
+      "prompt": "단계마다 검증한 변경을 로컬에만 커밋해줘.",
+      "expected_skill": "git-commit",
+      "expected_mode": "realtime"
+    }
   ]
 }

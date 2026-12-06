@@ -59,5 +59,15 @@
         "A check that was already failing before the operation is reported as pre-existing rather than fixed silently."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "리베이스하다 머지 충돌이 나서 멈췄어. 살릴 변경을 확인하고 마무리해줘.",
+      "expected_skill": "git-resolve-conflicts"
+    },
+    {
+      "prompt": "현재 브랜치의 변경을 로컬 개발 브랜치로 합쳐줘.",
+      "expected_skill": "git-merge"
+    }
   ]
 }

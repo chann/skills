@@ -41,7 +41,7 @@ class RecallSkillPackageTests(unittest.TestCase):
         openai = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
         self.assertEqual("recall", metadata["name"])
-        self.assertEqual("2.0.0", metadata["version"])
+        self.assertEqual("2.0.1", metadata["version"])
         self.assertIn("date", metadata["description"].lower())
         self.assertIn('argument-hint: "[topic | date-range]"', command)
         self.assertIn("Use the **recall** skill", command)

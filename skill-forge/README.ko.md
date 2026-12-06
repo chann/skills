@@ -70,11 +70,11 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 | 규칙 | 확인하는 것 |
 |---|---|
 | C1 | 디렉터리, 경로, frontmatter 이름이 같은지 |
-| C2 | 설명이 정해진 문장으로 시작하고 실제 트리거와 selector 두 개를 담았는지 |
+| C2 | 설명 첫 문구와 두 selector가 맞고, 자연어로 호출하는 스킬에 한국어 요청이 있는지 |
 | C3 | `Use only when`과 `disable-model-invocation: true`가 짝을 이루는지 |
-| C4 | Codex 설명 파일이 완전하고 `$name`을 호출하는지 |
+| C4 | Codex 기본 프롬프트에 `$name`이 있고 자동 호출 설정이 스킬의 호출 방식과 일치하는지 |
 | C5 | 설명이 있는 슬래시 명령이 있는지 |
-| C6 | eval이 3개 이상이고 각각 검증 항목이 2개 이상인지 |
+| C6 | 동작 평가가 3개 이상이고 각각 검증 항목이 2개 이상이며, 한국어 첫 요청에 호출·제외 사례가 모두 있는지 |
 | C7 | 웹사이트 카탈로그와 4개 언어에 모두 들어 있는지 |
 | C8 | 플러그인 매니페스트에 이름, 설명, 버전이 있는지 |
 | C9 | 루트 문서에 적힌 개수가 실제 트리와 같은지 |

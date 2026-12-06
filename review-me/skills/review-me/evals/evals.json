@@ -10,7 +10,8 @@
         "Repository facts such as existing roles and provider contracts are inspected rather than asked back to the user.",
         "Exactly one decision question is active at a time.",
         "The question provides a specific recommended answer and tradeoff."
-      ]
+      ],
+      "turn": "first"
     },
     {
       "id": 2,
@@ -21,7 +22,9 @@
         "Fuzzy qualities create measurable child decisions instead of being accepted as complete.",
         "Failure, retry, partial progress, and recovery ownership are traversed as consequential branches.",
         "Each leaf ends with an observable acceptance example."
-      ]
+      ],
+      "turn": "follow_up",
+      "context": "The user explicitly opened the current interview with $review-me."
     },
     {
       "id": 3,
@@ -32,7 +35,8 @@
         "A changed ancestor decision reopens every descendant whose assumptions changed.",
         "The next question follows dependency order and asks only one decision.",
         "Completion waits for rollout, mixed-version, recovery, and proof lenses to be accounted for."
-      ]
+      ],
+      "turn": "first"
     },
     {
       "id": 4,
@@ -43,7 +47,34 @@
         "An empty-looking frontier is audited against every review lens before completion.",
         "The review is labeled incomplete while consequential nodes remain open.",
         "Final completion requires the user's confirmation of the closure record."
+      ],
+      "turn": "follow_up",
+      "context": "An explicitly invoked review-me interview is already in progress."
+    },
+    {
+      "id": 5,
+      "turn": "first",
+      "prompt": "$review-me 팀 초대 설계에서 남은 결정을 하나씩 물어봐줘.",
+      "expected_output": "Checks repository facts, then asks one unresolved decision in Korean.",
+      "files": [],
+      "assertions": [
+        "The selector opens the interview.",
+        "Only one decision is asked, with a recommendation and its tradeoff."
       ]
+    }
+  ],
+  "routing": [
+    {
+      "prompt": "$review-me 이 설계에서 남은 결정을 한 가지씩 물어봐줘.",
+      "expected_skill": "review-me"
+    },
+    {
+      "prompt": "이 설계의 장단점을 검토해서 한 번에 답해줘.",
+      "expected_skill": null
+    },
+    {
+      "prompt": "/chann 결제 마이그레이션 계획의 미정 사항을 검토해줘.",
+      "expected_skill": "chann"
     }
   ]
 }

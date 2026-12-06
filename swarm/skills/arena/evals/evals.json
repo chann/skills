@@ -63,5 +63,15 @@
         "Names review-me and its explicit selector as the right workflow."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "온보딩 화면을 세 가지 시안으로 만들어 비교하고, 가장 나은 하나를 골라줘.",
+      "expected_skill": "arena"
+    },
+    {
+      "prompt": "로그인과 결제는 각각 다른 에이전트에게 맡겨서 조사 결과를 한 문서에 합쳐줘.",
+      "expected_skill": "swarm"
+    }
   ]
 }

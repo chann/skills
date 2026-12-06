@@ -36,6 +36,7 @@ MIN_EVALS = 3
 MIN_ASSERTIONS = 2
 MAX_DESCRIPTION = 1024
 MAX_SHORT_DESCRIPTION = 90
+HANGUL = re.compile(r"[가-힣]")
 # In an unquoted YAML value, ": " starts a nested mapping and " #" starts a
 # comment. A strict parser rejects the first and silently truncates the second.
 PLAIN_SCALAR_HAZARD = re.compile(r": | #")
@@ -150,23 +151,24 @@ def yaml_hazard(path: Path, key: str = "description") -> str | None:
     )
 
 
-def parse_yaml_interface(text: str) -> dict[str, str]:
-    """Read the two-level `interface:` mapping from a Codex descriptor."""
+def descriptor_fields(text: str, section: str) -> dict[str, str]:
+    """Read direct scalar fields of a block mapping in our descriptor format."""
     values: dict[str, str] = {}
-    inside = False
+    in_section = False
+    indent = None
     for line in text.splitlines():
-        if re.match(r"^interface:\s*$", line):
-            inside = True
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if inside:
-            if line.strip() and not line.startswith((" ", "\t")):
-                break
-            match = re.match(r"^\s+([\w_]+):\s*(.*)$", line)
+        if not line.startswith(" "):
+            in_section = line.partition("#")[0].rstrip() == f"{section}:"
+            indent = None
+            continue
+        if in_section:
+            match = re.fullmatch(r"( +)([\w-]+):\s*(.*)", line)
             if match:
-                value = match.group(2).strip()
-                if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-                    value = value[1:-1]
-                values[match.group(1)] = value
+                indent = indent or match[1]
+                if match[1] == indent:
+                    values[match[2]] = match[3].strip()
     return values
 
 
@@ -241,6 +243,8 @@ def check_c2(skill: Skill, report: Report) -> None:
             f"description is {len(description)} characters, over {MAX_DESCRIPTION}",
             path,
         )
+    if description.startswith("Use when") and not HANGUL.search(description):
+        report.add("C2", skill.name, "add a natural Korean request to the description", path)
     hazard = yaml_hazard(skill.directory / "SKILL.md")
     if hazard:
         report.add("C2", skill.name, hazard, path)
@@ -278,7 +282,17 @@ def check_c4(skill: Skill, report: Report) -> None:
     if not descriptor.is_file():
         report.add("C4", skill.name, "agents/openai.yaml is missing", relative)
         return
-    interface = parse_yaml_interface(descriptor.read_text(encoding="utf-8"))
+    text = descriptor.read_text(encoding="utf-8")
+    interface = descriptor_fields(text, "interface")
+    for key, value in interface.items():
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            interface[key] = value[1:-1]
+    implicit = descriptor_fields(text, "policy").get("allow_implicit_invocation", "true")
+    implicit = re.split(r"\s+#", implicit, maxsplit=1)[0]
+    selector_only = skill.frontmatter.get("disable-model-invocation", "").lower() == "true"
+    expected = "false" if selector_only else "true"
+    if implicit != expected:
+        report.add("C4", skill.name, f"set policy.allow_implicit_invocation to {expected}", relative)
     for key in ("display_name", "short_description", "default_prompt"):
         if not interface.get(key):
             report.add("C4", skill.name, f"interface.{key} is missing", relative)
@@ -333,6 +347,9 @@ def check_c6(skill: Skill, report: Report) -> None:
     except json.JSONDecodeError as error:
         report.add("C6", skill.name, f"evals/evals.json is not valid JSON: {error}", relative)
         return
+    if not isinstance(payload, dict):
+        report.add("C6", skill.name, "evals/evals.json must contain an object", relative)
+        return
     if payload.get("skill_name") != skill.name:
         report.add(
             "C6",
@@ -340,6 +357,7 @@ def check_c6(skill: Skill, report: Report) -> None:
             f"skill_name is {payload.get('skill_name')!r}, expected {skill.name!r}",
             relative,
         )
+    check_korean_routing(skill, payload.get("routing"), report, relative)
     items = payload.get("evals")
     if not isinstance(items, list) or len(items) < MIN_EVALS:
         count = len(items) if isinstance(items, list) else 0
@@ -360,6 +378,44 @@ def check_c6(skill: Skill, report: Report) -> None:
                 f"expected at least {MIN_ASSERTIONS}",
                 relative,
             )
+
+
+def check_korean_routing(skill: Skill, cases: object, report: Report, path: str) -> None:
+    """Check labeled first-turn examples independently of downstream workflow evals."""
+    if not isinstance(cases, list):
+        report.add("C6", skill.name, "add Korean first-turn cases in routing", path)
+        return
+    owners = {item.name for item in report.skills}
+    selector_only = skill.frontmatter.get("disable-model-invocation", "").lower() == "true"
+    selector = re.compile(r"(?:^|\s)[/$]([a-z][a-z0-9-]*)(?=\s|$)")
+    has_positive = has_boundary = False
+    for index, case in enumerate(cases, 1):
+        if not isinstance(case, dict) or not isinstance(case.get("prompt"), str):
+            report.add("C6", skill.name, f"routing case {index} needs a prompt", path)
+            continue
+        target = case.get("expected_skill")
+        if "expected_skill" not in case or (
+            target is not None and (not isinstance(target, str) or target not in owners)
+        ):
+            report.add("C6", skill.name, f"routing case {index} needs a packaged expected_skill or null", path)
+            continue
+        if not HANGUL.search(case["prompt"]):
+            report.add("C6", skill.name, f"routing case {index} needs a Korean first request", path)
+            continue
+        if case.get("wording") == "verbatim" and case["prompt"] not in skill.frontmatter.get("description", ""):
+            report.add("C6", skill.name, f"routing case {index} no longer matches its description verbatim", path)
+        selectors = owners.intersection(selector.findall(case["prompt"]))
+        if target == skill.name:
+            if selector_only and skill.name not in selectors:
+                report.add("C6", skill.name, f"routing case {index} needs its explicit selector", path)
+            elif not selector_only and selectors:
+                continue  # A selector cannot prove natural-language discovery.
+            else:
+                has_positive = True
+        elif skill.name not in selectors:
+            has_boundary = True
+    if not has_positive or not has_boundary:
+        report.add("C6", skill.name, "include a Korean first-turn match in its invocation mode and a Korean boundary case", path)
 
 
 def check_c7(skill: Skill, report: Report) -> None:

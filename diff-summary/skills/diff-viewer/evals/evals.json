@@ -45,5 +45,20 @@
         "The HTML artifact is still produced and its path reported."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "지금 작업한 Git 변경을 수정 전후로 나란히 볼 수 있게 브라우저에 띄워줘.",
+      "expected_skill": "diff-viewer"
+    },
+    {
+      "prompt": "이번 PR이 사용 흐름을 어떻게 바꾸는지 설명해줘.",
+      "expected_skill": "diff-summary"
+    },
+    {
+      "prompt": "지금 diff를 HTML로 열어줘",
+      "expected_skill": "diff-viewer",
+      "wording": "verbatim"
+    }
   ]
 }

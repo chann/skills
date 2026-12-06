@@ -75,7 +75,7 @@ class HandoffSkillPackageTests(unittest.TestCase):
         command = (HANDOFF / "commands" / f"{SKILL_NAME}.md").read_text(encoding="utf-8")
 
         self.assertEqual("handoff", metadata["name"])
-        self.assertEqual("1.0.0", metadata["version"])
+        self.assertEqual("1.0.1", metadata["version"])
         self.assertIn("handoff", metadata["description"].lower())
         self.assertIn("session-to-session", metadata["description"])
         self.assertIn("Use the **handoff** skill", command)

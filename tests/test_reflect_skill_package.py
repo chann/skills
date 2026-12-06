@@ -27,7 +27,7 @@ class ReflectSkillPackageTests(unittest.TestCase):
         metadata = json.loads(
             (PACKAGE / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
-        self.assertEqual("0.3.0", metadata["version"])
+        self.assertEqual("0.4.0", metadata["version"])
 
     def test_frontmatter_and_selectors(self) -> None:
         front = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)[1]

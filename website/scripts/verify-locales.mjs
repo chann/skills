@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const requiredLocales = ["ko", "en", "jp", "cn"];
@@ -50,9 +51,14 @@ function requireNonEmptyStrings(value, locale) {
 }
 
 const skillsSource = await readFile(path.join(root, "src", "data", "skills.ts"), "utf8");
-const canonicalIds = [...skillsSource.matchAll(/^\s+id: "([^"]+)",$/gm)].map(
-  (match) => match[1],
+// Load the browser's catalog and filter on Node versions without native TypeScript imports.
+const skillsModule = ts.transpileModule(skillsSource, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ESNext },
+}).outputText;
+const { skillDefinitions, filterSkills } = await import(
+  `data:text/javascript;base64,${Buffer.from(skillsModule).toString("base64")}`
 );
+const canonicalIds = skillDefinitions.map(({ id }) => id);
 
 if (canonicalIds.length !== 31 || new Set(canonicalIds).size !== 31) {
   throw new Error(`Expected 31 unique canonical skill IDs, found ${canonicalIds.length}.`);
@@ -139,6 +145,33 @@ for (const locale of requiredLocales) {
     }
   }
 }
+
+const koreanSkills = skillDefinitions.map((definition) => ({
+  ...definition,
+  ...localizedContent.ko.skills[definition.id],
+}));
+const koreanSearchCases = [
+  ["코드 리뷰", "interrogate"],
+  ["변경사항 요약", "diff-summary"],
+  ["빌드하고 다시 설치", "build-reinstall"],
+  ["README 갱신", "gen-docs"],
+  ["온보딩 문서", "gen-docs"],
+  ["diff를 HTML로", "diff-viewer"],
+  ["머지 충돌", "git-resolve-conflicts"],
+  ["이 프로젝트 처음부터 끝까지", "long-task"],
+  ["영향 범위", "blast-radius"],
+  ["원본 패치", "diff-viewer"],
+];
+const searchFailures = koreanSearchCases.flatMap(([query, expectedId]) => {
+  const matches = filterSkills(koreanSkills, query, "all").map(({ id }) => id);
+  return matches[0] === expectedId && matches.length === 1
+    ? []
+    : [`${query}: expected ${expectedId}, got ${matches.join(", ") || "no results"}`];
+});
+if (searchFailures.length) {
+  throw new Error(searchFailures.join("\n"));
+}
+console.log(`Korean catalog search verified for ${koreanSearchCases.length} queries.`);
 
 const switcherSource = await readFile(
   path.join(root, "src", "components", "LanguageSwitcher.tsx"),

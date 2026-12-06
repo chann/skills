@@ -4,6 +4,10 @@
 
 31 practical agent workflows and 35 installable Codex selectors, packaged across 20 plugins.
 
+29 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
+selector for `chann`, `review-me`, `gcr`, `gcpr`, `gcprm`, or `gcprd`.
+Each accepts Korean arguments, for example `$review-me 이 설계를 질문 하나씩 검토해줘`.
+
 ## Website
 
 The [live interactive catalog](https://chann.github.io/skills/) explains every
@@ -16,7 +20,8 @@ npm --prefix website ci
 npm --prefix website run dev
 ```
 
-Pushes to `main` deploy the `website/dist/` bundle to GitHub Pages.
+After pushing `main`, `npm --prefix website run deploy` builds that commit and
+publishes `website/dist/` to GitHub Pages.
 
 ## Start here
 

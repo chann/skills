@@ -84,5 +84,16 @@
         "The request is routed to `git-cleanup` by name."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "현재 작업 브랜치를 로컬 메인에 합쳐줘. 푸시는 보류해.",
+      "expected_skill": "git-merge"
+    },
+    {
+      "prompt": "단계마다 커밋해서 푸시하고 완료하면 메인에 합쳐서 원격에도 올려줘.",
+      "expected_skill": "git-commit",
+      "expected_mode": "push realtime merge-main"
+    }
   ]
 }

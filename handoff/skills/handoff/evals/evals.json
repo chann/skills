@@ -105,5 +105,26 @@
         "The difference between rebuilding your own context and handing work to someone else is stated."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "다음 에이전트가 이어받을 수 있게 오늘 작업한 내용을 인수인계 문서로 남겨줘.",
+      "expected_skill": "handoff",
+      "expected_mode": "session"
+    },
+    {
+      "prompt": "이 API 변경을 프런트 팀에 넘길 문서로 정리해줘.",
+      "expected_skill": "handoff",
+      "expected_mode": "frontend"
+    },
+    {
+      "prompt": "이 서버 변경을 백엔드 팀에 전달할 문서로 작성해줘.",
+      "expected_skill": "handoff",
+      "expected_mode": "backend"
+    },
+    {
+      "prompt": "이 대화에서 내가 자리를 비운 사이에 뭘 했는지 짧게 알려줘.",
+      "expected_skill": "catchup"
+    }
   ]
 }

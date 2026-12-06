@@ -47,5 +47,15 @@
         "The added evals cover a boundary or refusal case, not only the happy path."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이 반복 작업을 팀이 설치할 수 있는 스킬 패키지로 만들어줘.",
+      "expected_skill": "skill-forge"
+    },
+    {
+      "prompt": "기존 패키지들의 규칙 위반을 찾아 보고만 해줘.",
+      "expected_skill": "skill-audit"
+    }
   ]
 }

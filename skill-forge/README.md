@@ -69,11 +69,11 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 | Rule | What it holds |
 |---|---|
 | C1 | Directory, path, and frontmatter name agree |
-| C2 | The description opens correctly, names real triggers, and carries both selectors |
+| C2 | The description opens correctly, carries both selectors, and includes a Korean request for a natural-language skill |
 | C3 | `Use only when` and `disable-model-invocation: true` imply each other |
-| C4 | The Codex descriptor is complete and invokes `$name` |
+| C4 | The Codex descriptor invokes `$name` and its implicit-invocation policy agrees with the skill |
 | C5 | A slash command exists with a description |
-| C6 | Evals ship with at least three cases and two assertions each |
+| C6 | Three or more workflow evals with two assertions each, plus matched and excluded Korean first requests |
 | C7 | The website catalog and all four locales carry the skill |
 | C8 | The plugin manifest has a name, description, and version |
 | C9 | Root documentation publishes the same counts as the tree |

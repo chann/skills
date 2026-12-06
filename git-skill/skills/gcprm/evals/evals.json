@@ -63,5 +63,16 @@
         "Main is not pushed after verification fails, and neither feature ref is deleted."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "/gcprm 승인한 날짜 표기 수정을 진행해줘.",
+      "expected_skill": "gcprm",
+      "expected_mode": "push realtime merge-main"
+    },
+    {
+      "prompt": "지금 작업 브랜치를 로컬 메인에만 합쳐줘. 원격 푸시는 보류야.",
+      "expected_skill": "git-merge"
+    }
   ]
 }

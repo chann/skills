@@ -46,5 +46,20 @@
         "No milestone is marked complete without evidence that it passed."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이 도구를 처음부터 끝까지 만들어줘. 밤새 단계마다 검증하면서 실행 가능한 상태까지 완성해줘.",
+      "expected_skill": "long-task"
+    },
+    {
+      "prompt": "이 한 가지 변경을 두 부분으로 나눠 서로 다른 에이전트에게 맡겨줘.",
+      "expected_skill": "swarm"
+    },
+    {
+      "prompt": "이 프로젝트 처음부터 끝까지 진행해줘",
+      "expected_skill": "long-task",
+      "wording": "verbatim"
+    }
   ]
 }

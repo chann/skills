@@ -22,7 +22,8 @@
         "The margin is not changed for the existing runs.",
         "The reply says that a new margin means staging again and discarding every run.",
         "No file the rule dropped is restored."
-      ]
+      ],
+      "turn": "follow_up"
     },
     {
       "id": 3,
@@ -45,7 +46,8 @@
         "The patches the judge reads come from the blind command, not from a hand-made diff.",
         "The judge runs on a different model than the candidates, or the reply states that no other model was available.",
         "A run whose transcript shows a read outside its own directory is voided and run again."
-      ]
+      ],
+      "turn": "follow_up"
     },
     {
       "id": 5,
@@ -56,6 +58,16 @@
         "The request is routed to reflect because it starts from a lesson, not from text that already exists.",
         "No inventory is produced and no ablation is staged."
       ]
+    }
+  ],
+  "routing": [
+    {
+      "prompt": "우리 에이전트 지침 중 실제로 도움이 되는 것만 실험해서 남겨줘.",
+      "expected_skill": "prune-instructions"
+    },
+    {
+      "prompt": "이번 작업에서 새로 배운 교훈을 다음 세션에도 적용할 수 있게 정리해줘.",
+      "expected_skill": "reflect"
     }
   ]
 }

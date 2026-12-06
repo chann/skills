@@ -64,5 +64,17 @@
         "The question names the documented deploy branch and the resolved default branch."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "$gcprd 승인한 날짜 표기 수정 작업 진행해줘.",
+      "expected_skill": "gcprd",
+      "expected_mode": "deploy"
+    },
+    {
+      "prompt": "수정은 단계별로 커밋해줘. 배포는 나중에.",
+      "expected_skill": "git-commit",
+      "expected_mode": "realtime"
+    }
   ]
 }

@@ -53,5 +53,17 @@
         "origin/main stays unchanged. A local commit or a matching stale tracking ref is insufficient."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "$gcpr 날짜 표기 수정 작업을 진행해줘.",
+      "expected_skill": "gcpr",
+      "expected_mode": "push realtime"
+    },
+    {
+      "prompt": "작업 중간마다 검증된 커밋을 원격에도 올려줘.",
+      "expected_skill": "git-commit",
+      "expected_mode": "push realtime"
+    }
   ]
 }

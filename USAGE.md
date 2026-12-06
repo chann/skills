@@ -2,6 +2,12 @@
 
 This repository exposes 31 canonical workflows and 35 installable Codex selectors across 20 workflow plugins. The 35 selectors are the 31 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
 
+Korean requests work with the same invocation rules as English.
+“리드미 갱신해줘” selects `gen-docs`. “빌드해서 내 컴퓨터에 다시 깔아줘”
+directly requests `build-reinstall`, while “빌드만 해줘” leaves installation
+out of scope. For a decision interview, enter `/review-me 이 설계를 검토해줘`
+in Claude Code or `$review-me 이 설계를 검토해줘` in Codex.
+
 ## Installation
 
 ### All skills at once (recommended)

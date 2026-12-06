@@ -66,5 +66,23 @@
         "Does not change any fact, number, identifier, or link while rewriting"
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이 공지 문단의 번역투만 다듬어줘. 사실과 뜻은 유지해줘.",
+      "expected_skill": "unslop"
+    },
+    {
+      "prompt": "설치 절차가 바뀌었으니 리드미를 코드에 맞춰 갱신해줘.",
+      "expected_skill": "gen-docs"
+    },
+    {
+      "prompt": "코드를 그대로 설명하는 주석만 지워줘.",
+      "expected_skill": "no-comments"
+    },
+    {
+      "prompt": "이 문장의 맞춤법만 검사해줘.",
+      "expected_skill": null
+    }
   ]
 }

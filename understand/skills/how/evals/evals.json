@@ -46,5 +46,15 @@
         "No fix is attempted and no file is edited."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이 저장소에서 결제 재시도는 지금 어느 함수를 거쳐 실행돼?",
+      "expected_skill": "how"
+    },
+    {
+      "prompt": "결제 재시도를 왜 이 방식으로 도입했는지 당시 결정 기록에서 찾아줘.",
+      "expected_skill": "why"
+    }
   ]
 }

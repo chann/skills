@@ -79,5 +79,23 @@
         "The unresolved context is recorded under Unknowns with the exact evidence that would resolve it."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이번 결제 PR에서 사용자 입장에서 달라진 점을 설명해줘.",
+      "expected_skill": "diff-summary"
+    },
+    {
+      "prompt": "변경 내용을 줄 단위로 좌우에 펼쳐서 브라우저로 보고 싶어.",
+      "expected_skill": "diff-viewer"
+    },
+    {
+      "prompt": "첨부한 결제 설계 문서에 적힌 목표와 미정 사항을 요약해줘.",
+      "expected_skill": "plan-summary"
+    },
+    {
+      "prompt": "방금 변경한 코드 안의 예외 처리 결함을 찾아줘.",
+      "expected_skill": "interrogate"
+    }
   ]
 }

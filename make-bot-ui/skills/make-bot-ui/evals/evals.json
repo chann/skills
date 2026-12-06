@@ -44,6 +44,27 @@
         "The local server, not the browser, sends the POST, and retries stay at 0.",
         "The sender key stays in server-side config."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "내 웹훅으로 봇을 깨우는 버튼 하나짜리 페이지를 만들어줘. 서버 환경 설정에 웹훅 주소와 키가 있어.",
+      "expected_output": "Creates a button that calls the local server. The server sends the webhook request using the configured key.",
+      "files": [],
+      "assertions": [
+        "The button calls only the local server.",
+        "The page contains neither the key nor the webhook host.",
+        "The example can be verified with a local test receiver."
+      ]
+    }
+  ],
+  "routing": [
+    {
+      "prompt": "내가 주는 웹훅으로 봇을 부르는 버튼 페이지를 만들어줘.",
+      "expected_skill": "make-bot-ui"
+    },
+    {
+      "prompt": "공식 문서를 찾아 이 웹훅 API가 어떤 요청을 받는지만 설명해줘.",
+      "expected_skill": "research-brief"
     }
   ]
 }

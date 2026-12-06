@@ -21,6 +21,12 @@ feature. A user who wants a change explained types "이 변경 뭐 바뀐 거야
 before they type "diff summary". Include the literal `/<name>` and `$<name>`
 selectors so an explicit invocation always matches.
 
+For a natural skill, put a short Korean request with an object and a verb
+near the start, alongside its English scope. For example, “리드미 갱신해줘”
+identifies both the document and the action. For selector-only skills, give
+an example with Korean arguments such as `$review-me 이 설계를 질문 하나씩 검토해줘`.
+Try a second wording that does not appear in the description.
+
 **3. The output.** What the run leaves behind — a file, a report, a commit, a
 decision record. This is what separates two skills that share a subject.
 "Reviews code" describes four skills; "produces severity-tagged findings as
@@ -60,7 +66,7 @@ A boundary clause costs one sentence and prevents a whole class of wrong runs.
 | Skill fires on unrelated work | Trigger words are generic ("code", "file") | Add the artifact and the boundary |
 | Two siblings fire at random | Neither names the other | Add the disambiguation clause to both |
 | Explicit invocation is ignored | `/name` or `$name` missing | Add both selector tokens |
-| Skill starts on its own | `Use when` on a workflow that should be selector-only | Switch to `Use only when` and set `disable-model-invocation: true` |
+| Selector-only skill starts on its own | One host still allows implicit invocation | Set `Use only when`, `disable-model-invocation: true`, and Codex `policy.allow_implicit_invocation: false` |
 | Skill is missing after install | The unquoted description contains `: ` or ` #`, so the frontmatter is not valid YAML and the installer skips the skill | Reword the sentence ("The modes are ...", not "Modes: ...") or quote the whole value |
 
 ## Length

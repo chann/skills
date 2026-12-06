@@ -41,7 +41,7 @@ class BuildReinstallSkillPackageTests(unittest.TestCase):
         openai = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
         self.assertEqual("build-reinstall", metadata["name"])
-        self.assertEqual("0.1.0", metadata["version"])
+        self.assertEqual("0.1.1", metadata["version"])
         self.assertIn('argument-hint: "[project-root]"', command)
         self.assertIn("Use the **build-reinstall** skill", command)
         self.assertIn("$ARGUMENTS", command)

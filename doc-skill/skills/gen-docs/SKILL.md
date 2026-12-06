@@ -1,6 +1,6 @@
 ---
 name: gen-docs
-description: Use when the user asks "리드미 갱신해줘", "README 갱신해줘", or "설치 문서를 지금 코드에 맞춰줘" for a software project. Creates, refreshes, reorganizes, translates, or syncs README, README.ko, ARCHITECTURE, or USAGE documentation while preserving existing prose. Select with "/gen-docs" or "$gen-docs". For a summary of a plan or spec use plan-summary. For wording edits alone use unslop.
+description: Use when project documentation needs updating to match the code, including "개발 문서를 지금 코드에 맞춰줘", "새 팀원의 온보딩 문서에 설치·실행 방법을 업데이트해줘", "리드미 갱신해줘", "README 갱신해줘", "설치 문서를 지금 코드에 맞춰줘", or "refresh the developer docs". Creates, refreshes, reorganizes, translates, or syncs README, README.ko, ARCHITECTURE, or USAGE documentation while preserving existing prose. Select with "/gen-docs" or "$gen-docs". For a summary of a plan or spec use plan-summary. For wording edits alone use unslop.
 ---
 
 # Documentation Generator

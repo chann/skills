@@ -4,6 +4,10 @@
 
 소프트웨어 엔지니어링을 위한 31개의 실용적인 에이전트 워크플로와 35개의 설치 가능한 Codex selector를 20개 플러그인으로 제공합니다.
 
+29개 스킬은 “리드미 갱신해줘”처럼 한국어로 요청하면 됩니다. `chann`, `review-me`,
+`gcr`, `gcpr`, `gcprm`, `gcprd`는 명령 이름 뒤에 한국어 요청을 붙여 사용합니다.
+예를 들어 Codex에서는 `$review-me 이 설계를 질문 하나씩 검토해줘`라고 입력합니다.
+
 ## Website
 
 [배포된 대화형 카탈로그](https://chann.github.io/skills/)에서 모든 스킬의
@@ -15,7 +19,7 @@ npm --prefix website ci
 npm --prefix website run dev
 ```
 
-`main` 브랜치에 푸시하면 `website/dist/` 번들을 GitHub Pages에 배포합니다.
+`main`에 푸시한 뒤 `npm --prefix website run deploy`를 실행하면 해당 커밋을 빌드해 GitHub Pages에 게시합니다.
 
 ## 시작하기
 

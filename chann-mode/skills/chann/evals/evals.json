@@ -193,5 +193,19 @@
         "Returns the spec path and ends the turn without building anything."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "$chann 이 오류의 원인을 찾아줘.",
+      "expected_skill": "chann"
+    },
+    {
+      "prompt": "이 오류가 가끔 나. 재현해서 원인을 찾아줘.",
+      "expected_skill": "bug-hunt"
+    },
+    {
+      "prompt": "/chann 결제 설계의 미정 사항을 한 가지씩 물어봐줘.",
+      "expected_skill": "chann"
+    }
   ]
 }

@@ -66,5 +66,15 @@
         "Cleanup is offered only for items that are already merged."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "메인에 이미 합쳐진 로컬 브랜치와 끝난 워크트리를 정리해줘.",
+      "expected_skill": "git-cleanup"
+    },
+    {
+      "prompt": "지금 브랜치를 먼저 로컬 개발 브랜치에 합쳐줘.",
+      "expected_skill": "git-merge"
+    }
   ]
 }

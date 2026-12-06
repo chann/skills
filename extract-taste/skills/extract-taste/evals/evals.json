@@ -43,5 +43,19 @@
         "Applies the canvas to the requested settings screen and preserves the existing canvas."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이 스크린샷에서 배색과 여백 규칙을 뽑아서 다음 화면에 쓸 견본을 만들어줘.",
+      "expected_skill": "extract-taste"
+    },
+    {
+      "prompt": "기존 taste/soft-grid/index.html에 담은 규칙으로 설정 화면을 만들어줘.",
+      "expected_skill": "extract-taste"
+    },
+    {
+      "prompt": "제품 소개 화면을 세 가지 시안으로 겨뤄서 하나 골라줘.",
+      "expected_skill": "arena"
+    }
   ]
 }

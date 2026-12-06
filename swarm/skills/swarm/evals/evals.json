@@ -65,5 +65,15 @@
         "Does not write a partition plan for the three attempts."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "로그인과 결제를 따로 조사할 에이전트를 나눠서 결과를 한 문서로 합쳐줘.",
+      "expected_skill": "swarm"
+    },
+    {
+      "prompt": "같은 화면의 시안 세 개를 경쟁시켜 가장 좋은 하나를 골라줘.",
+      "expected_skill": "arena"
+    }
   ]
 }

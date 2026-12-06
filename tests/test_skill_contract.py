@@ -9,6 +9,7 @@ instead of shipping.
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,9 +31,9 @@ CONTRACT = (
 )
 
 
-def audit(*args: str) -> subprocess.CompletedProcess[str]:
+def audit(*args: str, root: Path = ROOT) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(AUDITOR), "--root", str(ROOT), *args],
+        [sys.executable, str(AUDITOR), "--root", str(root), *args],
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -41,6 +42,50 @@ def audit(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 class SkillContractTests(unittest.TestCase):
+    def test_korean_discovery_requires_host_policy_and_both_routing_cases(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            package = root / "sample" / "skills" / "sample"
+            shutil.copytree(ROOT / "review-me" / "skills" / "review-me", package)
+            skill_md = package / "SKILL.md"
+            descriptor = package / "agents" / "openai.yaml"
+            evals = package / "evals" / "evals.json"
+            payload = json.loads(evals.read_text())
+            payload["skill_name"] = "sample"
+            payload["routing"] = [
+                {"prompt": "$sample 이 설계를 질문으로 검토해줘", "expected_skill": "sample"},
+                {"prompt": "이 설계의 용어를 설명해줘", "expected_skill": None},
+            ]
+            evals.write_text(json.dumps(payload))
+            skill_md.write_text(
+                "---\nname: sample\ndescription: Use only when invoked as /sample or $sample.\n"
+                "disable-model-invocation: true\n---\n"
+            )
+            interface = (
+                'interface:\n  display_name: "Sample"\n  short_description: "Review a plan"\n'
+                '  default_prompt: "Use $sample"\n'
+            )
+
+            def issues() -> set[str]:
+                result = audit("--skill", "sample", "--format", "json", root=root)
+                return {item["rule"] for item in json.loads(result.stdout)["violations"]}
+
+            descriptor.write_text(interface)
+            self.assertIn("C4", issues())
+            descriptor.write_text(interface + "policy:\n  allow_implicit_invocation: false\n")
+            self.assertFalse({"C2", "C4", "C6"} & issues())
+            payload["routing"].append({"prompt": "이 설계 검토해줘", "expected_skill": "sample"})
+            evals.write_text(json.dumps(payload))
+            self.assertIn("C6", issues())
+            payload["routing"].pop()
+            payload["routing"].pop()
+            evals.write_text(json.dumps(payload))
+            self.assertIn("C6", issues())
+            skill_md.write_text(
+                "---\nname: sample\ndescription: Use when asked to review a plan, /sample or $sample.\n---\n"
+            )
+            self.assertTrue({"C2", "C4", "C6"} <= issues())
+
     def test_repository_satisfies_every_contract_rule(self) -> None:
         result = audit()
         self.assertEqual(0, result.returncode, result.stdout)

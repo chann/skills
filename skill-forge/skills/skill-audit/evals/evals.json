@@ -45,6 +45,26 @@
         "The refusal names what the rule guarantees for the other packages.",
         "Authoring the missing files is offered as the alternative."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "패키지를 전수 검사해서 개선안만 먼저 제안해줘. 내가 고 사인을 주면 수정하고 배포해.",
+      "expected_output": "Returns the audit and proposed package changes and waits for the later go-ahead.",
+      "files": [],
+      "assertions": [
+        "Reports the affected skills and the proposed fix for each finding.",
+        "No package, commit, remote, or deployment changes during this proposal turn."
+      ]
+    }
+  ],
+  "routing": [
+    {
+      "prompt": "스킬 패키지를 전부 검사해서 개선안만 알려줘. 내가 승인하면 수정해.",
+      "expected_skill": "skill-audit"
+    },
+    {
+      "prompt": "팀이 설치할 수 있는 새 스킬 패키지를 만들어줘.",
+      "expected_skill": "skill-forge"
     }
   ]
 }

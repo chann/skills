@@ -74,6 +74,8 @@ step that will be skipped.
 
 **`agents/openai.yaml`.** Title-case display name, a short description under 90
 characters with no trailing period, and a default prompt containing `$<name>`.
+For a selector-only skill set `policy.allow_implicit_invocation: false` and
+give a selector example with Korean arguments.
 
 **`commands/<name>.md`.** Frontmatter `description`, plus `argument-hint` when
 the skill takes one. The body names the skill and restates the constraints that
@@ -84,6 +86,9 @@ must survive the command layer — a user who runs the command never reads
 Assert the gates, refusals, and orderings that would break under a sloppy run.
 Cover the happy path, one boundary or refusal, and one request where a sibling
 skill would be the wrong choice.
+Add Korean first requests in `routing`, each with a prompt and expected
+skill. Include a natural paraphrase or explicit selector as appropriate, and
+a neighboring request. See C6 for modes and fresh-session verification.
 
 **Scripts.** Standard library only, no network at import time, and every path
 argument validated before use. A script exists to make a step deterministic; if

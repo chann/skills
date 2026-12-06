@@ -137,7 +137,7 @@ class PackageShapeTests(unittest.TestCase):
     def test_plugin_manifest_is_the_next_major_version(self) -> None:
         metadata = json.loads(read(GIT_SKILL / ".claude-plugin" / "plugin.json"))
         self.assertEqual("git-skill", metadata["name"])
-        self.assertEqual("1.1.0", metadata["version"])
+        self.assertEqual("1.1.1", metadata["version"])
         for phrase in ("git-commit", "deployment", "conflict resolution", "worktrees"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, metadata["description"])

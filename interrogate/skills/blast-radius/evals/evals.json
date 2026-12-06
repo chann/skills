@@ -45,5 +45,15 @@
         "No blast-radius writeup is produced in place of the review report."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이 필드 이름을 바꾸면 수정한 파일 밖의 어떤 호출자가 깨져?",
+      "expected_skill": "blast-radius"
+    },
+    {
+      "prompt": "이번 패치 안에 빠뜨린 예외 처리가 있는지 리뷰해줘.",
+      "expected_skill": "interrogate"
+    }
   ]
 }

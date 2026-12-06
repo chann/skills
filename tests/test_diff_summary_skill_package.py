@@ -171,7 +171,7 @@ class DiffSummarySkillPackageTests(unittest.TestCase):
         metadata = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
 
         self.assertEqual(metadata["name"], "diff-summary")
-        self.assertEqual(metadata["version"], "3.0.0")
+        self.assertEqual(metadata["version"], "3.0.1")
         self.assertIn("diff-summary", metadata["description"])
         self.assertIn("diff-viewer", metadata["description"])
         self.assertIn("--md", metadata["description"])

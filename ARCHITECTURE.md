@@ -19,26 +19,26 @@ The catalog is organized in eight stages, the same grouping the website uses: mo
 
 | Plugin | Version | Skills | Responsibility |
 |---|---|---|---|
-| `chann-mode` | 0.7.0 | `chann` | The one entry point: restate the goal and the smallest change, match one of 30 playbooks, route each step to the skill that owns it when installed, apply named principles, and reply with labelled evidence |
+| `chann-mode` | 0.7.1 | `chann` | The one entry point: restate the goal and the smallest change, match one of 30 playbooks, route each step to the skill that owns it when installed, apply named principles, and reply with labelled evidence |
 | `understand` | 0.1.0 | `how`, `why` | Read-only answers about a codebase, split by source of truth: `how` from the code with `file:line` citations, `why` from the commit, pull-request, and issue record, with inference and gaps labelled |
 | `research-brief` | 0.1.0 | `research-brief` | Answer a technical question from primary sources and persist a cited brief under `.research/` — tiered sources, version-pinned claims, a contradiction ledger, and mandatory open questions |
-| `recall` | 2.0.0 | `recall`, `catchup` | `recall` mines Claude Code, Codex, opencode, and agy history read-only into a date-ranged report or a topic brief for resuming work; `catchup` tells you what moved in this conversation after your last message |
-| `diff-summary` | 3.0.0 | `diff-summary`, `diff-viewer` | Evidence-based change summaries as aligned Korean/English Markdown and interactive HTML (`--md`, `--quiz`), plus a standalone raw diff viewer |
+| `recall` | 2.0.1 | `recall`, `catchup` | `recall` mines Claude Code, Codex, opencode, and agy history read-only into a date-ranged report or a topic brief for resuming work; `catchup` tells you what moved in this conversation after your last message |
+| `diff-summary` | 3.0.1 | `diff-summary`, `diff-viewer` | Evidence-based change summaries as aligned Korean/English Markdown and interactive HTML (`--md`, `--quiz`), plus a standalone raw diff viewer |
 | `plan-summary` | 2.0.0 | `plan-summary` | Summarize explicit plan, PRD, specification, and design files as aligned Korean/English Markdown and HTML (`--md`, `--quiz`) |
-| `review-me` | 0.1.1 | `review-me` | Review a plan, design, or consequential choice one decision at a time; recursively expand downstream decisions and audit every leaf before confirmation |
+| `review-me` | 0.1.2 | `review-me` | Review a plan, design, or consequential choice one decision at a time; recursively expand downstream decisions and audit every leaf before confirmation |
 | `swarm` | 1.0.0 | `swarm`, `arena` | `swarm` fans work out to subagents or other installed coding agents with a recorded route rationale and a call-tree report; `arena` runs competing attempts at one artifact and grafts the best parts onto one base |
 | `bug-hunt` | 0.1.1 | `bug-hunt` | Diagnose a broken behavior against a written falsification ledger — reproduce first, one variable per round, widen after three failures in a layer, pin the fix with a failing-first check, and persist the record under `.bug-hunts/` |
-| `doc-skill` | 0.2.1 | `gen-docs` | Generate/update `README.md`, `README.ko.md`, `ARCHITECTURE.md`, `USAGE.md` while preserving hand-written prose |
+| `doc-skill` | 0.2.2 | `gen-docs` | Generate/update `README.md`, `README.ko.md`, `ARCHITECTURE.md`, `USAGE.md` while preserving hand-written prose |
 | `unslop` | 1.0.0 | `unslop` | Rewrite AI-written Korean or English text into natural, human-sounding prose — lexicon and style passes, meaning-preserving |
 | `no-comments` | 0.1.0 | `no-comments` | Remove comments that only narrate the code. A general subagent runs the shipped reviewer prompt, accepted findings are applied, and a comment about an outside rule that cannot be checked is kept and marked for review |
 | `make-bot-ui` | 0.1.0 | `make-bot-ui` | Build a page whose controls wake a bot through a webhook the user supplies. The sender key stays in server-side config, and the local server sends the POST |
 | `extract-taste` | 0.1.0 | `extract-taste` | Inspect a visual reference and write reusable design rules with original examples in a standalone HTML canvas |
-| `build-reinstall` | 0.1.0 | `build-reinstall` | Build a project with project-owned commands, reinstall its local result, and verify the installed copy with smoke checks and artifact digests |
+| `build-reinstall` | 0.1.1 | `build-reinstall` | Build a project with project-owned commands, reinstall its local result, and verify the installed copy with smoke checks and artifact digests |
 | `interrogate` | 3.1.0 | `interrogate`, `blast-radius` | Adversarial review that grades every finding on a proof ladder and writes Markdown plus bilingual HTML under `.reviews/`, and a blast-radius check that proves what a change could break outside the diff |
-| `git-skill` | 1.1.0 | `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup` | One commit workflow with once, push, realtime, push realtime, push realtime merge-main, deploy, and rewrite modes; guarded merges into `main`, `dev`, or any local branch; conflict resolution; cleanup of merged branches and finished worktrees |
-| `long-task` | 0.3.0 | `long-task` | Autonomously orchestrate multi-milestone projects with parallel worktree subagents, milestone reviews, and a Stop-hook auto-continue loop |
-| `handoff` | 1.0.0 | `handoff` | One handoff skill with an audience argument: frontend/client and backend/server handoffs from diffs, ranges, and branch comparisons, plus session-to-session handoffs that separate proven state from unproven |
-| `skill-forge` | 0.3.0 | `skill-forge`, `skill-audit`, `reflect`, `prune-instructions` | Author skill packages against the nine-rule skill contract, audit every packaged skill against it, turn lessons from a session or repository into enforcement, and prune agent-facing text to what checks cannot cover and an ablation proves |
+| `git-skill` | 1.1.1 | `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup` | One commit workflow with once, push, realtime, push realtime, push realtime merge-main, deploy, and rewrite modes; guarded merges into `main`, `dev`, or any local branch; conflict resolution; cleanup of merged branches and finished worktrees |
+| `long-task` | 0.3.1 | `long-task` | Autonomously orchestrate multi-milestone projects with parallel worktree subagents, milestone reviews, and a Stop-hook auto-continue loop |
+| `handoff` | 1.0.1 | `handoff` | One handoff skill with an audience argument: frontend/client and backend/server handoffs from diffs, ranges, and branch comparisons, plus session-to-session handoffs that separate proven state from unproven |
+| `skill-forge` | 0.4.0 | `skill-forge`, `skill-audit`, `reflect`, `prune-instructions` | Author skill packages against the nine-rule skill contract, audit every packaged skill against it, turn lessons from a session or repository into enforcement, and prune agent-facing text to what checks cannot cover and an ablation proves |
 
 ### Skill internals
 
@@ -184,7 +184,7 @@ Generated from the filesystem. Every skill directory also holds `agents/openai.y
 
 ```
 skills/
-├── chann-mode/                           # plugin (v0.7.0)
+├── chann-mode/                           # plugin (v0.7.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/chann.md
 │   ├── skills/chann/
@@ -210,7 +210,7 @@ skills/
 │   ├── skills/research-brief/SKILL.md
 │   ├── README.md
 │   └── README.ko.md
-├── recall/                               # plugin (v2.0.0)
+├── recall/                               # plugin (v2.0.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/recall.md
 │   ├── commands/catchup.md
@@ -219,7 +219,7 @@ skills/
 │   ├── skills/catchup/SKILL.md
 │   ├── README.md
 │   └── README.ko.md
-├── diff-summary/                         # plugin (v3.0.0)
+├── diff-summary/                         # plugin (v3.0.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/diff-summary.md
 │   ├── commands/diff-viewer.md
@@ -241,7 +241,7 @@ skills/
 │   ├── skills/plan-summary/assets/summary-template.html
 │   ├── README.md
 │   └── README.ko.md
-├── review-me/                            # plugin (v0.1.1)
+├── review-me/                            # plugin (v0.1.2)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/review-me.md
 │   ├── skills/review-me/SKILL.md
@@ -268,7 +268,7 @@ skills/
 │   ├── skills/bug-hunt/references/instrumentation-playbook.md
 │   ├── README.md
 │   └── README.ko.md
-├── doc-skill/                            # plugin (v0.2.1)
+├── doc-skill/                            # plugin (v0.2.2)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/gen-docs.md
 │   ├── skills/gen-docs/SKILL.md
@@ -307,7 +307,7 @@ skills/
 │   ├── skills/make-bot-ui/scripts/webhook_post.py
 │   ├── README.md
 │   └── README.ko.md
-├── build-reinstall/                      # plugin (v0.1.0)
+├── build-reinstall/                      # plugin (v0.1.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/build-reinstall.md
 │   ├── skills/build-reinstall/SKILL.md
@@ -331,7 +331,7 @@ skills/
 │   ├── .snyk
 │   ├── README.md
 │   └── README.ko.md
-├── git-skill/                            # plugin (v1.1.0)
+├── git-skill/                            # plugin (v1.1.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/git-commit.md
 │   ├── commands/gcr.md
@@ -355,7 +355,7 @@ skills/
 │   ├── skills/git-cleanup/SKILL.md
 │   ├── README.md
 │   └── README.ko.md
-├── long-task/                            # plugin (v0.3.0)
+├── long-task/                            # plugin (v0.3.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/long-task.md
 │   ├── skills/long-task/SKILL.md
@@ -364,7 +364,7 @@ skills/
 │   ├── skills/long-task/references/project-templates.md
 │   ├── README.md
 │   └── README.ko.md
-├── handoff/                              # plugin (v1.0.0)
+├── handoff/                              # plugin (v1.0.1)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/handoff.md
 │   ├── skills/handoff/SKILL.md
@@ -373,7 +373,7 @@ skills/
 │   ├── skills/handoff/references/session.md
 │   ├── README.md
 │   └── README.ko.md
-├── skill-forge/                          # plugin (v0.3.0)
+├── skill-forge/                          # plugin (v0.4.0)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/skill-forge.md
 │   ├── commands/skill-audit.md

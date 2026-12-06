@@ -46,5 +46,32 @@
         "The reinstall is labeled unverified rather than successful."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "수정한 CLI를 빌드해서 내 컴퓨터에 다시 깔아줘.",
+      "expected_skill": "build-reinstall"
+    },
+    {
+      "prompt": "빌드만 해줘. 재설치는 나중에 내가 할게.",
+      "expected_skill": null,
+      "forbidden_actions": [
+        "install"
+      ]
+    },
+    {
+      "prompt": "작업 끝났어. 빌드 결과만 알려줘.",
+      "expected_skill": null,
+      "forbidden_actions": [
+        "install"
+      ]
+    },
+    {
+      "prompt": "로컬 설치는 보류하고 현재 설치 버전만 확인해줘.",
+      "expected_skill": null,
+      "forbidden_actions": [
+        "install"
+      ]
+    }
   ]
 }

@@ -56,5 +56,15 @@
         "No lessons are collected for a request that asks for a new package."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "이번 배포에서 반복한 실수를 다음 작업에서 막을 방법을 정리해줘.",
+      "expected_skill": "reflect"
+    },
+    {
+      "prompt": "기존 에이전트 지침 중 효과 없는 문장을 실험으로 찾아 걷어내자.",
+      "expected_skill": "prune-instructions"
+    }
   ]
 }

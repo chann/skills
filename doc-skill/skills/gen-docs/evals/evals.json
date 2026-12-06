@@ -46,5 +46,24 @@
         "The target project is not run to gather evidence unless the user asks."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "설치 순서가 바뀌었어. 리드미랑 사용 가이드를 지금 코드에 맞게 갱신해줘.",
+      "expected_skill": "gen-docs"
+    },
+    {
+      "prompt": "이 README 문단만 번역투를 없애줘. 사실과 내용은 그대로 둬.",
+      "expected_skill": "unslop"
+    },
+    {
+      "prompt": "첨부한 설계 문서의 결정을 세 문단으로 요약해줘.",
+      "expected_skill": "plan-summary"
+    },
+    {
+      "prompt": "리드미 갱신해줘",
+      "expected_skill": "gen-docs",
+      "wording": "verbatim"
+    }
   ]
 }

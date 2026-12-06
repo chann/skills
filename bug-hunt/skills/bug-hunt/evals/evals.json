@@ -60,5 +60,15 @@
         "Captured log output is scrubbed of secrets and personal data before it enters the record."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "지난주부터 주문 테스트가 가끔 실패해. 실제로 재현해서 원인을 좁혀줘.",
+      "expected_skill": "bug-hunt"
+    },
+    {
+      "prompt": "아직 실행 전인 이 diff 자체에 데이터 유실 위험이 있는지 리뷰해줘.",
+      "expected_skill": "interrogate"
+    }
   ]
 }

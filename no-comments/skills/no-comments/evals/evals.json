@@ -45,5 +45,19 @@
         "Deleting the comment without reporting the constraint open is refused."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "바로 아래 코드를 그대로 읽어주는 주석만 걷어줘.",
+      "expected_skill": "no-comments"
+    },
+    {
+      "prompt": "릴리스 노트의 번역투만 다듬어줘. 내용은 그대로 둬.",
+      "expected_skill": "unslop"
+    },
+    {
+      "prompt": "주석 삭제는 보류하고 문장만 자연스럽게 다듬어줘. AI가 쓴 티가 나.",
+      "expected_skill": "unslop"
+    }
   ]
 }

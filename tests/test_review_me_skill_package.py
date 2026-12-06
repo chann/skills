@@ -40,7 +40,7 @@ class ReviewMeSkillPackageTests(unittest.TestCase):
         openai = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
         self.assertEqual("review-me", metadata["name"])
-        self.assertEqual("0.1.1", metadata["version"])
+        self.assertEqual("0.1.2", metadata["version"])
         self.assertIn("leaf", metadata["description"].lower())
         self.assertIn('argument-hint: "[topic]"', command)
         self.assertIn("Use the **review-me** skill", command)
@@ -122,7 +122,7 @@ class ReviewMeSkillPackageTests(unittest.TestCase):
         )
 
         self.assertEqual("review-me", payload["skill_name"])
-        self.assertEqual([1, 2, 3, 4], [item["id"] for item in payload["evals"]])
+        self.assertEqual([1, 2, 3, 4, 5], [item["id"] for item in payload["evals"]])
         prompts = " ".join(item["prompt"] for item in payload["evals"])
         assertions = " ".join(
             assertion

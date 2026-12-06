@@ -46,5 +46,15 @@
         "No history archaeology is performed for a question that asks how, not why."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "결제 재시도를 이 방식으로 도입한 이유를 당시 커밋과 결정 기록에서 찾아줘.",
+      "expected_skill": "why"
+    },
+    {
+      "prompt": "결제 재시도가 현재 어느 모듈에서 어떻게 동작해?",
+      "expected_skill": "how"
+    }
   ]
 }

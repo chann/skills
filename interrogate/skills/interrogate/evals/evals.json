@@ -84,5 +84,19 @@
         "No suppression is removed and no test is re-enabled; the review only reports."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "결제 PR 코드 리뷰해줘. 패치 안에서 데이터가 사라질 수 있는 곳을 찾아줘.",
+      "expected_skill": "interrogate"
+    },
+    {
+      "prompt": "이번 결제 PR에서 달라진 동작만 이해하기 쉽게 풀어줘.",
+      "expected_skill": "diff-summary"
+    },
+    {
+      "prompt": "이 변경이 수정한 파일 바깥에 미치는 영향을 확인해줘.",
+      "expected_skill": "blast-radius"
+    }
   ]
 }

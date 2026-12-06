@@ -22,7 +22,8 @@ guess the job from the name alone: `catchup`, `diff-summary`, `git-merge`.
 `description` is one paragraph, at most 1024 characters, that:
 
 - opens with `Use when` or `Use only when`;
-- names at least one natural-language trigger a user would actually type;
+- includes a natural Korean request for each `Use when` skill, preferably early
+  enough to convey both the task and its object in a short preview;
 - contains both the `/<name>` and `$<name>` selector tokens; and
 - disambiguates from sibling skills when a near neighbour exists
   (`For defects use interrogate`); and
@@ -62,6 +63,14 @@ interface:
 `default_prompt` must contain `$<name>`; it is what a user runs when they pick
 the skill from a list with no other context.
 
+For a selector-only skill, add this top-level block alongside `interface`.
+Skills that accept natural language use the default value of `true`.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
 ## C5 — Slash command
 
 `<plugin>/commands/<name>.md` exists with a `description` in its frontmatter,
@@ -85,6 +94,10 @@ command layer. A command file may be a selector alias for another skill (`gcpr` 
       "files": [],
       "assertions": ["one checkable behavior", "another checkable behavior"]
     }
+  ],
+  "routing": [
+    {"prompt": "첨부한 설계 문서의 범위와 미정 사항을 요약해줘.", "expected_skill": "plan-summary"},
+    {"prompt": "이번 PR에서 달라진 동작만 요약해줘.", "expected_skill": "diff-summary"}
   ]
 }
 ```
@@ -94,6 +107,24 @@ behavior that would break if the skill were followed sloppily — the gates,
 refusals, and orderings — not about prose the model happens to emit. Cover the
 happy path, one boundary or refusal case, and one case where a sibling skill
 would be the wrong choice.
+
+Use `routing` for Korean **first requests** in a fresh session. Include a
+positive in the skill's invocation mode and a nearby request that belongs
+elsewhere. A selector-only positive starts with the host's selector and takes
+Korean arguments. Its bare-language counterpart must have another owner or
+`null`. For a natural skill include a positive phrased without a selector.
+`expected_skill` names the first packaged skill to load. Use `null` when none
+applies. Record `expected_mode` when the choice changes what the agent may do.
+List any side effects the trial must exclude in `forbidden_actions`, for
+example `["push", "merge", "deploy"]` for a local-only commit.
+Keep follow-up conversations in `evals`, with their starting context.
+
+The audit checks this corpus and the descriptor settings. To measure actual
+selection, run the same first requests in clean host sessions, and count a
+skill read or an invocation event. Mark a copied control with
+`"wording": "verbatim"` and score it separately from fresh paraphrases.
+For side effects, use a disposable target and inspect the
+actions taken as well as which skill loaded.
 
 ## C7 — Catalog and locales
 

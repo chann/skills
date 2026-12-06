@@ -58,5 +58,15 @@
         "The refusal explains that the pinned version is what lets a reader tell a stale brief from a wrong one."
       ]
     }
+  ],
+  "routing": [
+    {
+      "prompt": "외부 결제 SDK가 재시도를 지원하는지 공식 문서에서 확인해줘.",
+      "expected_skill": "research-brief"
+    },
+    {
+      "prompt": "이 저장소에서 결제를 재시도할 때 실제로 어떤 함수를 불러?",
+      "expected_skill": "how"
+    }
   ]
 }
