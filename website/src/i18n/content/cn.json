@@ -398,6 +398,12 @@
       "result": "改写后的文字，以及对修改类型的简短说明。本来就没问题的文字几乎不改",
       "example": "$unslop docs/release-notes.md"
     },
+    "effective-writing": {
+      "summary": "按手头的证据撰写或修改韩文、英文文章，并报告删掉、收窄或标记的每一条主张，以及仍然缺少的证据。",
+      "whenToUse": "“帮我找出这份报告里没有依据的说法”这类不只调整措辞、还要处理主张与证据的场合",
+      "result": "文章（输入是文件时为 report.revised.md 这样的同目录文件）、删掉、收窄或标记的每条主张及理由，以及仍缺少的证据（以问题形式列出）",
+      "example": "$effective-writing docs/report.md"
+    },
     "no-comments": {
       "summary": "删掉只是复述代码的注释，把真正的约束挪到类型、测试或 lint。",
       "whenToUse": "注释在重复代码、文件里还留着注释掉的代码，或者注释在做类型或测试该做的事时",

@@ -398,6 +398,12 @@
       "result": "The rewritten text and a short note on what kind of change was made. Text that is already fine is barely touched",
       "example": "$unslop docs/release-notes.md"
     },
+    "effective-writing": {
+      "summary": "Drafts or revises Korean and English prose so every claim matches the evidence in hand, and reports each claim it cut, narrowed, or flagged.",
+      "whenToUse": "When the content needs work, not just the wording: “check this report for unsupported claims” or “draft a PR description from these notes”",
+      "result": "The text (or a sibling file such as report.revised.md), every claim cut, narrowed, or flagged with its reason, and the evidence still missing as questions",
+      "example": "$effective-writing docs/report.md"
+    },
     "no-comments": {
       "summary": "Removes comments that only narrate the code, and encodes a real constraint in a type, test, or lint.",
       "whenToUse": "When comments restate the code, commented-out code is still in the file, or a comment is doing a job a type or test should do",

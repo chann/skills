@@ -29,6 +29,7 @@ export type SkillId =
   | "bug-hunt"
   | "gen-docs"
   | "unslop"
+  | "effective-writing"
   | "no-comments"
   | "make-bot-ui"
   | "build-reinstall"
@@ -193,6 +194,15 @@ export const skillDefinitions = [
     claudeSelector: "/unslop",
     codexSelector: "$unslop",
     tags: ["writing", "korean", "english", "rewrite"],
+  },
+  {
+    id: "effective-writing",
+    title: "Effective Writing",
+    category: "build",
+    packageDir: "unslop",
+    claudeSelector: "/effective-writing",
+    codexSelector: "$effective-writing",
+    tags: ["writing", "claims", "evidence", "draft", "korean", "english", "글쓰기"],
   },
   {
     id: "no-comments",

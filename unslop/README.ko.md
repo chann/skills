@@ -12,6 +12,20 @@ AI 특유의 직역 용어와 "열린 노드가 없습니다"처럼 새어 나�
 > **`human-friendly-writing`에서 이름이 바뀌었습니다.** 예전에는 한국어만
 > 다뤘습니다. 한국어 동작은 그대로이고 영어 규칙이 새로 들어왔습니다.
 
+## 이 플러그인의 두 스킬
+
+| 스킬 | 맡는 일 | 내용을 바꾸나 |
+|---|---|---|
+| `unslop` | 글이 어떻게 읽히는가: 표현, 리듬, AI 티 | 절대 바꾸지 않음 |
+| `effective-writing` | 글이 무엇을 주장하는가: 한국어·영어 글의 모든 주장이 가진 근거와 맞도록 쓰거나 고침 | 바꾸며, 바꾼 내용을 모두 알림 |
+
+`effective-writing`은 주장을 하나씩 나열하고, 자료가 뒷받침하지 못하는 주장은
+빼거나 좁힙니다. 출처를 지어내지 않고, 작은 문장 검사 스크립트를 돌립니다.
+결과로 글(파일 입력이면 `report.revised.md` 같은 옆 파일), 뺀·좁힌·표시한
+주장과 그 이유, 아직 부족한 근거를 묻는 질문을 돌려줍니다. `unslop`이
+설치되어 있으면 마지막에 표현 다듬기를 한 번 거칠 수 있습니다. 한국어와
+영어만 다루며, README·ARCHITECTURE·USAGE 문서 묶음은 `gen-docs`가 맡습니다.
+
 ## 절대 바꾸지 않는 것
 
 - 사실, 주장, 수치, 날짜, 고유명사, 코드 식별자, 인용, 링크
@@ -47,11 +61,15 @@ npx skills add -y -g chann/skills --skill unslop
 npx skills add chann/skills --skill unslop
 ```
 
+두 번째 스킬도 설치하려면 어느 명령이든 `--skill effective-writing`을 덧붙이세요.
+각 스킬은 따로 설치해도 동작합니다.
+
 ## 사용법
 
 | Claude Code | Codex | 동작 |
 |---|---|---|
 | `/unslop [텍스트-또는-파일]` | `$unslop [텍스트-또는-파일]` | AI가 쓴 한국어·영어를 뜻은 그대로 두고 자연스러운 문장으로 재작성 |
+| `/effective-writing [텍스트-또는-파일] [메모]` | `$effective-writing [텍스트-또는-파일] [메모]` | 한국어·영어 글의 모든 주장이 근거와 맞도록 쓰거나 고치고, 뺀·좁힌·표시한 주장을 알림 |
 
 예시:
 
@@ -59,12 +77,16 @@ npx skills add chann/skills --skill unslop
 /unslop docs/release-note.ko.md
 $unslop 이 테스트는 응답 엔벨로프의 계약을 고정한다
 $unslop unslop this README intro
+$effective-writing docs/report.md
+/effective-writing 이 메모로 PR 설명 초안 써줘
 ```
 
 *"AI 용어 없애줘"*, *"사람답게 다듬어줘"*, *"make this sound human"*,
 *"remove the AI tells"* 같은 요청으로도 실행됩니다. 인자가 없으면 대화 중인
 텍스트를 다듬습니다. 결과는 재작성된 텍스트와, 어떤 종류의 손질을 했는지 짧고
 평이하게 정리한 목록이며, 요청하면 규칙 번호도 함께 알려 줍니다.
+`effective-writing`은 *"이 보고서 근거 없는 주장 걸러줘"*, *"check this doc for
+unsupported claims"* 같은 요청으로 실행됩니다.
 
 ## 패키지 구조
 
@@ -72,6 +94,7 @@ $unslop unslop this README intro
 unslop/
 ├── .claude-plugin/plugin.json
 ├── commands/unslop.md
+├── commands/effective-writing.md
 ├── skills/unslop/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
@@ -80,6 +103,16 @@ unslop/
 │       ├── english-rules.md
 │       ├── slop-lexicon.md
 │       └── style-rules.md
+├── skills/effective-writing/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── evals/evals.json
+│   ├── references/
+│   │   ├── base-writing.md
+│   │   ├── en-writing.md
+│   │   ├── ko-writing.md
+│   │   └── tech-writing.md
+│   └── scripts/lint_prose.py
 ├── README.md
 └── README.ko.md
 ```
@@ -88,6 +121,7 @@ unslop/
 
 - 스킬을 지원하는 에이전트 플랫폼
 - 한국어 또는 영어 원문 (다른 언어는 범위 밖)
+- `effective-writing`의 문장 검사 스크립트를 돌릴 Python 3
 
 ## 라이선스
 
