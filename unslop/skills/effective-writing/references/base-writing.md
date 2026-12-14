@@ -66,9 +66,11 @@ section covers", "as mentioned above", "let's take a closer look")? A sentence
 of the second kind goes. Four kinds may stay:
 
 1. A sentence that heads off a specific misreading by naming it.
-2. A question that the text goes on to answer.
-3. A note at the start or end of the document about its scope or
-   prerequisites.
+2. A question that opens a section the text then answers. A one-line reveal
+   ("The result? A 40% drop.") is not this; state the point.
+3. A note at the very start or end of the document about its scope or
+   prerequisites. A sentence that opens a section by announcing how the
+   section is split is not this.
 4. The opening or closing of a hypothetical example.
 
 Then the paragraph rules:
@@ -124,4 +126,3 @@ Then the paragraph rules:
   section 5.
 - [ ] Every question the text raises is answered or listed as open.
 - [ ] The ending adds a decision, limit, question, or next step.
-- [ ] `scripts/lint_prose.py` reports no error.

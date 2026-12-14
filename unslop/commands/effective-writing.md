@@ -15,5 +15,6 @@ Never invent a fact, number, source, quote, URL, or citation; narrow, label, or
 cut a claim that has no evidence. List every claim you cut, narrowed, or
 flagged, with its reason, and the evidence still missing. Keep code, numbers,
 links, and established technical terms exactly as they are. Never translate.
-When the input was a file, save the revision beside it unless the user asked to
-change that file.
+When the input was a file, save the revision beside it (`report.md` becomes
+`report.revised.md`). Edit the file in place only when the user explicitly asked
+for that; "rewrite this file" alone is not that request.

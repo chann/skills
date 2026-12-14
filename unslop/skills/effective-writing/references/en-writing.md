@@ -12,11 +12,11 @@ belongs to unslop; these rules cover what the text claims and how it is built.
   transformed, redefined.
 
 Before: "The new cache dramatically improves performance."
-After: "With the new cache, p95 latency fell from 420 ms to 310 ms in the
-staging load test."
+After: "After the cache was added, p95 latency fell from 420 ms to 310 ms."
 
-When there is no figure, write "improves" and list the missing measurement in
-the reply.
+"After" narrows a causal claim to a sequence; list that in the reply ("narrowed:
+nothing shows the cache caused it"). When there is no figure, write "improves"
+and list the missing measurement in the reply.
 
 ## 2. Vague authority
 

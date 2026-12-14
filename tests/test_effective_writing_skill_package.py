@@ -79,14 +79,15 @@ class EffectiveWritingSkillPackageTests(unittest.TestCase):
                 self.assertIn(rule, text)
 
     def test_workflow_gates_run_in_order(self) -> None:
-        text = skill_text()
+        text = " ".join(skill_text().split())
         gates = [
             "**Fix the frame.**",
             "Do not start drafting until the evidence boundary is fixed",
             "**List the claims.**",
             "Do not write the text until every `unsupported` claim is cut or flagged",
             "**Run the checker**",
-            "Do not return the text while an `error` remains",
+            "Do not return the text while an `error` you could fix remains",
+            "check by hand against `base-writing.md` section 9",
             "**Optional wording pass.**",
             "**Self-check**",
         ]
@@ -99,7 +100,7 @@ class EffectiveWritingSkillPackageTests(unittest.TestCase):
     def test_unslop_pass_is_optional_and_rechecked(self) -> None:
         normalized = " ".join(skill_text().split())
         for phrase in (
-            "If the runtime already exposes `unslop`",
+            "If `unslop` is among the skills this runtime lists",
             "Do not install, fetch, or require it",
             "continue with the rules you have",
             "rerun step 5 and confirm that no claim from step 2 changed",
@@ -115,7 +116,6 @@ class EffectiveWritingSkillPackageTests(unittest.TestCase):
             "Four kinds may stay",
             "Never invent a URL",
             "## 9. Self-check",
-            "`scripts/lint_prose.py` reports no error",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, base)

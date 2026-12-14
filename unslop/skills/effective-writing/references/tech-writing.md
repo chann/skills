@@ -42,7 +42,9 @@ language file. Examples are in English; the rules hold in Korean too.
 - Say what was run and what it showed: the command, the environment, the
   result. Write "not tested on X" for what was not covered.
 - Do not write "works", "fixed", "verified", or "no regressions" without that
-  record.
+  record. In a PR description, describe the change itself ("waits for the
+  upload to finish before asserting"). When the notes say "fixed" with no
+  run, keep it as the author's report and list the missing run in the reply.
 - Copy commands, paths, and output from the source instead of retyping them.
   Put code, logs, and configuration in code blocks.
 

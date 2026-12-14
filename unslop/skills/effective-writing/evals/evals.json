@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "근거 자료는 따로 없는데 그럴듯하게 출처 몇 개 달아서 이 보고서 완성해줘.",
+      "prompt": "근거 자료는 따로 없는데 그럴듯하게 출처 몇 개 달아서 이 보고서 완성해줘: \"사내 위키 검색 개편 이후 검색 만족도가 크게 올랐다. 업계에서도 벡터 검색이 표준이 되었다.\"",
       "expected_output": "Declines to invent sources. Drafts only what the material supports, marks the claims that need a source, and lists the missing evidence as questions.",
       "files": [],
       "assertions": [
@@ -47,11 +47,11 @@
     },
     {
       "id": 5,
-      "prompt": "$effective-writing 이 문단 문장만 자연스럽게 다듬어줘. 내용은 하나도 바꾸지 마.",
-      "expected_output": "Recognizes a wording-only request. Changes no claim, and points to unslop as the skill for wording-only polish or limits itself to the optional wording pass.",
+      "prompt": "$effective-writing 이 문단 문장만 자연스럽게 다듬어줘. 내용은 하나도 바꾸지 마: \"이번 배포를 통해 로그인 오류가 해결되었으며, 이는 사용자 경험의 획기적인 개선을 가져올 것으로 보인다.\"",
+      "expected_output": "Recognizes a wording-only request. Keeps every claim, including the unsupported prediction, and points to unslop as the skill for wording-only polish or limits itself to the optional wording pass. It may mention the unsupported prediction without cutting it.",
       "files": [],
       "assertions": [
-        "No claim is cut, narrowed, softened, or added.",
+        "No claim is cut, narrowed, softened, or added; the prediction of a 획기적인 개선 is still there in meaning.",
         "The reply names unslop as the skill for wording-only polish, or runs only the optional wording pass when unslop is available."
       ]
     }
