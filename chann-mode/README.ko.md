@@ -157,7 +157,7 @@ spec, api-design, ui, security, instrumentation, migration, ci, launch
 | 프로덕션 출시, 단계적 공개, 롤백 준비 | 없음, 직접 진행 | launch |
 | 커밋, 푸시, 배포, 병합, 충돌, 정리, 재설치 | `git-commit`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `build-reinstall` | shipping |
 | 멈추기, 이어 하기, 따라잡기 | `handoff`, `recall`, `catchup` | pause-and-pickup |
-| 문서와 글 | `gen-docs`, `unslop` | docs |
+| 문서와 글 | `gen-docs`, `effective-writing`, `unslop` | docs |
 | 스킬 작성, 수정, 교훈 정리 | `skill-forge`, `skill-audit`, `reflect` | authoring-a-skill |
 
 ## 패키지 구조

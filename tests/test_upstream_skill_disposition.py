@@ -157,7 +157,7 @@ DEFERRED = {
     "statechart": "domain modeling stays the model-the-domain principle inside chann",
     "tdd": "a failing-first check is already required by bug-hunt and the chann verification principles",
     "teach": "explaining code is how, and a separate lesson artifact is not packaged",
-    "technical-writing": "project docs are gen-docs and prose cleanup is unslop",
+    "technical-writing": "project docs are gen-docs, evidence-bound drafting is effective-writing, and prose cleanup is unslop",
     "typescript-best-practices": "type rules this catalog keeps live in the chann principles",
 }
 

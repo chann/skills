@@ -1,6 +1,6 @@
 # skills — Usage
 
-This repository exposes 31 canonical workflows and 35 installable Codex selectors across 20 workflow plugins. The 35 selectors are the 31 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
+This repository exposes 32 canonical workflows and 36 installable Codex selectors across 20 workflow plugins. The 36 selectors are the 32 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
 
 Korean requests work with the same invocation rules as English.
 “리드미 갱신해줘” selects `gen-docs`. “빌드해서 내 컴퓨터에 다시 깔아줘”
@@ -30,7 +30,7 @@ install into the current project.
 npx skills add -y -g chann/skills --skill gen-docs
 ```
 
-Use `--skill <name>` with the actual skill name. The 35 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `bug-hunt`, `gen-docs`, `unslop`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
+Use `--skill <name>` with the actual skill name. The 36 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `bug-hunt`, `gen-docs`, `unslop`, `effective-writing`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
 
 Every skill works when installed alone. The four aliases are the one exception: each runs the installed `git-commit` with a fixed mode and refuses when `git-commit` is missing.
 
@@ -49,6 +49,7 @@ Every skill works when installed alone. The four aliases are the one exception: 
 | Review-me only | `npx skills add chann/skills --skill review-me` |
 | Build-reinstall only | `npx skills add chann/skills --skill build-reinstall` |
 | Natural prose | `npx skills add chann/skills --skill unslop` |
+| Evidence-bound writing | `npx skills add chann/skills --skill effective-writing` |
 | Comment cleanup | `npx skills add chann/skills --skill no-comments` |
 | A page that wakes a bot | `npx skills add chann/skills --skill make-bot-ui` |
 | Reusable design rules from a visual reference | `npx skills add chann/skills --skill extract-taste` |
@@ -117,6 +118,7 @@ For the deepest per-skill detail, see each plugin's own README: [chann-mode](cha
 > /plan-summary docs/prd.md --md           # Korean + English Markdown only
 > /plan-summary docs/spec.md --quiz        # bilingual summary + aligned quiz
 > /unslop docs/note.ko.md                  # AI가 쓴 한국어를 사람 문장으로
+> /effective-writing docs/report.md        # cut or narrow claims the notes do not support
 > /no-comments                             # strip narration comments in the current diff
 > /make-bot-ui https://hooks.example.test/wake  # a page that wakes a bot through your webhook
 > /bug-hunt the search endpoint got 10x slower   # reproduce, falsify, pin the fix
@@ -149,6 +151,7 @@ command reference below.
 | Defect diagnosis | `/bug-hunt` | `$bug-hunt` |
 | Project docs | `/gen-docs` | `$gen-docs` |
 | Natural-prose rewrite | `/unslop` | `$unslop` |
+| Evidence-bound drafting and revision | `/effective-writing` | `$effective-writing` |
 | Narration-comment cleanup | `/no-comments` | `$no-comments` |
 | Bot UI over a webhook | `/make-bot-ui` | `$make-bot-ui` |
 | Design canvas from a visual reference | `/extract-taste` | `$extract-taste` |
@@ -406,6 +409,14 @@ Codex invokes `$gen-docs [project-root]`. It merges by heading, preserves unknow
 Codex invokes the same contract as `$unslop [text-or-file]`. In Korean the skill replaces AI-flavored jargon — 계약(contract), 엔벨로프(envelope), 패리티(parity) — and leaked framework vocabulary, then smooths translation-ese style. In English it removes filler openers, inflated vocabulary, "not just X but Y", forced lists of three, and dash and bold overuse, using numbered rules (`E1`–`E21`) whose ids stay stable. Language is detected per passage, so mixed text is handled sentence by sentence. Facts, numbers, proper nouns, code identifiers, quotes, links, and keep-list technical terms (API, 토큰, 프롬프트, 커밋, 멱등, …) never change; unlisted Korean terms are replaced only when a three-part judgment test passes, and doubt keeps the original. It never translates. File input is rewritten to a sibling file (`notes.md` becomes `notes.unslop.md`), never overwritten.
 
 `gen-docs`, `plan-summary`, `handoff`, and `recall` have a self-contained natural-Korean fallback. They may use `unslop` as an optional wording-only pass when the runtime already exposes it, but never install or require it. Missing optional support does not change their output or completion behavior.
+
+### effective-writing
+
+| Command | Action |
+|---|---|
+| `/effective-writing [text-or-file] [notes]` | Draft or revise Korean or English prose so every claim matches the evidence in hand |
+
+Codex invokes the same contract as `$effective-writing [text-or-file] [notes]`. The skill first fixes the genre, the reader, and which material counts as evidence. It lists each claim and cuts or narrows the ones that material does not support, and it never invents a fact, number, quote, source, or URL. It runs a small prose checker script over the result and fixes every error it reports. When `unslop` is installed it may finish with a wording pass over the text it wrote. The reply is the text (for file input, a sibling file such as `report.revised.md`, never an overwrite), a list of every claim it cut, narrowed, or flagged with the reason, and the evidence still missing as questions. Korean and English only, and it never translates. `unslop` stays wording-only and never changes content, and `gen-docs` still owns the README, ARCHITECTURE, and USAGE set.
 
 ### no-comments
 

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-소프트웨어 엔지니어링을 위한 31개의 실용적인 에이전트 워크플로와 35개의 설치 가능한 Codex selector를 20개 플러그인으로 제공합니다.
+소프트웨어 엔지니어링을 위한 32개의 실용적인 에이전트 워크플로와 36개의 설치 가능한 Codex selector를 20개 플러그인으로 제공합니다.
 
 29개 스킬은 “리드미 갱신해줘”처럼 한국어로 요청하면 됩니다. `chann`, `review-me`,
 `gcr`, `gcpr`, `gcprm`, `gcprd`는 명령 이름 뒤에 한국어 요청을 붙여 사용합니다.
@@ -57,6 +57,7 @@ $chann this endpoint got slow, find out why and fix it
 | build | **[bug-hunt](bug-hunt/README.ko.md)** | 버그를 재현하고 가설을 반증하며 원인을 좁힌 뒤, 먼저 실패한 검사로 수정을 고정 |
 | build | **[gen-docs](doc-skill/README.ko.md)** | README, 한국어 README, 아키텍처, 사용법 문서를 기존 문체를 유지하며 생성하거나 갱신 |
 | build | **[unslop](unslop/README.ko.md)** | AI가 쓴 한국어·영어 글을 뜻은 그대로 두고 사람이 쓴 것처럼 고쳐 씀 |
+| build | **[effective-writing](unslop/README.ko.md)** | 가진 근거에 맞춰 한국어·영어 글을 쓰거나 고치고, 뺀·좁힌·표시한 주장과 아직 부족한 근거를 알려 줌 |
 | build | **[no-comments](no-comments/README.ko.md)** | 코드를 다시 말하는 주석을 지우고, 확인해 볼 수 없는 바깥 규칙 주석은 남기며, 진짜 제약은 타입·테스트·린트로 옮김 |
 | build | **[make-bot-ui](make-bot-ui/README.ko.md)** | 사용자가 준 웹훅으로 봇을 깨우는 페이지를 만들고, 발신 키는 서버 설정에만 둠 |
 | build | **[build-reinstall](build-reinstall/README.ko.md)** | 프로젝트를 빌드하고 새 결과를 다시 설치한 뒤 설치 파일이 빌드와 같은지 확인 |
@@ -116,6 +117,7 @@ Build를 쓰려면 명령의 `claude-code codex`를 아래 표의 해당 에이�
 - 서브에이전트와 시안 경쟁: `npx skills add chann/skills --skill swarm --skill arena`
 - 지난 작업 정리와 따라잡기: `npx skills add chann/skills --skill recall --skill catchup`
 - 자연스러운 문장: `npx skills add chann/skills --skill unslop`
+- 근거에 맞는 글쓰기: `npx skills add chann/skills --skill effective-writing`
 - 주석 정리: `npx skills add chann/skills --skill no-comments`
 - 봇을 깨우는 페이지: `npx skills add chann/skills --skill make-bot-ui`
 - 참고 화면에서 디자인 규칙 추출: `npx skills add chann/skills --skill extract-taste`
@@ -214,6 +216,7 @@ Pi에서는 `/skill:diff-summary --md`처럼 `/skill:이름`을 사용합니다.
 | Claude Code | Codex | 동작 |
 | --- | --- | --- |
 | `/unslop [텍스트-또는-파일]` | `$unslop [텍스트-또는-파일]` | AI가 쓴 한국어·영어 글을 뜻은 그대로 두고 자연스러운 문장으로 고쳐 씀 |
+| `/effective-writing [텍스트-또는-파일] [메모]` | `$effective-writing [텍스트-또는-파일] [메모]` | 한국어·영어 글의 모든 주장이 근거와 맞도록 쓰거나 고치고, 뺀·좁힌·표시한 주장을 알려 줌 |
 
 ### no-comments → [상세](no-comments/README.ko.md)
 

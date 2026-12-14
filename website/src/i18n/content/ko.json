@@ -398,6 +398,12 @@
       "result": "고친 글과 어떤 종류의 수정을 했는지에 대한 짧은 설명. 이미 괜찮은 글은 거의 건드리지 않습니다",
       "example": "$unslop docs/release-notes.md"
     },
+    "effective-writing": {
+      "summary": "가진 근거에 맞춰 한국어·영어 글을 쓰거나 고치고, 뺀 주장과 좁힌 주장, 표시한 주장을 빠짐없이 알려 줍니다.",
+      "whenToUse": "“이 보고서에서 근거 없는 주장 걸러줘”처럼 문장뿐 아니라 주장과 근거까지 손볼 때",
+      "result": "고친 글(파일이면 report.revised.md 같은 옆 파일), 뺀·좁힌·표시한 주장과 그 이유, 아직 부족한 근거를 묻는 질문",
+      "example": "$effective-writing docs/report.md"
+    },
     "no-comments": {
       "summary": "코드를 다시 말하는 주석을 지우고, 진짜 제약은 타입·테스트·린트로 옮깁니다.",
       "whenToUse": "“코드를 그대로 읽어주는 주석만 지워줘”처럼 반복 설명이나 주석 처리된 코드 조각을 걷어낼 때",

@@ -74,7 +74,7 @@ next, when to pause, and the final reply.
 | Prepare a production launch, a staged rollout, or a rollback | none, inline | launch |
 | Commit, push, deploy, merge, conflicts, cleanup, reinstall | `git-commit`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `build-reinstall` | shipping |
 | Stopping, resuming, catching up | `handoff`, `recall`, `catchup` | pause-and-pickup |
-| Docs and prose | `gen-docs`, `unslop` | docs |
+| Docs and prose | `gen-docs`, `effective-writing`, `unslop` | docs |
 | Writing or fixing a skill, capturing lessons | `skill-forge`, `skill-audit`, `reflect` | authoring-a-skill |
 
 Use the project or host tools for the surface being verified. A project

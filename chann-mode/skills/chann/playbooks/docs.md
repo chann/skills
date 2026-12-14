@@ -13,7 +13,9 @@
 4. Make every count, version, and list true at the commit that lands the
    document. Count with a command, not from memory.
 5. Cut every sentence a reader would not miss.
-6. Run the prose through `unslop` when installed. Otherwise reread it for
+6. Draft or revise the prose with `effective-writing` when installed, so every
+   claim matches the evidence in hand.
+7. Run the prose through `unslop` when installed. Otherwise reread it for
    filler, stacked hedges, and translated rhythm; Korean must read as written
    in Korean.
 

@@ -2,7 +2,7 @@
 
 [🇰🇷 Korean](README.ko.md)
 
-31 practical agent workflows and 35 installable Codex selectors, packaged across 20 plugins.
+32 practical agent workflows and 36 installable Codex selectors, packaged across 20 plugins.
 
 29 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
 selector for `chann`, `review-me`, `gcr`, `gcpr`, `gcprm`, or `gcprd`.
@@ -58,6 +58,7 @@ Eight stages, one row per workflow. Each name links to its plugin README.
 | build | **[bug-hunt](bug-hunt/README.md)** | Diagnose a broken behavior by reproducing it, falsifying hypotheses in a ledger, and pinning the fix with a check that fails first |
 | build | **[gen-docs](doc-skill/README.md)** | Generate or update README, Korean README, architecture, and usage docs while preserving existing prose |
 | build | **[unslop](unslop/README.md)** | Rewrite AI-written Korean or English text so it reads like a person wrote it, without changing its meaning |
+| build | **[effective-writing](unslop/README.md)** | Draft or revise Korean or English prose so every claim matches the evidence in hand, and list each claim cut, narrowed, or flagged plus the evidence still missing |
 | build | **[no-comments](no-comments/README.md)** | Remove comments that only narrate the code, keep an outside-rule comment that cannot be checked, and encode a real constraint in a type, test, or lint |
 | build | **[make-bot-ui](make-bot-ui/README.md)** | Build a page whose controls wake a bot through a webhook you supply, with the sender key kept in server-side config |
 | build | **[build-reinstall](build-reinstall/README.md)** | Build a local project, reinstall the result with project-owned commands, and verify the installed copy |
@@ -118,6 +119,7 @@ exception and need `git-commit` beside them.
 - Subagents and competing attempts: `npx skills add chann/skills --skill swarm --skill arena`
 - Past work and catch-up: `npx skills add chann/skills --skill recall --skill catchup`
 - Natural prose: `npx skills add chann/skills --skill unslop`
+- Evidence-bound writing: `npx skills add chann/skills --skill effective-writing`
 - Comment cleanup: `npx skills add chann/skills --skill no-comments`
 - A page that wakes a bot: `npx skills add chann/skills --skill make-bot-ui`
 - Design rules from a screenshot or site: `npx skills add chann/skills --skill extract-taste`
@@ -216,6 +218,7 @@ confirmed.
 | Claude Code | Codex | Action |
 | --- | --- | --- |
 | `/unslop [text-or-file]` | `$unslop [text-or-file]` | Rewrite AI-written Korean or English text into natural prose without changing meaning |
+| `/effective-writing [text-or-file] [notes]` | `$effective-writing [text-or-file] [notes]` | Draft or revise Korean or English prose so every claim matches its evidence, and list each claim cut, narrowed, or flagged |
 
 ### no-comments → [details](no-comments/README.md)
 
