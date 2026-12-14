@@ -94,6 +94,57 @@ and product names keep their capitals.
 or enthusiasm. Keep one that is part of a quoted string, a UI label the text
 describes, or the user's own style.
 
+## Framing and residue
+
+**E22. Hollow analysis verbs.** Highlight, underscore, emphasize, reflect,
+symbolize, foster, showcase, bolster, and garner, used to make a plain event
+sound analyzed. "The release underscores the team's focus on speed" → say what
+shipped, or the conclusion the source itself draws. Keep the verb when it is
+literal (the editor highlights the changed line).
+
+**E23. Trailing significance clauses.** ", highlighting its importance",
+", reflecting broader trends", ", underscoring its role" tacked onto a finished
+fact. End the sentence at the fact. If the clause carries a real consequence,
+state that consequence plainly in its own sentence.
+
+**E24. Staged reveals.** A self-answered question ("The result? A 40% drop."),
+"Here's the kicker", "Here's what most people miss", or a fragment chain such
+as "Not X. Not Y. Just Z." builds suspense the content does not need. State the
+point: "The result was a 40% drop."
+
+**E25. Repeated openings.** Three or more nearby sentences that start the same
+way ("They assume… They could… They need…") read as a drumbeat. Vary the
+openings, or merge the sentences that share a subject. Steps in a procedure
+may keep a shared shape.
+
+**E26. False ranges.** "From X to Y" where X and Y are not two ends of one
+scale: "from startups to sustainability goals". List the items, or name the
+category they share. A real range stays ("from 10 ms to 2 s").
+
+**E27. Signposts and teacher mode.** "In this section, we will…", "As
+mentioned above", "Let's break this down", "Let's dive in" narrate the
+document instead of saying something. Delete them and start with the content;
+fold any subject they named into the next sentence. Keep a cross-reference
+that tells the reader where a needed detail lives.
+
+**E28. Framing devices.** "Imagine a world where…", "Think of it as…", "The
+truth is simple", "The real story is…" wrap a claim in a setup. State the
+claim. Keep "Think of it as…" when the analogy explains a mechanism that is
+hard to follow without it.
+
+**E29. Gap-filling speculation.** Delete knowledge-cutoff disclaimers such as
+"As of my last update"; if one carries a date that bounds the claim, keep the
+date ("as of March 2024"). "Not widely documented", "based on available
+information", "likely played a role", "maintains a low profile" cover a
+missing source with a guess. Leave those claims as they are and flag each one
+in the reply, because rewriting or dropping them changes content.
+
+**E30. Tool residue and placeholders.** Chat-tool citation tokens
+(turn0search0, oaicite, contentReference, [web:1]) are neither facts nor
+links, so delete them. Template placeholders ([Your Name], INSERT_SOURCE_URL,
+2025-XX-XX) and tracking parameters (utm_source and the like) stay exactly as
+written and are flagged in the reply, because content and links never change.
+
 ## Keep list
 
 Never change: code, identifiers, commands, quoted text, titles of works, product
@@ -106,5 +157,7 @@ that also appears in E4 or E7 is slop only when used as decoration.
 - [ ] Numbers, dates, names, identifiers, links, and quotes match the source
 - [ ] Every sentence still maps to something in the source; nothing added or cut
 - [ ] No keep-list term was replaced
+- [ ] Every claim, placeholder, or link left in place under E3, E29, or E30 is
+      flagged in the reply
 - [ ] The text reads aloud without a snag, and sentence lengths vary
 - [ ] Each change can be explained in one sentence by its rule id

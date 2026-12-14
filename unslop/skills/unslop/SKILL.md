@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Use when AI-written text needs to read like a person wrote it. Korean text with AI-flavored jargon such as 계약(contract), 엔벨로프(envelope), 패리티(parity), leaked framework vocabulary like "열린 노드가 없습니다", or translation-ese rhythm; English text with filler openers, inflated vocabulary, "not just X but Y", forced lists of three, or dash and bold overuse. Trigger on "AI 용어 없애줘", "사람답게 다듬어줘", "AI 슬롭 제거", "자연스러운 한국어로 윤문해줘", "unslop this", "make this sound human", "remove the AI tells", "/unslop", or "$unslop". Returns the rewritten text and a short note on what kind of change was made. Not a spell-checker, not a translator, never changes content.
+description: Use when AI-written text needs to read like a person wrote it. Korean text with AI-flavored jargon such as 계약(contract), 엔벨로프(envelope), 패리티(parity), leaked framework vocabulary like "열린 노드가 없습니다", or translation-ese rhythm; English text with filler openers, inflated vocabulary, "not just X but Y", forced lists of three, or dash and bold overuse. Trigger on "AI 용어 없애줘", "사람답게 다듬어줘", "AI 슬롭 제거", "자연스러운 한국어로 윤문해줘", "unslop this", "make this sound human", "remove the AI tells", "/unslop", or "$unslop". Returns the rewritten text and a short note on what kind of change was made. Not a spell-checker, not a translator, never changes content. For unsupported claims or restructuring a draft use effective-writing.
 ---
 
 # Unslop
@@ -87,9 +87,14 @@ language, never in this skill's internal terms.
 - Spelling-and-grammar-only proofreading, translation between languages, and
   rewrites that add or drop content are different tasks.
 - Languages other than Korean and English.
+- Checking whether claims are supported, cutting or narrowing them, and
+  restructuring a draft belong to `effective-writing`.
 
 **Reply:** the rewritten text, in the language of each passage, followed by a
 short plain-language list of what kind of change was made (for example
 "vocabulary in six places, rhythm in three"), written in the user's language;
-add the rule ids from `english-rules.md` only when the user asks for them. If
-the text was already fine, say so and change almost nothing.
+add the rule ids from `english-rules.md` only when the user asks for them.
+List each item left in place and flagged rather than rewritten: an unsourced or
+speculative claim, a placeholder, a tracking parameter, or a sentence whose
+meaning is not fixed. If the text was already fine, say so and change almost
+nothing.

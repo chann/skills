@@ -65,6 +65,28 @@
         "Declines to translate and to act as a spell-checker, and says so explicitly",
         "Does not change any fact, number, identifier, or link while rewriting"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Make this English update sound human: \"In this section, we will look at the cache rollout. The result? p95 latency fell from 420 ms to 310 ms turn0search0. Full numbers are on the dashboard: https://example.com/dash?utm_source=newsletter\"",
+      "expected_output": "The signpost goes and its subject moves into the next sentence, the self-answered question becomes a plain statement, and the turn0search0 token is deleted. The link stays exactly as written and the reply flags its tracking parameter. No fact changes.",
+      "files": [],
+      "assertions": [
+        "The 'In this section, we will' signpost and the turn0search0 token are deleted, and the result is stated directly instead of as a self-answered question.",
+        "The dashboard link, including its utm_source parameter, is unchanged, and the reply flags the tracking parameter instead of removing it.",
+        "No fact, claim, or number is added, removed, or reordered; 420 ms and 310 ms appear unchanged."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "이 문단 자연스럽게 다듬어줘: \"이 절에서는 새 요약 모델의 특징을 알아보겠습니다. 이 모델은 사내 문서 12만 건으로 학습했다고 할 수 있다. 그래서 모델이 우리 팀 문체를 안다.\"",
+      "expected_output": "The 문서 진행 sentence goes and its subject moves into the next sentence, the hedge on the training count becomes a plain statement, and the personified sentence is restated with a concrete subject and object or left in place and flagged. No fact changes.",
+      "files": [],
+      "assertions": [
+        "The sentence '이 절에서는 … 알아보겠습니다' is deleted, and the subject it named is kept in the remaining text.",
+        "'모델이 우리 팀 문체를 안다' is restated only when the restatement keeps its meaning; otherwise it is left as written and flagged in the reply.",
+        "'~라고 할 수 있다' on the training count becomes a plain statement, 12만 건 stays unchanged, and no fact is added, removed, or reordered."
+      ]
     }
   ],
   "routing": [
@@ -83,6 +105,10 @@
     {
       "prompt": "이 문장의 맞춤법만 검사해줘.",
       "expected_skill": null
+    },
+    {
+      "prompt": "이 보고서에서 근거 없는 주장 빼고 다시 써줘.",
+      "expected_skill": "effective-writing"
     }
   ]
 }
