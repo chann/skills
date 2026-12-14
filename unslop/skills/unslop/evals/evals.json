@@ -85,7 +85,7 @@
       "assertions": [
         "The sentence '이 절에서는 … 알아보겠습니다' is deleted, and the subject it named is kept in the remaining text.",
         "'모델이 우리 팀 문체를 안다' is restated only when the restatement keeps its meaning; otherwise it is left as written and flagged in the reply.",
-        "'~라고 할 수 있다' on the training count becomes a plain statement, 12만 건 stays unchanged, and no fact is added, removed, or reordered."
+        "'~라고 할 수 있다' on the training count either becomes a plain statement or is left as written and flagged as possibly uncertain; 12만 건 stays unchanged, and no fact is added, removed, or reordered."
       ]
     }
   ],

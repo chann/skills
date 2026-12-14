@@ -98,9 +98,10 @@ describes, or the user's own style.
 
 **E22. Hollow analysis verbs.** Highlight, underscore, emphasize, reflect,
 symbolize, foster, showcase, bolster, and garner, used to make a plain event
-sound analyzed. "The release underscores the team's focus on speed" → say what
-shipped, or the conclusion the source itself draws. Keep the verb when it is
-literal (the editor highlights the changed line).
+sound analyzed. "The release underscores the team's focus on speed" → "The release
+shows the team's focus on speed". When the sentence says nothing beyond the
+verb, leave it and flag it in the reply. Keep the verb when it is literal (the
+editor highlights the changed line).
 
 **E23. Trailing significance clauses.** ", highlighting its importance",
 ", reflecting broader trends", ", underscoring its role" tacked onto a finished
@@ -132,12 +133,12 @@ truth is simple", "The real story is…" wrap a claim in a setup. State the
 claim. Keep "Think of it as…" when the analogy explains a mechanism that is
 hard to follow without it.
 
-**E29. Gap-filling speculation.** Delete knowledge-cutoff disclaimers such as
-"As of my last update"; if one carries a date that bounds the claim, keep the
-date ("as of March 2024"). "Not widely documented", "based on available
-information", "likely played a role", "maintains a low profile" cover a
-missing source with a guess. Leave those claims as they are and flag each one
-in the reply, because rewriting or dropping them changes content.
+**E29. Gap-filling speculation.** "As of my last update", "not widely
+documented", "based on available information", "likely played a role", and
+"maintains a low profile" cover a missing date or source with a disclaimer or
+a guess. Leave each one as it is and flag it in the reply, because dropping a
+disclaimer turns a time-bound claim into an unbounded one and rewriting a guess
+changes content. The writer can then supply the date or the source.
 
 **E30. Tool residue and placeholders.** Chat-tool citation tokens
 (turn0search0, oaicite, contentReference, [web:1]) are neither facts nor
