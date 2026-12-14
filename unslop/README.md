@@ -27,7 +27,7 @@ missing as questions. When `unslop` is installed it may finish with a wording
 pass. It covers Korean and English only. The README, ARCHITECTURE, and USAGE set
 belongs to `gen-docs`.
 
-## What it never changes
+## What unslop never changes
 
 - Facts, claims, numbers, dates, proper nouns, code identifiers, quotes, links
 - Established technical terms on the keep lists (API, 토큰, 프롬프트, 커밋,

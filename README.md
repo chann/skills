@@ -4,7 +4,7 @@
 
 32 practical agent workflows and 36 installable Codex selectors, packaged across 20 plugins.
 
-29 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
+30 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
 selector for `chann`, `review-me`, `gcr`, `gcpr`, `gcprm`, or `gcprd`.
 Each accepts Korean arguments, for example `$review-me 이 설계를 질문 하나씩 검토해줘`.
 
