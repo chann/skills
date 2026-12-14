@@ -28,7 +28,7 @@ The catalog is organized in eight stages, the same grouping the website uses: mo
 | `review-me` | 0.1.2 | `review-me` | Review a plan, design, or consequential choice one decision at a time; recursively expand downstream decisions and audit every leaf before confirmation |
 | `swarm` | 1.0.0 | `swarm`, `arena` | `swarm` fans work out to subagents or other installed coding agents with a recorded route rationale and a call-tree report; `arena` runs competing attempts at one artifact and grafts the best parts onto one base |
 | `bug-hunt` | 0.1.1 | `bug-hunt` | Diagnose a broken behavior against a written falsification ledger — reproduce first, one variable per round, widen after three failures in a layer, pin the fix with a failing-first check, and persist the record under `.bug-hunts/` |
-| `doc-skill` | 0.2.2 | `gen-docs` | Generate/update `README.md`, `README.ko.md`, `ARCHITECTURE.md`, `USAGE.md` while preserving hand-written prose |
+| `doc-skill` | 0.2.3 | `gen-docs` | Generate/update `README.md`, `README.ko.md`, `ARCHITECTURE.md`, `USAGE.md` while preserving hand-written prose |
 | `unslop` | 1.1.0 | `unslop`, `effective-writing` | `unslop` rewrites AI-written Korean or English text into natural, human-sounding prose without changing its content; `effective-writing` drafts or revises Korean or English prose so every claim matches the evidence in hand and reports each claim cut, narrowed, or flagged |
 | `no-comments` | 0.1.0 | `no-comments` | Remove comments that only narrate the code. A general subagent runs the shipped reviewer prompt, accepted findings are applied, and a comment about an outside rule that cannot be checked is kept and marked for review |
 | `make-bot-ui` | 0.1.0 | `make-bot-ui` | Build a page whose controls wake a bot through a webhook the user supplies. The sender key stays in server-side config, and the local server sends the POST |
@@ -269,7 +269,7 @@ skills/
 │   ├── skills/bug-hunt/references/instrumentation-playbook.md
 │   ├── README.md
 │   └── README.ko.md
-├── doc-skill/                            # plugin (v0.2.2)
+├── doc-skill/                            # plugin (v0.2.3)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/gen-docs.md
 │   ├── skills/gen-docs/SKILL.md
