@@ -40,7 +40,7 @@ class UnslopSkillPackageTests(unittest.TestCase):
         openai = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
         self.assertEqual("unslop", metadata["name"])
-        self.assertEqual("1.0.0", metadata["version"])
+        self.assertEqual("1.1.0", metadata["version"])
         self.assertIn("korean", metadata["description"].lower())
         self.assertIn("english", metadata["description"].lower())
         self.assertIn('argument-hint: "[text-or-file]"', command)
@@ -80,6 +80,7 @@ class UnslopSkillPackageTests(unittest.TestCase):
             "Never leak method vocabulary",
             "모든 렌즈 감사가 끝났고",
             "own replies",
+            "effective-writing",
         ):
             with self.subTest(contract=contract):
                 self.assertIn(contract, text)
@@ -114,6 +115,12 @@ class UnslopSkillPackageTests(unittest.TestCase):
             "자기검증",
             "수치·날짜·고유명사",
             "보존 목록",
+            "영어 관용 은유의 직역",
+            "의인화",
+            "문서 진행",
+            "자문자답",
+            "빈 강조어",
+            "답변에 표시",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, rules)
@@ -135,6 +142,7 @@ class UnslopSkillPackageTests(unittest.TestCase):
             "/unslop",
             "$unslop",
             "Not a spell-checker, not a translator, never changes content",
+            "effective-writing",
         ):
             with self.subTest(trigger=trigger):
                 self.assertIn(trigger, description)
@@ -160,7 +168,7 @@ class UnslopSkillPackageTests(unittest.TestCase):
         ids = re.findall(r"(?m)^\*\*E(\d+)\.", rules)
 
         self.assertEqual([str(n) for n in range(1, len(ids) + 1)], ids)
-        self.assertGreaterEqual(len(ids), 21)
+        self.assertGreaterEqual(len(ids), 30)
         lowered = rules.lower()
         for topic in (
             "filler openers",
@@ -187,6 +195,16 @@ class UnslopSkillPackageTests(unittest.TestCase):
             "plain words",
             "utilize",
             "keep list",
+            "hollow analysis verbs",
+            "trailing significance clauses",
+            "staged reveals",
+            "repeated openings",
+            "false ranges",
+            "signposts",
+            "framing devices",
+            "gap-filling speculation",
+            "tool residue",
+            "utm_source",
         ):
             with self.subTest(topic=topic):
                 self.assertIn(topic, lowered)
@@ -204,6 +222,13 @@ class UnslopSkillPackageTests(unittest.TestCase):
         prompts = " ".join(item["prompt"] for item in payload["evals"])
         self.assertIn("English", prompts)
         self.assertIn("translate", prompts)
+        self.assertIn("turn0search0", prompts)
+        self.assertIn("utm_source", prompts)
+        self.assertIn("모델이 우리 팀 문체를 안다", prompts)
+        self.assertIn(
+            "effective-writing",
+            [route["expected_skill"] for route in payload["routing"]],
+        )
 
     def test_readmes_document_installation_and_boundaries(self) -> None:
         for path in (PACKAGE / "README.md", PACKAGE / "README.ko.md"):

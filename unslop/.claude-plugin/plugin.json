@@ -1,5 +1,5 @@
 {
   "name": "unslop",
-  "description": "Rewrite AI-written Korean or English text into natural, human-sounding prose: replace AI-flavored jargon and tells, smooth the style, and never change the meaning.",
-  "version": "1.0.0"
+  "description": "Korean and English writing: effective-writing drafts and revises prose so every claim matches its evidence, and unslop rewrites AI-written text into natural prose without changing its meaning.",
+  "version": "1.1.0"
 }
