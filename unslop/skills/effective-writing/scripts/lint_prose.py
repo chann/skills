@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check Korean and English Markdown prose for leftovers and padding.
 
-Errors: chat-tool citation tokens, template placeholders, assistant chatter.
-Warnings: tracking parameters, document-describing signposts, unnamed
-authorities, dash and bold overuse, runs of one-sentence paragraphs, emoji in
-headings. Fenced code, inline code, and leading front matter are skipped.
+Errors: chat-tool citation tokens, template placeholders, assistant chatter
+that never belongs in a document. Warnings: tracking parameters,
+document-describing signposts, unnamed authorities, dash and bold overuse, runs
+of one-sentence paragraphs, emoji in headings, and closing offers that suit a
+human message but often leak from a chat reply. Fenced code, inline code, and leading front matter are skipped.
 
 Usage: lint_prose.py PATH [PATH ...]   (use - to read stdin)
 Exit: 0 no errors, 1 at least one error, 2 usage or input error.
@@ -36,13 +37,10 @@ TEXT_RULES = [
         r"|\b(?:\d{4}|XXXX)-XX-XX\b"
         r"|\[(?:이름|회사명|링크 삽입|날짜 삽입|내용 삽입)\]|○{3,}")),
     ("R3", "assistant-chatter", "error", re.compile(
-        r"^[ \t]*(?:Certainly|Of course|Sure|Absolutely|Great question)!"
+        r"^[ \t]*(?:Certainly|Of course|Great question)!"
         r"|^[ \t]*(?:물론입니다|좋은 질문입니다)[!.]"
-        r"|\bI hope this helps\b|\bLet me know if you\b"
-        r"|\bFeel free to reach out\b|\bAs of my last knowledge update\b"
-        r"|\bAs an AI(?: language model| assistant|,)"
-        r"|도움이 (?:되었으면|됐으면|되길) (?:좋겠습니다|바랍니다)"
-        r"|궁금한 점이 있으(?:시)?면 언제든", I | re.M)),
+        r"|\bAs of my last knowledge update\b"
+        r"|\bAs an AI(?: language model| assistant|,)", I | re.M)),
     ("R4", "tracking-param", "warn", re.compile(
         r"https?://[^\s)>\]]*[?&](?:utm_\w+|fbclid|gclid|mc_cid|mc_eid)=", I)),
     ("R5", "signpost", "warn", re.compile(
@@ -59,8 +57,15 @@ TEXT_RULES = [
         r"|many|some)\s+(?:say|show|suggest|believe|argue|agree)\b"
         r"|\bit is widely (?:believed|known|recognized|accepted)\b"
         r"|\bindustry reports suggest\b"
-        r"|전문가들(?:은|에\s*따르면)|업계에서는|많은 개발자들이"
+        r"|전문가들(?:은|에\s*따르면)|업계에서는"
+        r"|많은\s*개발자(?:들)?(?:이|가|은|는)\s"
         r"|일반적으로 알려진|[라다]고\s*알려져\s*있", I)),
+    ("R11", "closing-offer", "warn", re.compile(
+        r"^[ \t]*(?:Sure|Absolutely)!"
+        r"|\bI hope this helps\b|\bLet me know if you\b"
+        r"|\bFeel free to reach out\b"
+        r"|도움이 (?:되었으면|됐으면|되길) (?:좋겠습니다|바랍니다)"
+        r"|궁금한 점이 있으(?:시)?면 언제든", I | re.M)),
 ]
 
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.*)$")

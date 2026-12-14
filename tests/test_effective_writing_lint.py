@@ -30,11 +30,11 @@ CASES = {
             "Dated 2025-XX-XX today.\n", "Lorem ipsum dolor.\n",
             "[회사명]의 담당자 ○○○ 입니다.\n", "[링크 삽입]\n"],
            "See [Link to the docs](https://example.com/docs) for 2025-01-02.\n"),
-    "R3": (["Certainly! Here is the summary.\n", "I hope this helps.\n",
+    "R3": (["Certainly! Here is the summary.\n",
             "As an AI language model, I cannot.\n",
-            "물론입니다! 정리했습니다.\n", "도움이 되었으면 좋겠습니다.\n",
-            "궁금한 점이 있으면 언제든 말씀해 주세요.\n"],
-           "Sure that the build passes, we shipped it.\n"),
+            "As of my last knowledge update, v3 is current.\n",
+            "물론입니다! 정리했습니다.\n"],
+           "Of course the build passes; we shipped it.\n"),
     "R4": (["Read https://example.com/a?utm_source=news&id=2 today.\n",
             "Read https://example.com/a?id=2&fbclid=abc today.\n"],
            "Read https://example.com/a?id=2 and the utm_source column.\n"),
@@ -49,7 +49,8 @@ CASES = {
             "It is widely believed to be safe.\n",
             "전문가들은 캐시가 느리다고 말한다.\n",
             "업계에서는 이 방식을 선호한다.\n",
-            "이 방식은 안전하다고 알려져 있다.\n"],
+            "이 방식은 안전하다고 알려져 있다.\n",
+            "많은 개발자가 이 설정을 끕니다.\n"],
            "The 2024 Postgres benchmark shows a gain.\n"
            "김 팀장은 캐시가 느리다고 말했다.\n"),
     "R7": (["The cache — cold at start — is slow.\n"],
@@ -63,6 +64,11 @@ CASES = {
            "One short claim.\n\nAnother short claim.\n\n# Heading\n\n"
            "A third claim.\n"),
     "R10": (["## \U0001F680 Launch plan\n"], "## Launch plan\n"),
+    "R11": (["Sure! I will review it today.\n", "I hope this helps.\n",
+             "Let me know if you want me to split it.\n",
+             "도움이 되었으면 좋겠습니다.\n",
+             "궁금한 점이 있으시면 언제든 회신해 주세요.\n"],
+            "Make sure the hope field helps the parser.\n"),
 }
 
 
@@ -203,6 +209,11 @@ class LintProseTests(unittest.TestCase):
     def test_a_leading_thematic_break_is_not_front_matter(self) -> None:
         text = "---\n\nCertainly! Here is the intro.\n\n---\n\nBody.\n"
         self.assertIn("R3", self.rules(self.lint(text)))
+
+    def test_closing_offers_warn_but_never_fail(self) -> None:
+        result = self.lint("Can you review it by Friday? Let me know if you want a call.\n")
+        self.assertEqual(0, result.returncode)
+        self.assertIn("R11", self.rules(result))
 
     def test_ordinary_identifiers_and_link_text_are_not_placeholders(self) -> None:
         for text in (
