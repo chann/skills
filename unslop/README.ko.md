@@ -84,7 +84,8 @@ $effective-writing docs/report.md
 *"AI 용어 없애줘"*, *"사람답게 다듬어줘"*, *"make this sound human"*,
 *"remove the AI tells"* 같은 요청으로도 실행됩니다. 인자가 없으면 대화 중인
 텍스트를 다듬습니다. 결과는 재작성된 텍스트와, 어떤 종류의 손질을 했는지 짧고
-평이하게 정리한 목록이며, 요청하면 규칙 번호도 함께 알려 줍니다.
+평이하게 정리한 목록이며, 요청하면 규칙 번호도 함께 알려 줍니다. 근거 없는
+주장이나 자리표시자처럼 고치지 않고 그대로 둔 채 표시한 항목도 따로 적습니다.
 `effective-writing`은 *"이 보고서 근거 없는 주장 걸러줘"*, *"check this doc for
 unsupported claims"* 같은 요청으로 실행됩니다.
 

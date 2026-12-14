@@ -395,7 +395,7 @@
     "unslop": {
       "summary": "Rewrites AI-written Korean or English so it reads like a person wrote it, without changing the meaning.",
       "whenToUse": "When text sounds machine-made: translation-ese, literal jargon, filler openers, or inflated vocabulary",
-      "result": "The rewritten text and a short note on what kind of change was made. Text that is already fine is barely touched",
+      "result": "The rewritten text, a short note on what kind of change was made, and a list of items such as unsourced claims that it flagged instead of rewriting. Text that is already fine is barely touched",
       "example": "$unslop docs/release-notes.md"
     },
     "effective-writing": {

@@ -86,7 +86,8 @@ Also triggers on phrases like *"AI 용어 없애줘"*, *"사람답게 다듬어�
 *"make this sound human"*, and *"remove the AI tells"*. With no argument, the
 skill rewrites the text already under discussion. The reply is the rewritten
 text plus a short plain-language list of what kind of change was made, with rule
-ids when asked. `effective-writing` also triggers on phrases like *"이 보고서
+ids when asked, and a list of anything it left in place and flagged, such as an
+unsourced claim or a placeholder. `effective-writing` also triggers on phrases like *"이 보고서
 근거 없는 주장 걸러줘"* and *"check this doc for unsupported claims"*.
 
 ## Package layout
