@@ -15,9 +15,11 @@
    every command you show.
 5. Make every count, version, and list true at the commit that lands the
    document. Count with a command, not from memory.
-6. Cut every sentence a reader would not miss.
-7. Run the prose through `unslop` when installed. Otherwise reread it for
-   filler, stacked hedges, and translated rhythm; Korean must read as written
-   in Korean.
+6. Cut every sentence a reader would not miss. Record each cut that removes a
+   claim; a silent content edit is a defect.
+7. When `effective-writing` ran in step 3, it already offered the wording
+   pass; skip this step. Otherwise run the prose through `unslop` when
+   installed, or reread it for filler, stacked hedges, and translated rhythm;
+   Korean must read as written in Korean.
 
-**Reply:** the document path, its mode and reader, the commands run to check it, and anything left stale outside its scope.
+**Reply:** the document path, its mode and reader, the commands run to check it, every claim cut, narrowed, or flagged with its reason, and anything left stale outside its scope.
