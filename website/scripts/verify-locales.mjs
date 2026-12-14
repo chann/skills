@@ -162,6 +162,7 @@ const koreanSearchCases = [
   ["이 프로젝트 처음부터 끝까지", "long-task"],
   ["영향 범위", "blast-radius"],
   ["원본 패치", "diff-viewer"],
+  ["근거 없는 주장", "effective-writing"],
 ];
 const searchFailures = koreanSearchCases.flatMap(([query, expectedId]) => {
   const matches = filterSkills(koreanSkills, query, "all").map(({ id }) => id);
