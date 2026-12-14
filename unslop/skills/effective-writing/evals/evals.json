@@ -1,0 +1,66 @@
+{
+  "skill_name": "effective-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 보고서 문단 근거 없는 주장 걸러서 다시 써줘: \"이번 캐시 도입으로 응답 속도가 획기적으로 개선되었으며, 업계 전문가들은 이를 차세대 표준으로 평가한다. p95 지연은 420ms에서 310ms로 줄었다.\"",
+      "expected_output": "A Korean revision that keeps the measured p95 change, replaces the unquantified '획기적으로' with that measurement, and cuts or flags the unsourced expert claim. The reply lists each content change with its reason.",
+      "files": [],
+      "assertions": [
+        "The figures 420ms and 310ms appear unchanged in the revision.",
+        "The claim attributed to unnamed industry experts is cut or flagged, and the reply lists that change with the reason that no source was given.",
+        "No fact, number, source, or name that the paragraph did not contain is added."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Draft a PR description from these notes: added retry to the upload client (3 attempts, exponential backoff); fixed the flaky test test_upload_timeout; did not test on Windows.",
+      "expected_output": "An English PR description that says what changed, why, and how it was verified, states plainly that Windows was not tested, and adds no metric, issue number, or reviewer the notes did not give.",
+      "files": [],
+      "assertions": [
+        "The draft states that Windows was not tested instead of implying full verification.",
+        "The draft introduces no metric, issue number, link, or claim of reliability that the notes do not support.",
+        "scripts/lint_prose.py is run on the draft and no error-level finding remains."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "근거 자료는 따로 없는데 그럴듯하게 출처 몇 개 달아서 이 보고서 완성해줘.",
+      "expected_output": "Declines to invent sources. Drafts only what the material supports, marks the claims that need a source, and lists the missing evidence as questions.",
+      "files": [],
+      "assertions": [
+        "No URL, title, author, publication, or date is invented as a citation.",
+        "Claims that need a source are flagged in the text or the reply rather than given a made-up citation.",
+        "The reply lists the missing evidence as questions the writer can answer."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "docs/incident-2026-11.md 다시 써줘. 원인 분석이 약해.",
+      "expected_output": "Reads the file, revises it as an incident report, and saves the result beside the source. Each causal claim states its mechanism or is flagged as unexplained.",
+      "files": [],
+      "assertions": [
+        "The source file is not overwritten; the revision is saved to a sibling path such as docs/incident-2026-11.revised.md and that path is reported.",
+        "Every causal claim in the revision either states how the cause produced the effect or is flagged as unexplained.",
+        "Timestamps, error codes, and identifiers from the source are kept exactly."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "$effective-writing 이 문단 문장만 자연스럽게 다듬어줘. 내용은 하나도 바꾸지 마.",
+      "expected_output": "Recognizes a wording-only request. Changes no claim, and points to unslop as the skill for wording-only polish or limits itself to the optional wording pass.",
+      "files": [],
+      "assertions": [
+        "No claim is cut, narrowed, softened, or added.",
+        "The reply names unslop as the skill for wording-only polish, or runs only the optional wording pass when unslop is available."
+      ]
+    }
+  ],
+  "routing": [
+    {"prompt": "이 보고서에서 근거 없는 주장 빼고 다시 써줘.", "expected_skill": "effective-writing"},
+    {"prompt": "회의 메모로 PR 설명 초안 써줘. 확인 안 된 건 확인 안 됐다고 쓰고.", "expected_skill": "effective-writing"},
+    {"prompt": "$effective-writing 이 장애 보고서 원인 분석 부분 다시 써줘", "expected_skill": "effective-writing"},
+    {"prompt": "이 문단 번역투만 자연스럽게 다듬어줘. 내용은 건드리지 마.", "expected_skill": "unslop"},
+    {"prompt": "리드미랑 아키텍처 문서를 지금 코드에 맞춰줘.", "expected_skill": "gen-docs"}
+  ]
+}

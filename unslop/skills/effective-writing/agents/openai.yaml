@@ -1,0 +1,4 @@
+interface:
+  display_name: "Effective Writing"
+  short_description: "Draft or revise Korean and English prose so every claim matches its evidence"
+  default_prompt: "Use $effective-writing to draft or revise this text so every claim matches the evidence, and list what you cut, narrowed, or flagged."
