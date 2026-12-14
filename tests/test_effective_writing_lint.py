@@ -200,6 +200,44 @@ class LintProseTests(unittest.TestCase):
         text = "---\ndescription: Certainly! [Your Name]\n---\n\nPlain text.\n"
         self.assertEqual(CLEAN, self.lint(text).stdout)
 
+    def test_a_leading_thematic_break_is_not_front_matter(self) -> None:
+        text = "---\n\nCertainly! Here is the intro.\n\n---\n\nBody.\n"
+        self.assertIn("R3", self.rules(self.lint(text)))
+
+    def test_ordinary_identifiers_and_link_text_are_not_placeholders(self) -> None:
+        for text in (
+            "Call insert_many to write rows and paste_buffer for the clipboard.\n",
+            "Set where_here in the config.\n",
+            "Open [Your account settings][settings].\n\n"
+            "[settings]: https://example.com/settings\n",
+            "Press [Enter] to continue.\n",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn("R2", self.rules(self.lint(text)))
+        self.assertIn("R2", self.rules(self.lint("Type [Enter your name].\n")))
+
+    def test_fences_inside_lists_and_quotes_are_masked(self) -> None:
+        for text in (
+            "- item\n\n    ```\n    Certainly! [Your Name] turn0search0\n    ```\n",
+            "> ```\n> Certainly! See [Your Name].\n> ```\n",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(CLEAN, self.lint(text).stdout)
+
+    def test_inline_code_that_wraps_a_line_is_masked(self) -> None:
+        text = "Text with `multi\nline [Your Name] span` end.\n"
+        self.assertEqual(CLEAN, self.lint(text).stdout)
+
+    def test_typographic_symbols_in_headings_are_not_emoji(self) -> None:
+        for heading in ("## Done ✓\n", "## Next → deploy\n"):
+            with self.subTest(heading=heading):
+                self.assertNotIn("R10", self.rules(self.lint(heading)))
+
+    def test_block_excerpts_keep_inline_code(self) -> None:
+        text = "Run `make` — then `test` — to check.\n"
+        result = self.lint(text)
+        self.assertIn("R7 dash-density: Run `make` — then `test`", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

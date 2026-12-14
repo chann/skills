@@ -14,7 +14,10 @@ import sys
 from pathlib import Path
 
 I = re.I
-EMOJI = "[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍]"
+EMOJI = (
+    "[\U0001F000-\U0001FAFF\u2600-\u26FF\u2705\u2728\u274C\u274E"
+    "\u2753-\u2757\u2764\u2B50\u2B55]"
+)
 KO_SIGNPOST_VERB = (
     r"(?:살펴(?:본다|봅니다|보겠습니다)|알아(?:본다|봅니다|보겠습니다)"
     r"|다룬다|다룹니다|다루겠습니다|설명한다|설명합니다|설명하겠습니다)"
@@ -27,10 +30,11 @@ TEXT_RULES = [
         r"|contentReference\[[^\]\n]*\]|citeturn|attributableIndex|grok_card"
         r"|\[web:\d+\]")),
     ("R2", "placeholder", "error", re.compile(
-        r"\[(?:Your|Insert|Describe|Link to|Paste|Enter)\b[^\]\n]{0,60}\](?!\()"
+        r"(?i:\[(?:(?:Your|Insert|Describe|Link to|Paste)\b[^\]\n]{0,60}"
+        r"|Enter\s[^\]\n]{1,60})\](?![(\[:])|\bLorem ipsum\b)"
         r"|\b(?:INSERT|PASTE)_[A-Z0-9_]+\b|\b[A-Z][A-Z0-9_]*_HERE\b"
-        r"|\b(?:\d{4}|XXXX)-XX-XX\b|\bLorem ipsum\b"
-        r"|\[(?:이름|회사명|링크 삽입|날짜 삽입|내용 삽입)\]|○{3,}", I)),
+        r"|\b(?:\d{4}|XXXX)-XX-XX\b"
+        r"|\[(?:이름|회사명|링크 삽입|날짜 삽입|내용 삽입)\]|○{3,}")),
     ("R3", "assistant-chatter", "error", re.compile(
         r"^[ \t]*(?:Certainly|Of course|Sure|Absolutely|Great question)!"
         r"|^[ \t]*(?:물론입니다|좋은 질문입니다)[!.]"
@@ -68,33 +72,55 @@ KINDS = [
     ("hr", re.compile(r"^\s*(?:[-*_]\s*){3,}$")),
     ("html", re.compile(r"^\s*<|^ {4,}\S")),
 ]
-FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-INLINE_CODE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1(?!`)")
+FENCE = re.compile(r"^(?:[ \t]*>)*[ \t]*(`{3,}|~{3,})")
+# An inline span may wrap onto the next line but never crosses a blank line.
+INLINE_CODE = re.compile(r"(`+)(?!`)((?:(?!\n[ \t>]*\n)[^`]|`(?!\1))+?)\1(?!`)")
+FRONT_MATTER_LINE = re.compile(r"^(?:[\w-]+:(?:\s|$)|[ \t]|- |$)")
 SENTENCE_END = re.compile(r"[.!?。…]['\"”’)\]*]*$")
 BOLD = re.compile(r"\*\*[^*\n]+?\*\*")
 
 
+def front_matter_end(lines):
+    """Return the line count of a leading YAML front matter block, or 0."""
+    if not lines or lines[0].strip() != "---":
+        return 0
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            return i + 1
+        if not FRONT_MATTER_LINE.match(lines[i]):
+            return 0
+    return 0
+
+
+def opens_fence(line):
+    m = FENCE.match(line)
+    if not m or (m.group(1)[0] == "`" and "`" in line[m.end():]):
+        return None
+    return m.group(1)
+
+
 def mask_code(text):
-    """Return the lines with code and front matter blanked, line count kept."""
+    """Return (lines, masked lines): code and front matter blanked, count kept."""
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    out, fence, start = [], None, 0
-    if lines and lines[0].strip() == "---":
-        for i in range(1, len(lines)):
-            if lines[i].strip() == "---":
-                out, start = [""] * (i + 1), i + 1
-                break
-    for line in lines[start:]:
+    out = list(lines)
+    start = front_matter_end(lines)
+    fence = None
+    for i, line in enumerate(lines):
+        if i < start:
+            out[i] = ""
+            continue
         m = FENCE.match(line)
         if fence:
             if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
                 fence = None
-            out.append("")
-        elif m:
-            fence = m.group(1)
-            out.append("")
-        else:
-            out.append(INLINE_CODE.sub(lambda c: " " * len(c.group(0)), line))
-    return out
+            out[i] = ""
+        elif opens_fence(line):
+            fence = opens_fence(line)
+            out[i] = ""
+    joined = INLINE_CODE.sub(
+        lambda c: re.sub(r"[^\n]", " ", c.group(0)), "\n".join(out)
+    )
+    return lines, joined.split("\n")
 
 
 def line_kind(line):
@@ -125,22 +151,15 @@ def excerpt(text, limit=72):
 
 
 def check_dash_density(block):
-    text = " ".join(block[2])
-    if text.count("—") >= 2:
-        return [(block[1], excerpt(block[2][0]))]
-    return []
+    return " ".join(block[2]).count("—") >= 2
 
 
 def check_bold_density(block):
-    if len(BOLD.findall(" ".join(block[2]))) >= 3:
-        return [(block[1], excerpt(block[2][0]))]
-    return []
+    return len(BOLD.findall(" ".join(block[2]))) >= 3
 
 
 def check_emoji_heading(block):
-    if block[0] == "heading" and re.search(EMOJI, block[2][0]):
-        return [(block[1], excerpt(block[2][0]))]
-    return []
+    return block[0] == "heading" and re.search(EMOJI, block[2][0]) is not None
 
 
 def is_punch(block):
@@ -150,14 +169,14 @@ def is_punch(block):
     return len(re.findall(r"[.!?。…](?=\s|$)", text)) <= 1
 
 
-def check_punch_paragraphs(all_blocks):
+def punch_paragraph_lines(all_blocks):
     found, run = [], []
     for block in all_blocks + [("end", 0, [])]:
         if block[0] == "prose" and is_punch(block):
             run.append(block)
             continue
         if len(run) >= 3:
-            found.append((run[0][1], excerpt(run[0][2][0])))
+            found.append(run[0][1])
         run = []
     return found
 
@@ -172,7 +191,7 @@ BLOCK_SEVERITY = "warn"
 
 def lint(text):
     """Return sorted findings as (line, severity, rule_id, name, excerpt)."""
-    lines = mask_code(text)
+    source, lines = mask_code(text)
     masked = "\n".join(lines)
     found = []
     for rid, name, severity, pattern in TEXT_RULES:
@@ -182,10 +201,11 @@ def lint(text):
     all_blocks = list(blocks(lines))
     for rid, name, check, kinds in BLOCK_RULES:
         for block in all_blocks:
-            if block[0] in kinds:
-                for line, ex in check(block):
-                    found.append((line, BLOCK_SEVERITY, rid, name, ex))
-    for line, ex in check_punch_paragraphs(all_blocks):
+            if block[0] in kinds and check(block):
+                ex = excerpt(source[block[1] - 1])
+                found.append((block[1], BLOCK_SEVERITY, rid, name, ex))
+    for line in punch_paragraph_lines(all_blocks):
+        ex = excerpt(source[line - 1])
         found.append((line, BLOCK_SEVERITY, "R9", "punch-paragraphs", ex))
     return sorted(found, key=lambda f: (f[0], int(f[2][1:])))
 
