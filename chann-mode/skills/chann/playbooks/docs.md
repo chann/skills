@@ -8,13 +8,14 @@
    documents.
 2. For README, ARCHITECTURE, or USAGE files, use `gen-docs` when installed; it
    keeps existing prose instead of overwriting it.
-3. Use real names, paths, and commands copied from the repository, and run
+3. For any other document, draft or revise it with `effective-writing` when
+   installed. Otherwise list its claims and cut or narrow each one the
+   evidence in hand does not support.
+4. Use real names, paths, and commands copied from the repository, and run
    every command you show.
-4. Make every count, version, and list true at the commit that lands the
+5. Make every count, version, and list true at the commit that lands the
    document. Count with a command, not from memory.
-5. Cut every sentence a reader would not miss.
-6. Draft or revise the prose with `effective-writing` when installed, so every
-   claim matches the evidence in hand.
+6. Cut every sentence a reader would not miss.
 7. Run the prose through `unslop` when installed. Otherwise reread it for
    filler, stacked hedges, and translated rhythm; Korean must read as written
    in Korean.
