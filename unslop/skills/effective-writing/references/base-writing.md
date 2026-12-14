@@ -88,6 +88,10 @@ Then the paragraph rules:
 
 ## 6. Structure by genre
 
+These are orders, not required sections. Leave out a section the material
+cannot fill and list it as a question in the reply; never write next steps the
+writer did not give.
+
 - **Report or status update**: the conclusion and any request first, then the
   evidence, then limits and next steps.
 - **Analysis**: claim, evidence, reasoning, limits or counterargument,
@@ -122,7 +126,9 @@ Then the paragraph rules:
   missing evidence.
 - [ ] No fact, number, source, name, quote, or link was invented.
 - [ ] Every content change appears in the reply with its reason.
+- [ ] The text states nothing that the reply lists as unknown.
 - [ ] No sentence only describes the document, outside the four kinds in
   section 5.
 - [ ] Every question the text raises is answered or listed as open.
-- [ ] The ending adds a decision, limit, question, or next step.
+- [ ] The ending adds a decision, limit, question, or next step from the
+  material, or the text stops at its last claim.
