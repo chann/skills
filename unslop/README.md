@@ -44,7 +44,7 @@ replacement preserves the exact meaning. Any doubt keeps the original term.
 ## How it picks rules
 
 Language is detected per passage. Korean sentences get the Korean lexicon and
-style rules; English sentences get a numbered rule list (`E1`–`E21`) whose ids
+style rules; English sentences get a numbered rule list (`E1`–`E30`) whose ids
 stay stable so other skills and replies can cite them. Mixed text is handled
 sentence by sentence.
 
