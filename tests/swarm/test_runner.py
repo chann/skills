@@ -307,6 +307,28 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue(meta["write_set_ok"])
             self.assertEqual("Claude Code", meta["official_agent"])
 
+            kept = swarm.main(
+                [
+                    "--cache-dir",
+                    str(cache),
+                    "run",
+                    "--run-id",
+                    "run1",
+                    "--task-id",
+                    "review",
+                    "--prompt-file",
+                    str(prompt),
+                    "--cwd",
+                    str(repo),
+                    "--sandbox",
+                    "read-only",
+                    "--keep-session",
+                ]
+            )
+            self.assertEqual(0, kept)
+            sessions = json.loads((cache / "runs" / "run1" / "sessions.json").read_text(encoding="utf-8"))
+            self.assertEqual("sess-1", sessions["review"]["session_id"])
+
             os.environ["GUARD_TOUCH"] = str(repo / "sneak.txt")
             guarded = swarm.main(
                 [

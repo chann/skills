@@ -510,7 +510,7 @@ def build_invocation(spec: dict) -> dict:
         "stdin": stdin,
         "env": env,
         "tools_enforced": tools_enforced,
-        "session_cleaned_up": agent != "antigravity" and not keep and not resume,
+        "session_cleaned_up": agent in {"codex", "claude-code"} and not keep and not resume,
     }
 
 
@@ -971,15 +971,13 @@ def execute_run(args: argparse.Namespace) -> int:
         write_text(result_path, str((final.get("parsed") or {}).get("text") or "").rstrip() + "\n")
     elif result_path.exists():
         result_path.unlink()
-        if args.keep_session and meta["session_id"]:
-            sessions_path = run_dir / "sessions.json"
-            sessions = json.loads(sessions_path.read_text(encoding="utf-8")) if sessions_path.is_file() else {}
-            sessions[task_id] = {"session_id": meta["session_id"], "route_id": meta["route_id"], "cwd": str(cwd)}
-            write_json(sessions_path, sessions)
-        elif step["route_id"].startswith("opencode/") and meta["session_id"] and not args.keep_session:
-            delete_opencode_session(step.get("binary") or "opencode", meta["session_id"], meta)
-    else:
-        meta["session_cleaned_up"] = False
+    if meta["session_id"] and args.keep_session:
+        sessions_path = run_dir / "sessions.json"
+        sessions = json.loads(sessions_path.read_text(encoding="utf-8")) if sessions_path.is_file() else {}
+        sessions[task_id] = {"session_id": meta["session_id"], "route_id": meta["route_id"], "cwd": str(cwd)}
+        write_json(sessions_path, sessions)
+    elif meta["session_id"] and final["agent"] == "opencode" and not args.resume_task:
+        delete_opencode_session(final["argv"][0], meta["session_id"], meta)
     write_json(task_dir / "meta.json", meta)
     append_manifest(
         run_dir,
