@@ -26,6 +26,7 @@ AGENTS = {
     "opencode": {"binary": "opencode", "official": "OpenCode"},
     "antigravity": {"binary": "agy", "official": "Antigravity"},
     "grok": {"binary": "grok", "official": "Grok Build"},
+    "pi": {"binary": "pi", "official": "Pi"},
 }
 TASKS = {
     "code_review",
@@ -47,7 +48,7 @@ SPEEDS = {"normal", "fast", "urgent"}
 FALLBACK_OK = {"quota", "auth", "unavailable"}
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 ROUTE_RE = re.compile(
-    rf"^({'|'.join(AGENTS)})/([a-z0-9][a-z0-9._-]*)/([A-Za-z0-9][A-Za-z0-9._-]*)$"
+    rf"^({'|'.join(AGENTS)})/([a-z0-9][a-z0-9._-]*)/([A-Za-z0-9][A-Za-z0-9._:/-]*)$"
 )
 EFFORT_RE = re.compile(r"-(?:low|medium|high|xhigh|max)$")
 SEMVER_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)")
@@ -66,6 +67,7 @@ __all__ = [
     "parse_claude_usage",
     "parse_codex",
     "parse_opencode",
+    "parse_pi",
     "probe_agents",
     "quota_note_supported",
     "validate_plan",
@@ -235,6 +237,9 @@ def auth_status(agent: str, path: str) -> bool | None:
     if agent == "opencode":
         code, _text = command_text([path, "auth", "list"], 12)
         return True if code == 0 else None
+    if agent == "pi":
+        code, text = command_text([path, "--offline", "--list-models"], 12)
+        return code == 0 and "no models available" not in text.lower()
     code, text = command_text([path, "models"], 12)
     if "not authenticated" in text.lower():
         return False
@@ -530,6 +535,26 @@ def build_invocation(spec: dict) -> dict:
         argv.extend(["-p", "-"])
         stdin = prompt
         tools_enforced = False
+    elif agent == "pi":
+        argv = [binary, "--mode", "json", "--model", f"{provider}/{model}"]
+        if no_tools:
+            argv.append("--no-tools")
+        elif sandbox != "bypass":
+            # Pi asks no approval and has no sandbox, so a posture is only the tools it is given.
+            tools = ["read", "grep", "find", "ls"]
+            if sandbox == "workspace-write":
+                tools.extend(["edit", "write"])
+            if allow_shell:
+                tools.append("bash")
+            argv.extend(["--tools", ",".join(tools), "--no-mcp"])
+        if isolate:
+            argv.extend(["--no-approve", "--no-context-files", "--no-skills"])
+        if resume:
+            argv.extend(["--session", resume])
+        elif not keep:
+            argv.append("--no-session")
+        stdin = prompt
+        tools_enforced = sandbox == "read-only"
     else:
         raise ValueError(f"unknown agent {agent}")
     return {
@@ -537,7 +562,7 @@ def build_invocation(spec: dict) -> dict:
         "stdin": stdin,
         "env": env,
         "tools_enforced": tools_enforced,
-        "session_cleaned_up": agent in {"codex", "claude-code"} and not keep and not resume,
+        "session_cleaned_up": agent in {"codex", "claude-code", "pi"} and not keep and not resume,
     }
 
 
@@ -644,6 +669,28 @@ def parse_opencode(stdout: str) -> dict:
     }
 
 
+def parse_pi(stdout: str) -> dict:
+    session = None
+    last = None
+    for event in parse_json_lines(stdout):
+        if event.get("type") == "session":
+            session = event.get("id")
+        message = event.get("message")
+        if event.get("type") == "message_end" and isinstance(message, dict) and message.get("role") == "assistant":
+            last = message
+    if last is None:
+        return {"text": "", "session_id": session, "is_error": False, "format_error": True}
+    blocks = last.get("content") if isinstance(last.get("content"), list) else []
+    return {
+        "text": "".join(str(block.get("text") or "") for block in blocks if block.get("type") == "text"),
+        "session_id": session,
+        # Pi exits 0 when the model call fails; the provider's error is only in the message.
+        "is_error": last.get("stopReason") in {"error", "aborted", "length"},
+        "error_text": str(last.get("errorMessage") or ""),
+        "format_error": False,
+    }
+
+
 def parse_agy(stdout: str, stderr: str) -> dict:
     text = ""
     session = None
@@ -676,10 +723,11 @@ def classify_failure(returncode: int, stderr: str, parsed: dict) -> str | None:
         return "permission"
     if returncode == 0 and parsed.get("text") and not parsed.get("is_error"):
         return None
+    stderr = "\n".join([stderr, str(parsed.get("error_text") or "")])
     err = stderr.lower()
     if "unknown option" in err or "unrecognized option" in err or "unexpected argument" in err:
         return "no_option"
-    if "429" in stderr or "quota" in err or "rate limit" in err:
+    if "429" in stderr or "402" in stderr or "quota" in err or "rate limit" in err:
         return "quota"
     if "not logged" in err or "not signed in" in err or "please log in" in err or "authentication" in err:
         return "auth"
@@ -875,6 +923,8 @@ def parse_output(agent: str, stdout: str, stderr: str, output_text: str) -> dict
         parsed = parse_claude(stdout)
         parsed["permission_denied"] = bool(parsed.get("is_error")) and "permission required:" in stderr
         return parsed
+    if agent == "pi":
+        return parse_pi(stdout)
     return parse_agy(stdout, stderr)
 
 

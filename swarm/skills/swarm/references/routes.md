@@ -1,8 +1,8 @@
 # Routes, models, and quota
 
 A route id is `agent/provider/model`. Agents are `codex`, `claude-code`,
-`opencode`, `antigravity`, and `grok`. Provider and model come from the CLI
-that is actually logged in. The same model on two agents is two routes because
+`opencode`, `antigravity`, `grok`, and `pi`. Provider and model come from the
+CLI that is actually logged in. The same model on two agents is two routes because
 the quota buckets are not the same.
 
 Run `probe --check-auth` first. Then collect models and quota with the commands
@@ -76,6 +76,31 @@ from the name the user typed: "Grok 4.7 fast" is `grok-4.7-build-fast`. The
 provider and the vendor are both `xai`. `grok usage` prints the plan limit only
 through Grok's background service; when it prints an error, the quota is
 `unknown`.
+
+## Pi
+
+`pi --list-models` prints one `provider model` row per model Pi can call. The
+route is `pi/<provider>/<model>` from that row. The provider is where Pi sends
+the request, not who made the model, so set `vendor` on the step from the
+model: `deepseek` for `pi/ollama/deepseek-v4.1-flash:1214-cloud`.
+
+Pi reaches Ollama Cloud through a provider in `~/.pi/agent/models.json` that
+points at the local Ollama daemon. The daemon forwards `-cloud` models to the
+account signed in with `ollama signin`:
+
+```json
+{"providers": {"ollama": {"baseUrl": "http://localhost:11434/v1",
+  "api": "openai-completions", "apiKey": "ollama",
+  "models": [{"id": "deepseek-v4.1-flash:1214-cloud"}]}}}
+```
+
+Pi offers only the models that file names. When the user names one that is
+missing, report the entry to add instead of editing the file. A tag with a
+date, such as `:1214-cloud`, pins that build, while `:cloud` moves to the
+newest one; read the tag from https://ollama.com/library/<model>/tags.
+
+Pi prints no quota. Ollama answers HTTP 402 when the account has no credits or
+plan left, and the helper records that as `quota`.
 
 ## What gets stored
 

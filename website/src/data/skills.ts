@@ -293,7 +293,7 @@ export const skillDefinitions = [
     packageDir: "swarm",
     claudeSelector: "/swarm",
     codexSelector: "$swarm",
-    tags: ["subagent", "parallel", "model", "quota", "codex", "claude", "grok"],
+    tags: ["subagent", "parallel", "model", "quota", "codex", "claude", "grok", "deepseek"],
   },
   {
     id: "long-task",

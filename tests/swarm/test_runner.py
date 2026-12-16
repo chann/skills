@@ -62,6 +62,16 @@ if [ "$1" = "auth" ]; then exit 0; fi
 exit 0
 """
 
+PI = """#!/bin/sh
+echo "$@" >> "$CALL_LOG"
+if [ "$1" = "--version" ]; then echo "1.10.0"; exit 0; fi
+case "$*" in *--list-models*) echo "${PI_MODELS:-provider  model
+ollama    deepseek-v4.1-flash:1214-cloud}"; exit 0;; esac
+cat >/dev/null
+echo '{"type":"session","version":3,"id":"pi-1","cwd":"/repo"}'
+echo '{"type":"message_end","message":{"role":"assistant","content":[{"type":"text","text":"PASS"}],"stopReason":"stop"}}'
+"""
+
 
 def step(task_id: str, route_id: str, vendor: str, **extra: object) -> dict:
     payload = {
@@ -407,6 +417,85 @@ class RunnerTests(unittest.TestCase):
             any("different vendors" in error for error in swarm.validate_plan(plan, None))
         )
 
+    def test_routes_accept_tagged_and_namespaced_model_ids(self) -> None:
+        for route, model in (
+            ("pi/ollama/deepseek-v4.1-flash:1214-cloud", "deepseek-v4.1-flash:1214-cloud"),
+            ("pi/openrouter/deepseek/deepseek-v4.1-flash-1214", "deepseek/deepseek-v4.1-flash-1214"),
+        ):
+            self.assertEqual(model, swarm.parse_route(route)[2])
+        with self.assertRaises(ValueError):
+            swarm.parse_route("pi/ollama/--no-tools")
+
+    def test_pi_posture_is_the_set_of_tools_it_is_given(self) -> None:
+        def run(**extra: object) -> dict:
+            spec = {
+                "agent": "pi",
+                "binary": "pi",
+                "model": "deepseek-v4.1-flash:1214-cloud",
+                "provider": "ollama",
+                "sandbox": "read-only",
+                "prompt": "review",
+                **extra,
+            }
+            return swarm.build_invocation(spec)
+
+        def tools(invocation: dict) -> set[str]:
+            argv = invocation["argv"]
+            return set(argv[argv.index("--tools") + 1].split(","))
+
+        read_only = run()
+        argv = read_only["argv"]
+        self.assertEqual("ollama/deepseek-v4.1-flash:1214-cloud", argv[argv.index("--model") + 1])
+        self.assertEqual({"read", "grep", "find", "ls"}, tools(read_only))
+        self.assertIn("--no-mcp", argv)
+        self.assertIn("--no-session", argv)
+        self.assertTrue(read_only["tools_enforced"])
+
+        write = run(sandbox="workspace-write")
+        self.assertEqual({"read", "grep", "find", "ls", "edit", "write"}, tools(write))
+        self.assertFalse(write["tools_enforced"])
+        self.assertIn("bash", tools(run(sandbox="workspace-write", allow_shell=True)))
+        self.assertNotIn("--tools", run(sandbox="bypass")["argv"])
+        self.assertIn("--no-tools", run(no_tools=True)["argv"])
+
+        resumed = run(resume_session="pi-1")["argv"]
+        self.assertEqual("pi-1", resumed[resumed.index("--session") + 1])
+        self.assertNotIn("--no-session", resumed)
+
+    def test_pi_failure_is_read_from_its_event_stream(self) -> None:
+        def stream(*messages: dict) -> str:
+            rows = [{"type": "session", "id": "pi-1"}]
+            rows += [{"type": "message_end", "message": {"role": "assistant", **message}} for message in messages]
+            return "\n".join(json.dumps(row) for row in rows)
+
+        tool_turn = {"content": [{"type": "text", "text": "Reading."}], "stopReason": "toolUse"}
+        done = swarm.parse_output(
+            "pi", stream(tool_turn, {"content": [{"type": "text", "text": "PASS"}], "stopReason": "stop"}), "", ""
+        )
+        self.assertEqual(("PASS", "pi-1"), (done["text"], done["session_id"]))
+        self.assertIsNone(swarm.classify_failure(0, "", done))
+        for message, expected in (
+            ('402: {"message":"Add usage credits or subscribe"}', "quota"),
+            ("Your authentication token has expired. Please try refreshing it.", "auth"),
+        ):
+            failed = swarm.parse_output(
+                "pi", stream({"content": [], "stopReason": "error", "errorMessage": message}), "", ""
+            )
+            self.assertEqual(expected, swarm.classify_failure(0, "", failed))
+
+    def test_pi_without_models_is_not_authenticated(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as raw:
+            write_executable(Path(raw), "pi", PI)
+            os.environ["PATH"] = raw + os.pathsep + (self._path or "")
+            os.environ["CALL_LOG"] = os.devnull
+            self.addCleanup(os.environ.pop, "CALL_LOG", None)
+            self.addCleanup(os.environ.pop, "PI_MODELS", None)
+            self.assertIs(True, swarm.auth_status("pi", str(Path(raw) / "pi")))
+            os.environ["PI_MODELS"] = "Warning: No models available. Use /login to log into a provider."
+            self.assertIs(False, swarm.auth_status("pi", str(Path(raw) / "pi")))
+
     def test_grok_posture_denies_what_the_sandbox_does_not_grant(self) -> None:
         def argv(**extra: object) -> list[str]:
             spec = {
@@ -487,6 +576,7 @@ class RunnerTests(unittest.TestCase):
             ("grok", GROK, "grok/xai/grok-4.7-build-fast", "xai", "sessions delete grok-1", "grok-1"),
             ("opencode", OPENCODE_LOGGED, "opencode/opencode/big-pickle", "opencode",
              "session delete --standalone ses-1", "ses-1"),
+            ("pi", PI, "pi/ollama/deepseek-v4.1-flash:1214-cloud", "deepseek", "--no-session", "pi-1"),
         )
         for name, body, route, vendor, delete, session in workers:
             with self.subTest(name):

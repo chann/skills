@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Use when the user asks to fan work out to subagents or hand it to another coding agent or model, including "서브에이전트로 작업해줘", "서브에이전트 써서 돌려줘", "병렬로 나눠서 돌려줘", "이 작업 코덱스에 시켜줘", "그록으로 구현시켜줘", "클로드한테 검토받아줘", "다른 모델로 한 번 더 확인해줘", "쿼터 나눠서 병렬로 돌려줘", "use subagents", "spawn subagents", "swarm this", "run this with Codex", "use Grok as the worker", "ask Claude to review this", "spread these across quota", "second opinion from another model", "/swarm", or "$swarm". Frames a done predicate, splits the work into disjoint slices or races one brief across routes, reads every PASS, ISSUES, or BLOCKED result, and returns one report with the route rationale and a call tree. For competing attempts at one artifact with a single winner use arena, for a multi-milestone project use long-task, for a cited brief use research-brief, and for this session's defect report use interrogate.
+description: Use when the user asks to fan work out to subagents or hand it to another coding agent or model, including "서브에이전트로 작업해줘", "서브에이전트 써서 돌려줘", "병렬로 나눠서 돌려줘", "이 작업 코덱스에 시켜줘", "그록으로 구현시켜줘", "딥시크한테 시켜줘", "클로드한테 검토받아줘", "다른 모델로 한 번 더 확인해줘", "쿼터 나눠서 병렬로 돌려줘", "use subagents", "spawn subagents", "swarm this", "run this with Codex", "use Grok as the worker", "run this on DeepSeek through Pi", "ask Claude to review this", "spread these across quota", "second opinion from another model", "/swarm", or "$swarm". Frames a done predicate, splits the work into disjoint slices or races one brief across routes, reads every PASS, ISSUES, or BLOCKED result, and returns one report with the route rationale and a call tree. For competing attempts at one artifact with a single winner use arena, for a multi-milestone project use long-task, for a cited brief use research-brief, and for this session's defect report use interrogate.
 ---
 
 # Swarm
@@ -15,8 +15,9 @@ each task's `result.md` and `meta.json`, and `report.md`. Never store tokens,
 session cookies, or raw login dumps there.
 
 A route is `(agent, provider, model)`. Agents are Codex (`codex`), Claude Code
-(`claude`), OpenCode (`opencode` 2.0.0 or newer), Antigravity (`agy`), and
-Grok Build (`grok`).
+(`claude`), OpenCode (`opencode` 2.0.0 or newer), Antigravity (`agy`), Grok
+Build (`grok`), and Pi (`pi`). Ollama Cloud models such as DeepSeek run through
+Pi.
 Models are whatever those CLIs have authenticated; keep no private allowlist.
 Run the helper with `python3 <skill-dir>/scripts/swarm.py <command>`.
 
