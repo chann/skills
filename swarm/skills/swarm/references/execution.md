@@ -7,23 +7,30 @@ one. This note is the posture contract the command implements.
 
 | Posture | When | What the helper asks for |
 |---|---|---|
-| `read-only` | Reviews and other non-mutating reads | Claude Code denies edit tools. Codex uses `sandbox_mode=read-only`. OpenCode uses the `plan` agent and denies edit and shell. Antigravity uses `--mode plan --sandbox`. |
-| `workspace-write` | The task is allowed to edit the write set | Claude Code `acceptEdits`. Codex `workspace-write`. OpenCode `--auto`. Antigravity `--mode accept-edits --sandbox`. |
+| `read-only` | Reviews and other non-mutating reads | Claude Code denies edit tools. Codex uses `sandbox_mode=read-only`. OpenCode uses the `plan` agent and denies edit and shell. Antigravity uses `--mode plan --sandbox`. Grok denies its edit tools and has no shell. |
+| `workspace-write` | The task is allowed to edit the write set | Claude Code `acceptEdits`. Codex `workspace-write`. OpenCode `--auto`. Antigravity `--mode accept-edits --sandbox`. Grok may edit under `--cwd` only and has no shell. |
 | `bypass` | The user accepted an unrestricted local run, or an older Antigravity build has no `--sandbox` | The CLI's unrestricted flag. Do not switch to this after a read-only flag is rejected. `error_class: no_option` stops the run. |
 
 `--no-tools` forces `read-only`. Claude Code and OpenCode can actually deny
-tools, so `tools_enforced` is true. Codex and Antigravity cannot turn tools
-off. Their `tools_enforced` is false, and the prompt has to carry the limit.
-When "no tool call happened" must be guaranteed, pick Claude Code or OpenCode.
+tools, so `tools_enforced` is true. Codex, Antigravity, and Grok cannot turn
+tools off. Their `tools_enforced` is false, and the prompt has to carry the
+limit. When "no tool call happened" must be guaranteed, pick Claude Code or
+OpenCode.
 
 `--allow-shell` keeps edits denied and permits a shell, for a review that needs
 `git` or a focused test. Antigravity still mounts a read-only filesystem in
 `read-only` mode. Codex's read-only sandbox also blocks child processes, so a
 Codex task that must run a command needs `workspace-write` or another agent.
 
+Grok has no shell in either posture until `--allow-shell` is passed, so pass it
+when the brief's check is a command. That shell is not confined to `--cwd`. Any
+other call that would need approval, such as an MCP tool or an edit outside
+`--cwd`, cancels the whole Grok run, and the helper reports `permission`.
+
 `--isolate` asks the CLI not to load project hooks, rules, or skills where the
 CLI has that switch. Codex gets `--ignore-rules`. Claude Code gets safe mode
 and a strict MCP config. OpenCode turns sharing, update, and snapshots off.
+Grok has no such switch.
 
 ## Context outside the working directory
 
@@ -32,14 +39,16 @@ contain `--context-file` paths are added automatically. Antigravity headless
 mode auto-denies a read outside the workspace and can still exit successfully
 with an empty answer. The helper classifies the `jetski:` auto-deny note as
 `permission` and does not fall back, because the next model would hit the same
-wall.
+wall. Grok reads outside the workspace without `--add-dir` and never edits
+there.
 
 ## Sessions
 
 One-shot runs suppress or delete the child session where the CLI allows it:
 Codex `--ephemeral`, Claude Code `--no-session-persistence`, OpenCode
-`session delete` for the session this run created. Antigravity keeps its
-transcript. `session_cleaned_up: false` is that fact, not a failure.
+`session delete` and Grok `sessions delete` for the session this run created.
+Antigravity keeps its transcript. `session_cleaned_up: false` is that fact, not
+a failure.
 
 `--keep-session` leaves the session in `sessions.json`. Resume it with
 `--resume-task`. Do not resume a session onto a different model family. Start

@@ -64,6 +64,18 @@
         "Selects arena instead of swarm.",
         "Does not write a partition plan for the three attempts."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "지금 모델은 지휘만 하고, grok 4.7 fast한테 api/랑 web/ 린트 수정을 나눠서 시켜줘.",
+      "expected_output": "Takes the exact id from grok models, plans two slices on that one route with pin_model set and distinct_vendors false, runs each in its own worktree with a shell allowed for the lint check, then reads both results and judges the done predicate in this session.",
+      "files": [],
+      "assertions": [
+        "The model id in both routes was read from grok models, not typed from the user's wording.",
+        "The plan sets pin_model and distinct_vendors false, and neither step lists a fallback to another model.",
+        "Each writer runs in its own worktree and gets --allow-shell because its check is a command.",
+        "This session edits neither slice itself and reads each meta.json and result.md before reporting."
+      ]
     }
   ],
   "routing": [

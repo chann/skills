@@ -40,6 +40,22 @@ if [ "$1" = "--version" ]; then echo "1.9.0"; exit 0; fi
 exit 0
 """
 
+OPENCODE_LOGGED = """#!/bin/sh
+echo "$@" >> "$CALL_LOG"
+if [ "$1" = "--version" ]; then echo "2.1.0"; exit 0; fi
+if [ "$1" = "run" ]; then cat >/dev/null; echo '{"type":"text","sessionID":"ses-1","part":{"text":"PASS"}}'; fi
+exit 0
+"""
+
+GROK = """#!/bin/sh
+echo "$@" >> "$CALL_LOG"
+if [ "$1" = "--version" ]; then echo "grok 1.0.112"; exit 0; fi
+if [ "$1" = "models" ]; then echo "${GROK_LOGIN:-You are logged in with grok.com.}"; exit 0; fi
+if [ "$1" = "sessions" ]; then exit 0; fi
+cat >/dev/null
+echo '{"type":"result","is_error":false,"session_id":"grok-1","result":"PASS"}'
+"""
+
 OPENCODE_NEW = """#!/bin/sh
 if [ "$1" = "--version" ]; then echo "2.1.0"; exit 0; fi
 if [ "$1" = "auth" ]; then exit 0; fi
@@ -376,6 +392,128 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(0, report)
             shown = (cache / "runs" / "run1" / "report.md").read_text(encoding="utf-8")
             self.assertIn("No tasks recorded.", shown)
+
+    def test_one_named_worker_model_can_take_every_slice(self) -> None:
+        route = "grok/xai/grok-4.7-build-fast"
+        plan = {
+            "task": "code_generation",
+            "pin_model": "grok-4.7-build-fast",
+            "distinct_vendors": False,
+            "steps": [step("api", route, "xai"), step("web", route, "xai")],
+        }
+        self.assertEqual([], swarm.validate_plan(plan, None))
+        plan["distinct_vendors"] = True
+        self.assertTrue(
+            any("different vendors" in error for error in swarm.validate_plan(plan, None))
+        )
+
+    def test_grok_posture_denies_what_the_sandbox_does_not_grant(self) -> None:
+        def argv(**extra: object) -> list[str]:
+            spec = {
+                "agent": "grok",
+                "binary": "grok",
+                "model": "grok-4.7-build-fast",
+                "provider": "xai",
+                "sandbox": "read-only",
+                "prompt": "review",
+                **extra,
+            }
+            return swarm.build_invocation(spec)["argv"]
+
+        def values(args: list[str], flag: str) -> list[str]:
+            return [args[index + 1] for index, item in enumerate(args) if item == flag]
+
+        read_only = argv()
+        self.assertEqual(["Edit", "Write"], values(read_only, "--deny"))
+        self.assertEqual(["run_terminal_cmd"], values(read_only, "--disallowed-tools"))
+        self.assertNotIn("--always-approve", read_only)
+
+        write = argv(sandbox="workspace-write")
+        self.assertIn("Edit(./**)", values(write, "--allow"))
+        self.assertNotIn("Bash", values(write, "--allow"))
+        self.assertNotIn("--always-approve", write)
+
+        shell = argv(sandbox="workspace-write", allow_shell=True)
+        self.assertIn("Bash", values(shell, "--allow"))
+        self.assertNotIn("--disallowed-tools", shell)
+        self.assertIn("--always-approve", argv(sandbox="bypass"))
+
+    def test_grok_failures_are_classified(self) -> None:
+        cancelled = '{"type":"result","is_error":true,"result":"partial"}'
+        note = "permission required: Execute `make` was not run, as a headless run cannot ask for approval"
+        for stdout, stderr, expected in (
+            (cancelled, note, "permission"),
+            ('{"type":"error","message":"x"}', "Error: Not signed in.", "auth"),
+            ('{"type":"error","message":"x"}', 'Error: Invalid params: "unknown model id".', "unavailable"),
+        ):
+            parsed = swarm.parse_output("grok", stdout, stderr, "")
+            self.assertEqual(expected, swarm.classify_failure(1, stderr, parsed))
+
+    def run_worker(self, name: str, body: str, route: str, vendor: str, *flags: str) -> tuple[dict, dict, str]:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            bin_dir, cache, log = root / "bin", root / "cache", root / "calls.log"
+            bin_dir.mkdir()
+            write_executable(bin_dir, name, body)
+            os.environ["PATH"] = str(bin_dir) + os.pathsep + (self._path or "")
+            os.environ["CALL_LOG"] = str(log)
+            self.addCleanup(os.environ.pop, "CALL_LOG", None)
+            (root / "task.md").write_text("Review.\n", encoding="utf-8")
+            (root / "plan.json").write_text(
+                json.dumps({"task": "code_review", "steps": [step("one", route, vendor)]}), encoding="utf-8"
+            )
+            base = ["--cache-dir", str(cache)]
+            self.assertEqual(0, swarm.main([*base, "probe", "--check-auth", "--json"]))
+            self.assertEqual(
+                0, swarm.main([*base, "plan", "--run-id", "r", "--file", str(root / "plan.json")])
+            )
+            self.assertEqual(
+                0,
+                swarm.main(
+                    [*base, "run", "--run-id", "r", "--task-id", "one", "--prompt-file", str(root / "task.md"),
+                     "--cwd", str(root), "--sandbox", "read-only", *flags]
+                ),
+            )
+            run_dir = cache / "runs" / "r"
+            meta = json.loads((run_dir / "one" / "meta.json").read_text(encoding="utf-8"))
+            sessions_path = run_dir / "sessions.json"
+            sessions = json.loads(sessions_path.read_text(encoding="utf-8")) if sessions_path.is_file() else {}
+            return meta, sessions, log.read_text(encoding="utf-8")
+
+    def test_a_finished_run_deletes_its_session_unless_it_is_kept(self) -> None:
+        workers = (
+            ("grok", GROK, "grok/xai/grok-4.7-build-fast", "xai", "sessions delete grok-1", "grok-1"),
+            ("opencode", OPENCODE_LOGGED, "opencode/opencode/big-pickle", "opencode",
+             "session delete --standalone ses-1", "ses-1"),
+        )
+        for name, body, route, vendor, delete, session in workers:
+            with self.subTest(name):
+                meta, sessions, log = self.run_worker(name, body, route, vendor)
+                self.assertEqual("ok", meta["status"])
+                self.assertIn(delete, log)
+                self.assertTrue(meta["session_cleaned_up"])
+                self.assertEqual({}, sessions)
+
+                meta, sessions, log = self.run_worker(name, body, route, vendor, "--keep-session")
+                self.assertNotIn(delete, log)
+                self.assertFalse(meta["session_cleaned_up"])
+                self.assertEqual(session, sessions["one"]["session_id"])
+
+    def test_signed_out_grok_is_not_authenticated(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as raw:
+            write_executable(Path(raw), "grok", GROK)
+            os.environ["PATH"] = raw + os.pathsep + (self._path or "")
+            os.environ["CALL_LOG"] = os.devnull
+            os.environ["GROK_LOGIN"] = "You are not authenticated."
+            self.addCleanup(os.environ.pop, "CALL_LOG", None)
+            self.addCleanup(os.environ.pop, "GROK_LOGIN", None)
+            self.assertIs(False, swarm.auth_status("grok", str(Path(raw) / "grok")))
+            os.environ["GROK_LOGIN"] = "You are logged in with grok.com."
+            self.assertIs(True, swarm.auth_status("grok", str(Path(raw) / "grok")))
 
     def test_new_opencode_is_usable(self) -> None:
         import tempfile

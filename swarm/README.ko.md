@@ -18,7 +18,7 @@
 - **범위 정하기:** 끝났다고 볼 조건과 돌려줄 결과물 하나를 먼저 적고, 일을
   겹치지 않게 나눌지(`partition`), 같은 지시를 여러 경로에 동시에 줄지(`race`),
   섞을지 정합니다. `race`는 시작 전에 고르는 규칙을 정해 둡니다.
-- **나눠 맡기기:** Codex, Claude Code, OpenCode 2.x, Antigravity가 설치돼 있고
+- **나눠 맡기기:** Codex, Claude Code, OpenCode 2.x, Antigravity, Grok Build가 설치돼 있고
   로그인됐는지 확인하고, 고른 이유와 쿼터 출력을 계획 파일에 남깁니다. 없는
   숫자를 적거나 서로 독립인 단계를 같은 벤더에 몰면 계획을 거절합니다.
 - **결과 모으기:** `PASS`, `ISSUES`, `BLOCKED` 결과를 직접 읽습니다. 요구한
@@ -79,9 +79,13 @@ ln -s "$(pwd)/skills/swarm/skills/arena" ~/.claude/skills/arena
 /swarm 서브에이전트로 이 리뷰 돌려줘
 $swarm 병렬로 나눠서 돌려줘
 /swarm 이 작업 코덱스에 시켜줘
+/swarm 지금 모델은 지휘만 하고 grok 4.7 fast한테 api/랑 web/ 린트 수정을 나눠서 시켜줘
 /arena 설정 로더 API 시안 세 개 만들어서 제일 나은 걸로 골라줘
 $arena 여러 안 만들어서 비교해줘
 ```
+
+작업할 모델을 지정하면 나눈 작업을 모두 그 모델이 맡고, 현재 세션은 계획과
+판정을 맡습니다.
 
 여러 날에 걸친 구현은 `/long-task`입니다. 근거를 붙인 조사는
 `/research-brief`입니다. 이 세션에서 결함 보고서를 쓰는 일은 `/interrogate`
@@ -118,7 +122,7 @@ swarm/
 - 스킬을 지원하는 에이전트 플랫폼
 - `swarm`을 쓰려면 Python 3.10+
 - 이 세션 밖으로 작업을 보낼 때는 `codex`, `claude`, OpenCode 2.0.0 이상,
-  `agy` 중 하나
+  `agy`, `grok` 중 하나
 
 ## 라이선스
 

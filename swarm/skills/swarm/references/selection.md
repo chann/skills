@@ -54,13 +54,16 @@ or `urgent`, the rationale has to say so.
   recency decided the call.
 - Independent steps use different vendors. That is what makes the second step
   a check rather than a second draw from the same model. Set
-  `distinct_vendors` to false only when the user required one vendor.
+  `distinct_vendors` to false only when the user required one vendor or named
+  one model as the worker.
 - A fallback handles `quota`, `auth`, or `unavailable` for that step. It does
   not replace a later planned step. It stays on the same vendor unless
   `include_vendors` lists the other vendor, and it cannot reintroduce a vendor
   in `exclude_vendors`.
 - `pin_model` forces every step onto that model id. Use it when the user named
-  one model, not when they asked for a second opinion.
+  one model, not when they asked for a second opinion. Slices may then repeat
+  the route. Leave `fallbacks` empty, and when the model is unavailable report
+  that instead of running another one.
 - At most four steps. Split a larger fan-out into a later run.
 - Do not dispatch a heavy task onto a pool whose remaining quota cannot finish
   it, even when the percentage still looks full because the pool itself is

@@ -25,6 +25,7 @@ AGENTS = {
     "claude-code": {"binary": "claude", "official": "Claude Code"},
     "opencode": {"binary": "opencode", "official": "OpenCode"},
     "antigravity": {"binary": "agy", "official": "Antigravity"},
+    "grok": {"binary": "grok", "official": "Grok Build"},
 }
 TASKS = {
     "code_review",
@@ -46,7 +47,7 @@ SPEEDS = {"normal", "fast", "urgent"}
 FALLBACK_OK = {"quota", "auth", "unavailable"}
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 ROUTE_RE = re.compile(
-    r"^(codex|claude-code|opencode|antigravity)/([a-z0-9][a-z0-9._-]*)/([A-Za-z0-9][A-Za-z0-9._-]*)$"
+    rf"^({'|'.join(AGENTS)})/([a-z0-9][a-z0-9._-]*)/([A-Za-z0-9][A-Za-z0-9._-]*)$"
 )
 EFFORT_RE = re.compile(r"-(?:low|medium|high|xhigh|max)$")
 SEMVER_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)")
@@ -129,6 +130,8 @@ def default_vendor(agent: str, provider: str) -> str:
         return "openai"
     if agent == "claude-code":
         return "anthropic"
+    if agent == "grok":
+        return "xai"
     return provider
 
 
@@ -233,6 +236,8 @@ def auth_status(agent: str, path: str) -> bool | None:
         code, _text = command_text([path, "auth", "list"], 12)
         return True if code == 0 else None
     code, text = command_text([path, "models"], 12)
+    if "not authenticated" in text.lower():
+        return False
     if code == 0 and text:
         return True
     return False if code != 0 else None
@@ -312,7 +317,7 @@ def validate_plan(plan: dict, probe: dict | None) -> list[str]:
         except ValueError as exc:
             errors.append(str(exc))
             continue
-        if str(step.get("route_id")) in seen_routes:
+        if distinct and str(step.get("route_id")) in seen_routes:
             errors.append(f"duplicate route {step.get('route_id')}")
         seen_routes.add(str(step.get("route_id")))
         vendor = str(step.get("vendor") or default_vendor(agent, provider))
@@ -503,6 +508,28 @@ def build_invocation(spec: dict) -> dict:
             ensure_ascii=False,
         )
         tools_enforced = False
+    elif agent == "grok":
+        # No --sandbox: Grok refuses to start with one when ~/.grok/config.toml is a symlink.
+        argv = [binary, "-m", model, "--output-format", "json", "--no-auto-update", "--no-memory"]
+        if sandbox == "bypass":
+            argv.append("--always-approve")
+        else:
+            # A call that needs approval cancels a headless run, so every posture is spelled out
+            # and the shell tool is removed instead of left to be refused.
+            argv.extend(["--permission-mode", "dontAsk", "--allow", "WebFetch"])
+            if sandbox == "workspace-write":
+                argv.extend(["--allow", "Edit(./**)", "--allow", "Write(./**)"])
+            else:
+                argv.extend(["--deny", "Edit", "--deny", "Write"])
+            if allow_shell:
+                argv.extend(["--allow", "Bash"])
+            else:
+                argv.extend(["--disallowed-tools", "run_terminal_cmd"])
+        if resume:
+            argv.extend(["--resume", resume])
+        argv.extend(["-p", "-"])
+        stdin = prompt
+        tools_enforced = False
     else:
         raise ValueError(f"unknown agent {agent}")
     return {
@@ -654,9 +681,11 @@ def classify_failure(returncode: int, stderr: str, parsed: dict) -> str | None:
         return "no_option"
     if "429" in stderr or "quota" in err or "rate limit" in err:
         return "quota"
-    if "not logged" in err or "please log in" in err or "authentication" in err:
+    if "not logged" in err or "not signed in" in err or "please log in" in err or "authentication" in err:
         return "auth"
-    if "model" in err and ("not found" in err or "does not exist" in err or "unavailable" in err):
+    if "model" in err and (
+        "not found" in err or "does not exist" in err or "unavailable" in err or "unknown model" in err
+    ):
         return "unavailable"
     if parsed.get("format_error"):
         return "format"
@@ -842,6 +871,10 @@ def parse_output(agent: str, stdout: str, stderr: str, output_text: str) -> dict
         return parse_codex(stdout, output_text)
     if agent == "opencode":
         return parse_opencode(stdout)
+    if agent == "grok":
+        parsed = parse_claude(stdout)
+        parsed["permission_denied"] = bool(parsed.get("is_error")) and "permission required:" in stderr
+        return parsed
     return parse_agy(stdout, stderr)
 
 
@@ -976,8 +1009,8 @@ def execute_run(args: argparse.Namespace) -> int:
         sessions = json.loads(sessions_path.read_text(encoding="utf-8")) if sessions_path.is_file() else {}
         sessions[task_id] = {"session_id": meta["session_id"], "route_id": meta["route_id"], "cwd": str(cwd)}
         write_json(sessions_path, sessions)
-    elif meta["session_id"] and final["agent"] == "opencode" and not args.resume_task:
-        delete_opencode_session(final["argv"][0], meta["session_id"], meta)
+    elif meta["session_id"] and final["agent"] in {"opencode", "grok"} and not args.resume_task:
+        meta["session_cleaned_up"] = delete_session(final["agent"], final["argv"][0], meta["session_id"])
     write_json(task_dir / "meta.json", meta)
     append_manifest(
         run_dir,
@@ -1009,9 +1042,12 @@ def base_meta(step: dict, sandbox: str, prompt: str, status: str, error_class: s
     }
 
 
-def delete_opencode_session(binary: str, session_id: str, meta: dict) -> None:
-    code, _text = command_text([binary, "session", "delete", "--standalone", session_id], 20)
-    meta["session_cleaned_up"] = code == 0
+def delete_session(agent: str, binary: str, session_id: str) -> bool:
+    if agent == "grok":
+        command = [binary, "sessions", "delete", session_id]
+    else:
+        command = [binary, "session", "delete", "--standalone", session_id]
+    return command_text(command, 20)[0] == 0
 
 
 def default_common() -> Path | None:

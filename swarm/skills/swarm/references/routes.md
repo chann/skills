@@ -1,9 +1,9 @@
 # Routes, models, and quota
 
 A route id is `agent/provider/model`. Agents are `codex`, `claude-code`,
-`opencode`, and `antigravity`. Provider and model come from the CLI that is
-actually logged in. The same model on two agents is two routes because the
-quota buckets are not the same.
+`opencode`, `antigravity`, and `grok`. Provider and model come from the CLI
+that is actually logged in. The same model on two agents is two routes because
+the quota buckets are not the same.
 
 Run `probe --check-auth` first. Then collect models and quota with the commands
 below. Save each transcript to a file and point `quota_source` at it. If the
@@ -67,6 +67,14 @@ provider does not exhaust the others.
 `agy models` lists the models on that subscription. Infer the vendor from the
 model id when the CLI does not print one: Claude ids are `anthropic`, Gemini
 ids are `google`, GPT ids are `openai`. Quota that `agy` does not print is
+`unknown`.
+
+## Grok Build
+
+`grok models` lists the ids this login can run. Take the id from that list, not
+from the name the user typed: "Grok 4.7 fast" is `grok-4.7-build-fast`. The
+provider and the vendor are both `xai`. `grok usage` prints the plan limit only
+through Grok's background service; when it prints an error, the quota is
 `unknown`.
 
 ## What gets stored

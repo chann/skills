@@ -26,7 +26,7 @@ The catalog is organized in eight stages, the same grouping the website uses: mo
 | `diff-summary` | 3.0.1 | `diff-summary`, `diff-viewer` | Evidence-based change summaries as aligned Korean/English Markdown and interactive HTML (`--md`, `--quiz`), plus a standalone raw diff viewer |
 | `plan-summary` | 2.0.0 | `plan-summary` | Summarize explicit plan, PRD, specification, and design files as aligned Korean/English Markdown and HTML (`--md`, `--quiz`) |
 | `review-me` | 0.1.2 | `review-me` | Review a plan, design, or consequential choice one decision at a time; recursively expand downstream decisions and audit every leaf before confirmation |
-| `swarm` | 1.0.0 | `swarm`, `arena` | `swarm` fans work out to subagents or other installed coding agents with a recorded route rationale and a call-tree report; `arena` runs competing attempts at one artifact and grafts the best parts onto one base |
+| `swarm` | 1.1.0 | `swarm`, `arena` | `swarm` fans work out to subagents or other installed coding agents with a recorded route rationale and a call-tree report; `arena` runs competing attempts at one artifact and grafts the best parts onto one base |
 | `bug-hunt` | 0.1.1 | `bug-hunt` | Diagnose a broken behavior against a written falsification ledger — reproduce first, one variable per round, widen after three failures in a layer, pin the fix with a failing-first check, and persist the record under `.bug-hunts/` |
 | `doc-skill` | 0.2.3 | `gen-docs` | Generate/update `README.md`, `README.ko.md`, `ARCHITECTURE.md`, `USAGE.md` while preserving hand-written prose |
 | `unslop` | 1.1.0 | `unslop`, `effective-writing` | `unslop` rewrites AI-written Korean or English text into natural, human-sounding prose without changing its content; `effective-writing` drafts or revises Korean or English prose so every claim matches the evidence in hand and reports each claim cut, narrowed, or flagged |
@@ -249,7 +249,7 @@ skills/
 │   ├── skills/review-me/references/review-lenses.md
 │   ├── README.md
 │   └── README.ko.md
-├── swarm/                                # plugin (v1.0.0)
+├── swarm/                                # plugin (v1.1.0)
 │   ├── .claude-plugin/plugin.json
 │   ├── commands/swarm.md
 │   ├── commands/arena.md
