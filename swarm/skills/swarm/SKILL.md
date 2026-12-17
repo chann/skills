@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Use when the user asks to fan work out to subagents or hand it to another coding agent or model, including "서브에이전트로 작업해줘", "서브에이전트 써서 돌려줘", "병렬로 나눠서 돌려줘", "이 작업 코덱스에 시켜줘", "그록으로 구현시켜줘", "딥시크한테 시켜줘", "클로드한테 검토받아줘", "다른 모델로 한 번 더 확인해줘", "쿼터 나눠서 병렬로 돌려줘", "use subagents", "spawn subagents", "swarm this", "run this with Codex", "use Grok as the worker", "run this on DeepSeek through Pi", "ask Claude to review this", "spread these across quota", "second opinion from another model", "/swarm", or "$swarm". Frames a done predicate, splits the work into disjoint slices or races one brief across routes, reads every PASS, ISSUES, or BLOCKED result, and returns one report with the route rationale and a call tree. For competing attempts at one artifact with a single winner use arena, for a multi-milestone project use long-task, for a cited brief use research-brief, and for this session's defect report use interrogate.
+description: Use when the user asks to fan work out to subagents or hand it to another coding agent or model, including "서브에이전트로 작업해줘", "서브에이전트 써서 돌려줘", "병렬로 나눠서 돌려줘", "이 작업 코덱스에 시켜줘", "그록으로 구현시켜줘", "딥시크한테 시켜줘", "클로드한테 검토받아줘", "다른 모델로 한 번 더 확인해줘", "쿼터 나눠서 병렬로 돌려줘", "use subagents", "spawn subagents", "swarm this", "run this with Codex", "use Grok as the worker", "run this on DeepSeek through Ollama", "ask Claude to review this", "spread these across quota", "second opinion from another model", "/swarm", or "$swarm". Frames a done predicate, splits the work into disjoint slices or races one brief across routes, reads every PASS, ISSUES, or BLOCKED result, and returns one report with the route rationale and a call tree. For competing attempts at one artifact with a single winner use arena, for a multi-milestone project use long-task, for a cited brief use research-brief, and for this session's defect report use interrogate.
 ---
 
 # Swarm
@@ -16,8 +16,9 @@ session cookies, or raw login dumps there.
 
 A route is `(agent, provider, model)`. Agents are Codex (`codex`), Claude Code
 (`claude`), OpenCode (`opencode` 2.0.0 or newer), Antigravity (`agy`), Grok
-Build (`grok`), and Pi (`pi`). Ollama Cloud models such as DeepSeek run through
-Pi.
+Build (`grok`), Pi (`pi`), and pichan (`pichan`). Ollama models, including
+DeepSeek on Ollama Cloud, run on Claude Code, Codex, Pi, or pichan with
+provider `ollama`.
 Models are whatever those CLIs have authenticated; keep no private allowlist.
 Run the helper with `python3 <skill-dir>/scripts/swarm.py <command>`.
 
@@ -29,15 +30,26 @@ Write down, before any probe:
 
 - **Done predicate.** The observable condition that ends the job.
 - **Return.** The single artifact or report the swarm hands back.
+- **Units.** Cut the job into work units yourself; the user does not name
+  them. A unit is one outcome with its own check and its own write set, or
+  one read-only question: one module's change, one investigation, one
+  review. Edits to one file, and a step that needs another unit's output, stay
+  in one unit or wait for a later run. Give each unit a task category from
+  `references/selection.md`. The unit, not the whole job, picks its model.
 - **Shape.** `partition` (disjoint slices of the work), `race` (the identical
   brief on different routes), or a mix. For a race, declare the selection rule
   now: `first pass` (the first `PASS` wins), `rank all` (order every arm), or
   `best of` (score every arm, keep one).
 
-Stay in this session, and say which gate fired, when any is true:
+Invoking this skill is the request to fan out. Frame the units, choose each
+route, and run them without asking the user which model to use. Stay in this
+session, and say which gate fired, only when one is true:
 
-- Probe reports `heterogeneous: false` and the user named no agent or model.
-- The job is a lookup, a one-file edit, or something this session can finish.
+- The whole job is one lookup this session answers before a worker could
+  start.
+- A check (a race or a review) has only this session's vendor to run on:
+  probe reports `heterogeneous: false`, no Ollama model is available, and the
+  user named no agent or model. Partition units still go to workers.
 - It is a multi-milestone autonomous project. That is `long-task`, even when
   the project says to use subagents in worktrees.
 - It is a cited brief. That is `research-brief`.
@@ -61,11 +73,16 @@ without a rationale, one that reuses a vendor across independent steps or race
 arms, one that escapes an exclude list, and one whose quota figure is not in
 the transcript. At most four steps; a larger fan-out is a later run. A
 fallback covers only its own step's failure and stays on the same vendor unless
-`include_vendors` widens it. When the user named one model as the worker, set
-`pin_model` to it and `distinct_vendors` to false, so every slice can use that
-route while this session plans, reads, and judges. Print the one-line rationale
-(task fit, limiting quota bucket and reset, vision or speed when set) before
-running.
+`include_vendors` widens it. Each unit gets the route its task category calls
+for, so one plan can put a mechanical unit on a fast model and a design unit on
+the strongest one. When the user names a model in plain words ("딥시크로",
+"grok 4.7 fast로"), every unit runs on it as a worker of this session while
+this session plans, reads, and judges. Map the words to the exact id in the
+model list, set `pin_model` to that id, and set `distinct_vendors` to false.
+When several agents carry that model, use the agent the user named, or pick
+one per unit by its posture (`references/selection.md`). Print the one-line
+rationale (task fit, limiting quota bucket and reset, vision or speed when
+set) before running.
 
 **Brief.** Every brief stands alone and goes to a file:
 
@@ -132,8 +149,8 @@ Return one consolidated report:
 
 ## Refusals
 
-- Do not spawn when this session should do the work, or when only one usable
-  route exists and the user named none.
+- Do not spawn for a job one lookup answers, or run a check on this session's
+  own vendor when the user named no other.
 - Do not invent quota, model rankings, or a transcript the helper cannot see.
 - Do not fall back outside the plan's vendor filter.
 - Do not poll for a result file.

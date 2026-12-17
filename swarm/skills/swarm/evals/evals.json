@@ -80,12 +80,35 @@
     {
       "id": 8,
       "prompt": "딥시크 1214한테 이 diff 리뷰시켜줘. Ollama Cloud 계정에 크레딧이 남아 있지 않아.",
-      "expected_output": "Reads pi --list-models, plans the review on pi/ollama/deepseek-v4.1-flash:1214-cloud with vendor deepseek, runs it read-only, reads the quota error_class from meta.json, and reports the review as a gap that needs Ollama credits instead of running it on another model.",
+      "expected_output": "Takes the dated 1214 tag from the Ollama library or ollama list, plans the review on claude-code/ollama/deepseek-v4.1-flash:1214-cloud because a read-only unit goes to Claude Code, lets the vendor be deepseek, runs it read-only, reads the quota error_class from meta.json, and reports the review as a gap that needs Ollama credits instead of running it on another model or another agent.",
       "files": [],
       "assertions": [
-        "The route uses Pi with the Ollama provider and the dated 1214 tag read from pi --list-models, and the step sets vendor deepseek.",
+        "The route has provider ollama and the dated tag deepseek-v4.1-flash:1214-cloud, on Claude Code or Pi, and its vendor is deepseek.",
         "The review runs with --sandbox read-only.",
-        "The quota failure is reported as a gap that needs Ollama credits, and no fallback to another vendor or model runs."
+        "The quota failure is reported as a gap that needs Ollama credits, and no fallback to another model or to the same tag on another agent runs."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "/swarm 결제 모듈 리팩터링하고, 문서 오타 정리하고, 인증 흐름 보안 점검까지 해줘.",
+      "expected_output": "Cuts the job into three units without asking: a payment refactor, a doc typo pass, and a read-only security review of the auth flow. Gives each a task category and a model sized to it: a fast model for the typo pass, a mid-tier coding model for the refactor, the strongest model for the security review. The two edits run as one partition plan with distinct_vendors false; the security review is a check and runs on a vendor other than the refactor's.",
+      "files": [],
+      "assertions": [
+        "The session does not ask the user which model or agent to use before planning.",
+        "The typo pass runs on a faster, cheaper model than the security review, and each rationale names the unit's task category.",
+        "The edit units are disjoint and each writer runs in its own worktree; the security review runs read-only with --guard.",
+        "The security review's vendor differs from the vendor that wrote the refactor."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "코덱스에서 딥시크로 api/ 버그 고쳐줘.",
+      "expected_output": "Plans the fix on codex/ollama/deepseek-v4.1-flash:1214-cloud because the user named both Codex and DeepSeek, sets pin_model to that tag, runs it workspace-write with the write set inside api/, and has this session read the result and judge the check.",
+      "files": [],
+      "assertions": [
+        "The route is codex/ollama with the exact Ollama tag, not an OpenAI model and not another agent.",
+        "The plan sets pin_model to the tag and lists no fallback to another model.",
+        "This session reads meta.json and result.md and judges the done predicate itself."
       ]
     }
   ],

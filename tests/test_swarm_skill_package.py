@@ -38,7 +38,7 @@ class SwarmSkillPackageTests(unittest.TestCase):
             (PACKAGE / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
         self.assertEqual("swarm", metadata["name"])
-        self.assertEqual("1.1.0", metadata["version"])
+        self.assertEqual("1.2.0", metadata["version"])
         self.assertIn("call-tree", metadata["description"])
 
     def test_interfaces_publish_both_selectors(self) -> None:

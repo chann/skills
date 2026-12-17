@@ -7,15 +7,15 @@ one. This note is the posture contract the command implements.
 
 | Posture | When | What the helper asks for |
 |---|---|---|
-| `read-only` | Reviews and other non-mutating reads | Claude Code denies edit tools. Codex uses `sandbox_mode=read-only`. OpenCode uses the `plan` agent and denies edit and shell. Antigravity uses `--mode plan --sandbox`. Grok denies its edit tools and has no shell. Pi gets only `read`, `grep`, `find`, and `ls`, and no MCP. |
-| `workspace-write` | The task is allowed to edit the write set | Claude Code `acceptEdits`. Codex `workspace-write`. OpenCode `--auto`. Antigravity `--mode accept-edits --sandbox`. Grok may edit under `--cwd` only and has no shell. Pi adds `edit` and `write`. |
+| `read-only` | Reviews and other non-mutating reads | Claude Code denies edit tools. Codex uses `sandbox_mode=read-only`. OpenCode uses the `plan` agent and denies edit and shell. Antigravity uses `--mode plan --sandbox`. Grok denies its edit tools and has no shell. Pi and pichan get only `read`, `grep`, `find`, and `ls`, and no MCP. |
+| `workspace-write` | The task is allowed to edit the write set | Claude Code `acceptEdits`. Codex `workspace-write`. OpenCode `--auto`. Antigravity `--mode accept-edits --sandbox`. Grok may edit under `--cwd` only and has no shell. Pi and pichan add `edit` and `write`. |
 | `bypass` | The user accepted an unrestricted local run, or an older Antigravity build has no `--sandbox` | The CLI's unrestricted flag. Do not switch to this after a read-only flag is rejected. `error_class: no_option` stops the run. |
 
-`--no-tools` forces `read-only`. Claude Code, OpenCode, and Pi can actually
-deny tools, so `tools_enforced` is true. Codex, Antigravity, and Grok cannot
-turn tools off. Their `tools_enforced` is false, and the prompt has to carry
-the limit. When "no tool call happened" must be guaranteed, pick Claude Code,
-OpenCode, or Pi.
+`--no-tools` forces `read-only`. Claude Code, OpenCode, Pi, and pichan can
+actually deny tools, so `tools_enforced` is true. Codex, Antigravity, and Grok
+cannot turn tools off. Their `tools_enforced` is false, and the prompt has to
+carry the limit. When "no tool call happened" must be guaranteed, pick Claude Code,
+OpenCode, Pi, or pichan.
 
 `--allow-shell` keeps edits denied and permits a shell, for a review that needs
 `git` or a focused test. Antigravity still mounts a read-only filesystem in
@@ -27,17 +27,22 @@ when the brief's check is a command. That shell is not confined to `--cwd`. Any
 other call that would need approval, such as an MCP tool or an edit outside
 `--cwd`, cancels the whole Grok run, and the helper reports `permission`.
 
-Pi asks no approval and has no sandbox: a tool it is given reaches every path
-the user's account can. The posture is only the list of tools, so Pi's
-`workspace-write` is not confined to `--cwd`. Give a Pi writer its own worktree
-and compare `changed_paths` with the write set. Pi also has a shell only with
-`--allow-shell`.
+Pi and pichan ask no approval and have no sandbox: a tool they are given
+reaches every path the user's account can. The posture is only the list of
+tools, so their `workspace-write` is not confined to `--cwd`. Give a Pi or
+pichan writer its own worktree and compare `changed_paths` with the write set.
+Each has a shell only with `--allow-shell`, which also gives pichan its
+`pichan_workflow` and `pichan_goal` tools, because `pichan_workflow` runs shell
+checks.
+
+An `ollama` route changes only where Claude Code or Codex sends its requests.
+Each keeps the posture flags above.
 
 `--isolate` asks the CLI not to load project hooks, rules, or skills where the
 CLI has that switch. Codex gets `--ignore-rules`. Claude Code gets safe mode
 and a strict MCP config. OpenCode turns sharing, update, and snapshots off.
-Grok has no such switch. Pi gets `--no-approve`, `--no-context-files`, and
-`--no-skills`.
+Grok has no such switch. Pi and pichan get `--no-approve`,
+`--no-context-files`, and `--no-skills`.
 
 ## Context outside the working directory
 
@@ -52,9 +57,9 @@ there.
 ## Sessions
 
 One-shot runs suppress or delete the child session where the CLI allows it:
-Codex `--ephemeral`, Claude Code `--no-session-persistence`, Pi
-`--no-session`, OpenCode
-`session delete` and Grok `sessions delete` for the session this run created.
+Codex `--ephemeral`, Claude Code `--no-session-persistence`, Pi and pichan
+`--no-session`, OpenCode `session delete` and Grok `sessions delete` for the
+session this run created.
 Antigravity keeps its transcript. `session_cleaned_up: false` is that fact, not
 a failure.
 
@@ -73,9 +78,10 @@ Failure classes that may use the step's fallback list are `quota`, `auth`,
 and `unavailable`. `permission`, `mutated`, `guard_failed`, `no_option`,
 `timeout`, `format`, and `failed` stop. Quota classification looks at stderr
 and at the provider error a CLI reports, not at the model's answer, so a test
-log that mentions `429` cannot mark the account exhausted. Pi exits 0 when the
-model call fails, so the helper reads that error from Pi's last assistant
-message.
+log that mentions `429` cannot mark the account exhausted. Pi and pichan exit
+0 when the model call fails, so the helper reads that error from their last
+assistant message. Claude Code reports a failed API call in
+`api_error_status`, and Codex in its `turn.failed` event.
 
 `--guard` records file hashes, symlink targets, and `HEAD` before and after.
 It does not watch a process that detaches into a new session, and it does not

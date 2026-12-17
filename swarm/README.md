@@ -14,12 +14,13 @@ Two ways to put more than one agent on a job:
 
 ## What `swarm` does
 
-- **Frame:** states the done predicate and the single return, and picks a
-  shape: `partition` (disjoint slices), `race` (one brief on different
+- **Frame:** states the done predicate and the single return, cuts the job
+  into work units with their own check and write set, and picks a shape: `partition` (disjoint slices), `race` (one brief on different
   routes, under a selection rule fixed before the run), or a mix
-- **Fan out:** probes Codex, Claude Code, OpenCode 2.x, Antigravity, Grok Build, and Pi,
-  records a route plan with a rationale and a quota transcript, and rejects a
-  plan that invents a number or reuses one vendor for independent steps
+- **Fan out:** probes Codex, Claude Code, OpenCode 2.x, Antigravity, Grok
+  Build, Pi, and pichan, gives each unit the cheapest model that meets its
+  bar, records a route plan with a rationale and a quota transcript, and
+  rejects a plan that invents a number or puts two checks on one vendor
 - **Aggregate:** reads each `PASS`, `ISSUES`, or `BLOCKED` result itself,
   reruns an incomplete one once, and records a gap instead of a pass
 - **Report:** one result table with verdicts, issues, gaps, and the call tree
@@ -80,12 +81,16 @@ $swarm 병렬로 나눠서 돌려줘
 /swarm ask Codex to review the auth diff
 /swarm you direct, and have grok 4.7 fast fix the lint errors in api/ and web/
 /swarm have DeepSeek V4.1 Flash 1214 review this diff
+/swarm have DeepSeek fix api/ through Codex
 /arena give me three attempts at the config loader API and pick the best
 $arena 여러 안 만들어서 비교해줘
 ```
 
-Name a worker model and every slice runs on it while the current session plans
-and judges. Ollama Cloud models such as DeepSeek run through Pi.
+Without a named model, `swarm` picks a model per unit: a fast one for
+mechanical edits, the strongest one for design, security, and diagnosis. Name a
+worker model and every slice runs on it while the current session plans and
+judges. Ollama models, including DeepSeek on Ollama Cloud, run on Claude Code,
+Codex, Pi, or pichan.
 
 A multi-milestone project stays with `/long-task`. A cited brief stays with
 `/research-brief`. A defect report written in this session stays with
@@ -121,8 +126,10 @@ swarm/
 
 - An agent platform that supports skills
 - Python 3.10+ for `swarm`
-- At least one of `codex`, `claude`, `opencode` 2.0.0 or newer, `agy`, `grok`, or `pi`
-  when a task should actually leave this session
+- At least one of `codex`, `claude`, `opencode` 2.0.0 or newer, `agy`, `grok`,
+  `pi`, or `pichan` when a task should actually leave this session
+- For Ollama models, a running Ollama daemon (`ollama signin` for `-cloud`
+  models)
 
 ## License
 

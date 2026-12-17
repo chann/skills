@@ -41,10 +41,18 @@ or `urgent`, the rationale has to say so.
 
 ## Rules that outrank a hunch
 
-- Prefer the strongest authenticated model that fits the task and still has
-  quota headroom. A tight account may remove a route. It may not silently
-  replace a vendor's top model with a weaker model of the same vendor when the
-  user asked for that vendor's best.
+- Size the model to the unit, not to the whole job, and take the cheapest
+  authenticated model that still meets the unit's bar:
+
+  | Unit | Model |
+  |---|---|
+  | Mechanical: a lookup, a rename, a format pass, a doc sync, an edit a script could make | The fastest model that can use tools, such as a `haiku`, `flash`, `mini`, or `fast` id |
+  | Scoped work: one module's feature or fix, tests, a refactor (`code_generation`, `testing`, `refactoring`, `frontend`, `documentation`) | A mid-tier coding model |
+  | Judgment: `architecture`, `security_audit`, `debugging` diagnosis, a `code_review` that gates a merge | The strongest authenticated model |
+
+  Every unit still needs quota headroom. A tight account may remove a route. It
+  may not silently replace a vendor's top model with a weaker model of the
+  same vendor when the user asked for that vendor's best.
 - A UI mock, a screenshot, or a browser capture requires vision. Do not send
   those tasks to a text-only model.
 - `fast` and `urgent` break close calls toward the model that answers sooner.
@@ -52,10 +60,13 @@ or `urgent`, the rationale has to say so.
 - When two routes are otherwise tied, prefer the one released more recently.
   An unknown release date is a tie, not a penalty and not a bonus. Say when
   recency decided the call.
-- Independent steps use different vendors. That is what makes the second step
-  a check rather than a second draw from the same model. Set
-  `distinct_vendors` to false only when the user required one vendor or named
-  one model as the worker.
+- Checks use different vendors: every race arm, and a review of another
+  unit's work. That is what makes the second step a check rather than a second
+  draw from the same model. Partition slices do not check each other, so a
+  plan of slices sets `distinct_vendors` to false and each slice takes the
+  model its unit needs. A review of those slices runs as a later plan on
+  another vendor. Also set it to false when the user required one vendor or
+  named one model as the worker.
 - A fallback handles `quota`, `auth`, or `unavailable` for that step. It does
   not replace a later planned step. It stays on the same vendor unless
   `include_vendors` lists the other vendor, and it cannot reintroduce a vendor
@@ -70,11 +81,28 @@ or `urgent`, the rationale has to say so.
   tiny. If the transcript does not show remaining capacity, say `unknown` and
   do not pretend the pool is large.
 
-## One usable route
+## One vendor
 
-If probe says the machine is not heterogeneous and the user did not name an
-agent or model, do not write a plan. Do the work in this session and say that
-only one route was usable.
+One agent can still carry several models: Claude Code runs Opus, Sonnet, and
+Haiku, and any of Claude Code, Codex, Pi, or pichan runs Ollama models. When
+probe and the model lists leave a single vendor and the user named none,
+partition units still go to workers on that vendor's models. A check does not:
+do the race or the review in this session and say that no second vendor was
+usable.
+
+## A named model on several agents
+
+An Ollama tag runs on Claude Code, Codex, Pi, and pichan. Use the agent the
+user named ("코덱스로 딥시크", "pichan에서"). Otherwise pick per unit:
+
+| Unit | Agent | Why |
+|---|---|---|
+| Writes files | Codex, then Claude Code | Codex's sandbox confines writes to `--cwd`; Claude Code keeps edits in its working directories. Pi and pichan can write anywhere. |
+| Read-only, no shell | Claude Code, then Pi | Both can switch tools off (`tools_enforced: true`). |
+| Asked for pichan's workflow | pichan | Its workflow tool comes with `--allow-shell`. |
+
+The vendor is the model's maker on every agent, so a race of one tag on two
+agents is one vendor and is rejected.
 
 ## Races
 

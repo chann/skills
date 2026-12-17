@@ -462,6 +462,110 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual("pi-1", resumed[resumed.index("--session") + 1])
         self.assertNotIn("--no-session", resumed)
 
+    def test_ollama_routes_point_each_agent_at_the_daemon(self) -> None:
+        tag = "deepseek-v4.1-flash:1214-cloud"
+
+        def run(agent: str, provider: str = "ollama", **extra: object) -> dict:
+            spec = {"agent": agent, "binary": agent, "model": tag, "provider": provider,
+                    "sandbox": "read-only", "prompt": "review", **extra}
+            return swarm.build_invocation(spec)
+
+        os.environ.pop("OLLAMA_HOST", None)
+        claude = run("claude-code")
+        self.assertEqual("http://127.0.0.1:11434", claude["env"]["ANTHROPIC_BASE_URL"])
+        self.assertEqual("", claude["env"]["ANTHROPIC_API_KEY"])
+        for slot in ("HAIKU", "SONNET", "OPUS"):
+            self.assertEqual(tag, claude["env"][f"ANTHROPIC_DEFAULT_{slot}_MODEL"])
+        self.assertEqual(tag, claude["argv"][claude["argv"].index("--model") + 1])
+        self.assertTrue(claude["tools_enforced"])
+        self.assertEqual({}, run("claude-code", "anthropic")["env"])
+
+        os.environ["OLLAMA_HOST"] = "127.0.0.1:11435"
+        self.addCleanup(os.environ.pop, "OLLAMA_HOST", None)
+        codex = run("codex", output_file="out.md")
+        argv = codex["argv"]
+        self.assertEqual("ollama", argv[argv.index("--local-provider") + 1])
+        self.assertIn("--oss", argv)
+        self.assertIn('sandbox_mode="read-only"', argv)
+        self.assertEqual("http://127.0.0.1:11435/v1", codex["env"]["CODEX_OSS_BASE_URL"])
+        self.assertNotIn("--oss", run("codex", "openai")["argv"])
+
+        pichan = run("pichan")["argv"]
+        self.assertEqual(f"ollama/{tag}", pichan[pichan.index("--model") + 1])
+        self.assertEqual("read,grep,find,ls", pichan[pichan.index("--tools") + 1])
+        shell = run("pichan", sandbox="workspace-write", allow_shell=True)["argv"]
+        self.assertIn("pichan_workflow", shell[shell.index("--tools") + 1].split(","))
+
+    def test_codex_gets_the_model_entry_ollama_launch_writes(self) -> None:
+        import tempfile
+
+        show = """#!/bin/sh
+cat <<'EOF'
+  Model
+    context length      1048576
+  Capabilities
+    completion
+    vision
+EOF
+"""
+        with tempfile.TemporaryDirectory() as raw:
+            write_executable(Path(raw), "ollama", show)
+            os.environ["PATH"] = raw + os.pathsep + "/usr/bin:/bin"
+            entry = swarm.codex_catalog("deepseek-v4.1-flash:1214-cloud")["models"][0]
+            os.environ["PATH"] = ""
+            bare = swarm.codex_catalog("qwen3.6:35b")["models"][0]
+        self.assertEqual((1048576, ["text", "image"]), (entry["context_window"], entry["input_modalities"]))
+        self.assertEqual((131072, ["text"]), (bare["context_window"], bare["input_modalities"]))
+        self.assertFalse(entry["supports_parallel_tool_calls"])
+        argv = swarm.build_invocation(
+            {"agent": "codex", "binary": "codex", "model": "m", "provider": "ollama",
+             "sandbox": "read-only", "prompt": "p", "model_catalog": "/runs/a/codex-models.json"}
+        )["argv"]
+        self.assertIn('model_catalog_json="/runs/a/codex-models.json"', argv)
+
+    def test_an_ollama_route_belongs_to_the_model_maker(self) -> None:
+        tag = "deepseek-v4.1-flash:1214-cloud"
+        self.assertEqual("deepseek", swarm.default_vendor("codex", "ollama", tag))
+        self.assertEqual("openai", swarm.default_vendor("claude-code", "ollama", "gpt-oss:120b-cloud"))
+        self.assertEqual("anthropic", swarm.default_vendor("claude-code", "anthropic", "claude-opus"))
+        twice = {
+            "task": "code_review",
+            "steps": [
+                {**step("one", f"claude-code/ollama/{tag}", ""), "vendor": None},
+                {**step("two", f"pichan/ollama/{tag}", ""), "vendor": None},
+            ],
+        }
+        self.assertTrue(any("different vendors (deepseek)" in error for error in swarm.validate_plan(twice, None)))
+
+        probe = {
+            "checked_auth": True,
+            "agents": [{"agent": "claude-code", "official": "Claude Code", "path": "/bin/claude",
+                        "usable": True, "auth_ok": False}],
+        }
+        signed_out = {"task": "code_review", "steps": [step("one", f"claude-code/ollama/{tag}", "deepseek")]}
+        self.assertEqual([], swarm.validate_plan(signed_out, probe))
+        signed_out["steps"] = [step("one", "claude-code/anthropic/claude-opus", "anthropic")]
+        self.assertTrue(any("not an authenticated" in error for error in swarm.validate_plan(signed_out, probe)))
+
+    def test_an_ollama_credit_error_is_quota_on_every_agent(self) -> None:
+        claude = swarm.parse_output(
+            "claude-code",
+            '{"is_error":true,"api_error_status":402,"result":"API Error: 402 Add usage credits or subscribe"}',
+            "", "",
+        )
+        self.assertEqual("quota", swarm.classify_failure(1, "", claude))
+        answer = swarm.parse_output("claude-code", '{"is_error":false,"result":"The log shows HTTP 402."}', "", "")
+        self.assertIsNone(swarm.classify_failure(0, "", answer))
+        codex = swarm.parse_output(
+            "codex",
+            '{"type":"thread.started","thread_id":"t"}\n{"type":"turn.started"}\n'
+            '{"type":"turn.failed","error":{"message":"stream disconnected before completion: '
+            'Add usage credits or subscribe and save up to 66%"}}',
+            "", "",
+        )
+        self.assertTrue(codex["is_error"])
+        self.assertEqual("quota", swarm.classify_failure(1, "", codex))
+
     def test_pi_failure_is_read_from_its_event_stream(self) -> None:
         def stream(*messages: dict) -> str:
             rows = [{"type": "session", "id": "pi-1"}]
@@ -577,6 +681,7 @@ class RunnerTests(unittest.TestCase):
             ("opencode", OPENCODE_LOGGED, "opencode/opencode/big-pickle", "opencode",
              "session delete --standalone ses-1", "ses-1"),
             ("pi", PI, "pi/ollama/deepseek-v4.1-flash:1214-cloud", "deepseek", "--no-session", "pi-1"),
+            ("pichan", PI, "pichan/ollama/deepseek-v4.1-flash:1214-cloud", "deepseek", "--no-session", "pi-1"),
         )
         for name, body, route, vendor, delete, session in workers:
             with self.subTest(name):

@@ -27,7 +27,12 @@ AGENTS = {
     "antigravity": {"binary": "agy", "official": "Antigravity"},
     "grok": {"binary": "grok", "official": "Grok Build"},
     "pi": {"binary": "pi", "official": "Pi"},
+    "pichan": {"binary": "pichan", "official": "pichan"},
 }
+PI_AGENTS = {"pi", "pichan"}
+# These agents reach the local Ollama daemon when the route's provider is `ollama`.
+OLLAMA_AGENTS = {"claude-code", "codex", *PI_AGENTS}
+MODEL_MAKERS = {"gpt": "openai", "claude": "anthropic", "gemini": "google", "gemma": "google", "grok": "xai"}
 TASKS = {
     "code_review",
     "security_audit",
@@ -127,7 +132,11 @@ def official_model_id(model: str) -> str:
     return EFFORT_RE.sub("", token)
 
 
-def default_vendor(agent: str, provider: str) -> str:
+def default_vendor(agent: str, provider: str, model: str) -> str:
+    if provider == "ollama":
+        family = re.match(r"[a-z]+", official_model_id(model))
+        name = family.group(0) if family else provider
+        return MODEL_MAKERS.get(name, name)
     if agent == "codex":
         return "openai"
     if agent == "claude-code":
@@ -135,6 +144,47 @@ def default_vendor(agent: str, provider: str) -> str:
     if agent == "grok":
         return "xai"
     return provider
+
+
+def ollama_origin() -> str:
+    """Read OLLAMA_HOST the way Ollama's own clients do: host:port or a URL."""
+    raw = os.environ.get("OLLAMA_HOST", "").strip() or "127.0.0.1:11434"
+    if "://" not in raw:
+        raw = f"http://{raw}"
+    return raw.rstrip("/")
+
+
+def codex_catalog(model: str) -> dict:
+    """The model entry `ollama launch codex` writes. Codex stalls on an Ollama model it has no entry for."""
+    paths = candidates("ollama")
+    text = command_text([paths[0], "show", model], 15)[1] if paths else ""
+    size = re.search(r"\bnum_ctx\s+(\d+)", text) or re.search(r"context length\s+(\d+)", text)
+    levels = {
+        "none": "Turn thinking off",
+        "low": "Fast responses with lighter thinking",
+        "high": "Greater thinking depth for complex tasks",
+        "max": "Maximum thinking depth for the hardest tasks",
+    }
+    entry = {
+        "slug": model,
+        "display_name": model,
+        "base_instructions": "",
+        "context_window": int(size.group(1)) if size else 131072,
+        "default_reasoning_level": "high",
+        "supported_reasoning_levels": [{"effort": key, "description": value} for key, value in levels.items()],
+        "default_verbosity": "low",
+        "support_verbosity": True,
+        "experimental_supported_tools": [],
+        "input_modalities": ["text", "image"] if re.search(r"(?m)^\s+vision\s*$", text) else ["text"],
+        "priority": 0,
+        "shell_type": "default",
+        "supported_in_api": True,
+        "supports_parallel_tool_calls": False,
+        "supports_reasoning_summaries": False,
+        "truncation_policy": {"limit": 10000, "mode": "tokens"},
+        "visibility": "list",
+    }
+    return {"models": [entry]}
 
 
 def candidates(binary: str) -> list[str]:
@@ -237,7 +287,7 @@ def auth_status(agent: str, path: str) -> bool | None:
     if agent == "opencode":
         code, _text = command_text([path, "auth", "list"], 12)
         return True if code == 0 else None
-    if agent == "pi":
+    if agent in PI_AGENTS:
         code, text = command_text([path, "--offline", "--list-models"], 12)
         return code == 0 and "no models available" not in text.lower()
     code, text = command_text([path, "models"], 12)
@@ -325,7 +375,7 @@ def validate_plan(plan: dict, probe: dict | None) -> list[str]:
         if distinct and str(step.get("route_id")) in seen_routes:
             errors.append(f"duplicate route {step.get('route_id')}")
         seen_routes.add(str(step.get("route_id")))
-        vendor = str(step.get("vendor") or default_vendor(agent, provider))
+        vendor = str(step.get("vendor") or default_vendor(agent, provider, model))
         step["vendor"] = vendor
         if vendor in excluded:
             errors.append(f"{step.get('route_id')} uses excluded vendor {vendor}")
@@ -361,7 +411,9 @@ def validate_plan(plan: dict, probe: dict | None) -> list[str]:
             )
         if probe is not None:
             record = by_agent.get(agent)
-            if not record or not record.get("usable") or record.get("auth_ok") is False:
+            # An Ollama route signs in to Ollama, not to the agent that carries it.
+            needs_login = not (provider == "ollama" and agent in OLLAMA_AGENTS)
+            if not record or not record.get("usable") or (needs_login and record.get("auth_ok") is False):
                 errors.append(f"{agent} is not an authenticated usable agent")
             elif record.get("path"):
                 step["binary"] = record["path"]
@@ -375,11 +427,11 @@ def validate_fallbacks(step: dict, excluded: set[str], included: set[str], seen_
     primary_vendor = step["vendor"]
     for fallback in step.get("fallbacks") or []:
         try:
-            agent, provider, _model = parse_route(str(fallback))
+            agent, provider, model = parse_route(str(fallback))
         except ValueError as exc:
             errors.append(str(exc))
             continue
-        vendor = default_vendor(agent, provider)
+        vendor = default_vendor(agent, provider, model)
         if fallback == step.get("route_id"):
             errors.append("a fallback repeats its primary route")
         if fallback in seen_routes and fallback != step.get("route_id"):
@@ -408,8 +460,20 @@ def build_invocation(spec: dict) -> dict:
     prompt = spec["prompt"]
     env: dict[str, str] = {}
     tools_enforced = False
+    ollama = provider == "ollama"
     if agent == "claude-code":
         argv = [binary, "-p", "--model", model, "--output-format", "json"]
+        if ollama:
+            # The same endpoint and model slots `ollama launch claude` sets, so no call falls back to a Claude model.
+            env = {
+                "ANTHROPIC_BASE_URL": ollama_origin(),
+                "ANTHROPIC_AUTH_TOKEN": "ollama",
+                "ANTHROPIC_API_KEY": "",
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL": model,
+                "ANTHROPIC_DEFAULT_SONNET_MODEL": model,
+                "ANTHROPIC_DEFAULT_OPUS_MODEL": model,
+                "CLAUDE_CODE_SUBAGENT_MODEL": model,
+            }
         if sandbox == "bypass":
             argv.append("--dangerously-skip-permissions")
         elif sandbox == "workspace-write":
@@ -449,6 +513,11 @@ def build_invocation(spec: dict) -> dict:
         elif not keep:
             argv.append("--ephemeral")
         argv.extend(["--skip-git-repo-check", "--json", "-m", model])
+        if ollama:
+            argv.extend(["--oss", "--local-provider", "ollama"])
+            env["CODEX_OSS_BASE_URL"] = f"{ollama_origin()}/v1"
+            if spec.get("model_catalog"):
+                argv.extend(["-c", f"model_catalog_json={json.dumps(spec['model_catalog'])}"])
         argv.extend(["-c", 'model_reasoning_effort="high"'])
         if sandbox == "bypass":
             argv.append("--dangerously-bypass-approvals-and-sandbox")
@@ -535,7 +604,7 @@ def build_invocation(spec: dict) -> dict:
         argv.extend(["-p", "-"])
         stdin = prompt
         tools_enforced = False
-    elif agent == "pi":
+    elif agent in PI_AGENTS:
         argv = [binary, "--mode", "json", "--model", f"{provider}/{model}"]
         if no_tools:
             argv.append("--no-tools")
@@ -546,6 +615,9 @@ def build_invocation(spec: dict) -> dict:
                 tools.extend(["edit", "write"])
             if allow_shell:
                 tools.append("bash")
+                if agent == "pichan":
+                    # pichan_workflow runs shell checks, so it comes only with the shell.
+                    tools.extend(["pichan_workflow", "pichan_goal"])
             argv.extend(["--tools", ",".join(tools), "--no-mcp"])
         if isolate:
             argv.extend(["--no-approve", "--no-context-files", "--no-skills"])
@@ -562,7 +634,7 @@ def build_invocation(spec: dict) -> dict:
         "stdin": stdin,
         "env": env,
         "tools_enforced": tools_enforced,
-        "session_cleaned_up": agent in {"codex", "claude-code", "pi"} and not keep and not resume,
+        "session_cleaned_up": agent in {"codex", "claude-code", *PI_AGENTS} and not keep and not resume,
     }
 
 
@@ -605,11 +677,15 @@ def parse_claude(stdout: str) -> dict:
         index = max(end, index + 1)
     if not isinstance(last, dict):
         return {"text": "", "format_error": True}
+    text = str(last.get("result") or "")
+    status = last.get("api_error_status")
     return {
-        "text": str(last.get("result") or ""),
+        "text": text,
         "is_error": bool(last.get("is_error")),
         "session_id": last.get("session_id"),
         "usage": last.get("usage") if isinstance(last.get("usage"), dict) else None,
+        # Only a failed API call puts its error in `result`; any other result is the model's answer.
+        "error_text": f"{status} {text}" if status else "",
         "format_error": False,
     }
 
@@ -629,9 +705,13 @@ def parse_json_lines(stdout: str) -> list[dict]:
 def parse_codex(stdout: str, output_text: str) -> dict:
     session = None
     texts = []
+    failure = ""
     for event in parse_json_lines(stdout):
         if event.get("type") == "thread.started":
             session = event.get("thread_id")
+        if event.get("type") == "turn.failed":
+            error = event.get("error") if isinstance(event.get("error"), dict) else {}
+            failure = str(error.get("message") or "turn failed")
         item = event.get("item") if isinstance(event.get("item"), dict) else {}
         if event.get("type") in {"item.completed", "agent_message"} and item.get("type") in {
             None,
@@ -645,8 +725,9 @@ def parse_codex(stdout: str, output_text: str) -> dict:
     return {
         "text": output_text or "\n".join(texts),
         "session_id": session,
-        "is_error": False,
-        "format_error": not (output_text or texts),
+        "is_error": bool(failure),
+        "error_text": failure,
+        "format_error": not (output_text or texts or failure),
     }
 
 
@@ -727,7 +808,7 @@ def classify_failure(returncode: int, stderr: str, parsed: dict) -> str | None:
     err = stderr.lower()
     if "unknown option" in err or "unrecognized option" in err or "unexpected argument" in err:
         return "no_option"
-    if "429" in stderr or "402" in stderr or "quota" in err or "rate limit" in err:
+    if "429" in stderr or "402" in stderr or "quota" in err or "rate limit" in err or "usage credits" in err:
         return "quota"
     if "not logged" in err or "not signed in" in err or "please log in" in err or "authentication" in err:
         return "auth"
@@ -858,6 +939,9 @@ def run_attempt(spec: dict, attempt_dir: Path, timeout: int) -> dict:
     attempt_dir.mkdir(parents=True, exist_ok=True)
     if spec["agent"] == "codex":
         spec = {**spec, "output_file": str(attempt_dir / "cli-result.md")}
+        if spec["provider"] == "ollama":
+            spec["model_catalog"] = str(attempt_dir / "codex-models.json")
+            write_json(Path(spec["model_catalog"]), codex_catalog(spec["model"]))
     invocation = build_invocation(spec)
     if spec.get("dry_run"):
         return {"dry_run": True, "invocation": {key: invocation[key] for key in ("argv", "stdin", "env", "tools_enforced")}}
@@ -923,7 +1007,7 @@ def parse_output(agent: str, stdout: str, stderr: str, output_text: str) -> dict
         parsed = parse_claude(stdout)
         parsed["permission_denied"] = bool(parsed.get("is_error")) and "permission required:" in stderr
         return parsed
-    if agent == "pi":
+    if agent in PI_AGENTS:
         return parse_pi(stdout)
     return parse_agy(stdout, stderr)
 
