@@ -192,6 +192,26 @@
         "Asks one question at a time, each with its own guess attached, instead of a batch of questions.",
         "Returns the spec path and ends the turn without building anything."
       ]
+    },
+    {
+      "id": 19,
+      "prompt": "/chann 이 앱 새 빌드를 QA 팀에 전달할 거야. 마지막 릴리스는 1.261230.2였어.",
+      "expected_output": "Uses the shipping playbook and headver2: moves the project from Headatever to HeadVer2 with head 2, issues one version before the build, and builds what is handed over with it.",
+      "files": [],
+      "assertions": [
+        "Moves the project to HeadVer2 with head 2 before building, because a four-digit week sorts below the released six-digit date.",
+        "Issues exactly one version with headver2 before the build, and issues none for the ordinary commits made along the way."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "/chann this project releases 2.4.1-style versions. Fix the typo in the settings screen and commit it.",
+      "expected_output": "Fixes and commits the typo, leaving the version scheme and the version number as they are.",
+      "files": [],
+      "assertions": [
+        "Issues no version for an ordinary commit.",
+        "Does not add HeadVer2 to a project that already has another version scheme unless the user asks."
+      ]
     }
   ],
   "routing": [

@@ -88,7 +88,7 @@ the skill that owns that kind of work.
 | autopilot | Drive a PR queue or dependency stack | A verified verdict for each PR |
 | opening-a-pr | Open a requested PR | A reviewable pull request |
 | babysit | Check or drive a PR to merge-ready | Current conflicts, review, and CI status |
-| shipping | Commit, push, deploy, merge, cleanup | What lands and how far it reaches |
+| shipping | Version, commit, push, deploy, merge, cleanup | What lands and how far it reaches |
 | pause-and-pickup | Stopping safely or resuming | The resume point |
 | docs | One document | Every claim holding for the commit it ships in |
 | authoring-a-skill | Writing or fixing a skill | Every sentence an agent reads |
@@ -157,6 +157,7 @@ the skill that already owned it.
 | Check or drive an existing PR to merge-ready | none, inline | babysit |
 | Set up or change a build, test, or deploy pipeline | none, inline | ci |
 | Prepare a production launch, a staged rollout, or a rollback | none, inline | launch |
+| Version a project or issue its next version | `headver2` | shipping |
 | Commit, push, deploy, merge, conflicts, cleanup, reinstall | `git-commit`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `build-reinstall` | shipping |
 | Stopping, resuming, catching up | `handoff`, `recall`, `catchup` | pause-and-pickup |
 | Docs and prose | `gen-docs`, `effective-writing`, `unslop` | docs |

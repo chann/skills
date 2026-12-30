@@ -22,6 +22,8 @@
    only through its tests. The wrong surface or `INCONCLUSIVE` is not a pass.
 6. When the design is contested, run the review playbook on the diff
    (`interrogate` when installed) before shipping.
-7. Ship with the shipping playbook.
+7. For a new app or service without a version scheme, set up HeadVer2 with
+   `headver2` when installed.
+8. Ship with the shipping playbook.
 
 **Reply:** what the user can now do, the data shape and the choices that mattered with their alternatives, the fan-out decision, how it was verified on the real surface, and the open decisions.

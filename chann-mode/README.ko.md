@@ -87,7 +87,7 @@ $chann captures/startup.cpuprofile에서 시작 지연 원인 찾아줘
 | autopilot | PR 대기열이나 의존 스택 운영 | 각 PR의 검증 결과 |
 | opening-a-pr | 요청받은 PR 열기 | 검토 가능한 PR |
 | babysit | PR 상태 확인 또는 머지 준비 | 충돌, 리뷰, CI 상태 |
-| shipping | 커밋, 푸시, 배포, 병합, 정리 | 무엇이 어디까지 반영되는지 |
+| shipping | 버전, 커밋, 푸시, 배포, 병합, 정리 | 무엇이 어디까지 반영되는지 |
 | pause-and-pickup | 안전하게 멈추기, 이어서 하기 | 재개 지점 |
 | docs | 문서 하나 | 반영되는 커밋 시점에 사실인 내용 |
 | authoring-a-skill | 스킬 작성과 수정 | 에이전트가 읽는 모든 문장 |
@@ -155,6 +155,7 @@ spec, api-design, ui, security, instrumentation, migration, ci, launch
 | 기존 PR 상태 확인 또는 머지 준비 | 없음, 직접 진행 | babysit |
 | 빌드, 테스트, 배포 파이프라인 구성과 변경 | 없음, 직접 진행 | ci |
 | 프로덕션 출시, 단계적 공개, 롤백 준비 | 없음, 직접 진행 | launch |
+| 프로젝트 버전 체계, 다음 버전 발급 | `headver2` | shipping |
 | 커밋, 푸시, 배포, 병합, 충돌, 정리, 재설치 | `git-commit`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `build-reinstall` | shipping |
 | 멈추기, 이어 하기, 따라잡기 | `handoff`, `recall`, `catchup` | pause-and-pickup |
 | 문서와 글 | `gen-docs`, `effective-writing`, `unslop` | docs |

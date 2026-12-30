@@ -72,6 +72,7 @@ next, when to pause, and the final reply.
 | Check or drive an existing PR to merge-ready | none, inline | babysit |
 | Set up or change a build, test, or deploy pipeline | none, inline | ci |
 | Prepare a production launch, a staged rollout, or a rollback | none, inline | launch |
+| Version a project or issue its next version | `headver2` | shipping |
 | Commit, push, deploy, merge, conflicts, cleanup, reinstall | `git-commit`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `build-reinstall` | shipping |
 | Stopping, resuming, catching up | `handoff`, `recall`, `catchup` | pause-and-pickup |
 | Docs and prose | `gen-docs`, `effective-writing`, `unslop` | docs |
@@ -245,7 +246,7 @@ step when installed.
 - **babysit**: check, triage, or drive an existing pull request to merge-ready.
 - **ci**: the gates a change passes before it lands.
 - **launch**: staged exposure to users with a written way back.
-- **shipping**: commit, push, deploy, merge, and clean up at the reach asked for.
+- **shipping**: version, commit, push, deploy, merge, and clean up at the reach asked for.
 - **pause-and-pickup**: stopping safely, or resuming from a prior trail.
 - **docs**: one document whose every claim holds for the commit it ships in.
 - **authoring-a-skill**: writing or fixing a skill, or turning lessons into structure.
