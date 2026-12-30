@@ -89,7 +89,7 @@ Every plugin shares the same layout:
 - **`tests/`** — unittest/pytest suite: per-plugin package tests plus parser, renderer, CLI, interaction-contract, and diff-viewer fixture tests.
 - **`docs/`** — design and planning notes under `docs/superpowers/`.
 - **`AGENTS.md`** and **`CLAUDE.md`** — repository instructions: the skill contract, website sync rules, and deploy configuration.
-- **`VERSION`** — release stamp in `head.yymmdd.patch` form.
+- **`VERSION`** and **`.headver2`** — release stamp in `{head}.{yearweek}.{patch}` form and the state it is issued from.
 - **`.snyk`** — SAST policy that excludes the intentionally vulnerable `samples/**`; `interrogate/.snyk` does the same for the plugin.
 
 ## Data flow
@@ -414,7 +414,8 @@ skills/
 ├── docs/                                 # design / planning notes
 ├── AGENTS.md
 ├── CLAUDE.md
-├── VERSION                               # head.yymmdd.patch
+├── VERSION                               # {head}.{yearweek}.{patch}
+├── .headver2                             # head, time zone, last issued version
 ├── LICENSE                               # MIT
 ├── README.md
 ├── README.ko.md
@@ -452,4 +453,4 @@ skills/
 - **Sample vulnerabilities live outside the plugins.** Demo fixtures sit in repo-root `samples/` and are excluded via `.snyk`, so a published plugin neither ships exploitable code nor trips SAST scanners.
 - **Self-contained stdlib Python.** Helper scripts, including the `diff-summary` and `plan-summary` collectors, the `swarm` runner, and parser/renderers, import only the Python 3.10+ standard library, so there is no dependency install step.
 - **Bounded autonomy for `long-task`.** Auto-continuation is gated on a per-directory `.agent/state.md` flag and a runaway cap (`LONG_TASK_MAX_STOP_CONTINUES`, default 500), so a runaway loop is contained and easy to pause.
-- **Date-stamped versioning.** `VERSION` uses the `head.yymmdd.patch` scheme. Plugins carry their own semver: a renamed or consolidated plugin takes the next major version, a brand-new plugin starts at `0.1.0`, and a reference-only edit is a patch bump.
+- **Week-stamped versioning.** `VERSION` uses `{head}.{yearweek}.{patch}` (HeadVer2): `yearweek` is the ISO year and week in Asia/Seoul, `patch` restarts at 0 in each new week, and `head` is raised in `.headver2`. To issue a release version, run `sh headver2/skills/headver2/scripts/headver2.sh bump` at the repository root, write the printed version to `VERSION`, and commit `VERSION` and `.headver2` together. Plugins carry their own semver: a renamed or consolidated plugin takes the next major version, a brand-new plugin starts at `0.1.0`, and a reference-only edit is a patch bump.
