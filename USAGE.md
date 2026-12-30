@@ -1,6 +1,6 @@
 # skills — Usage
 
-This repository exposes 32 canonical workflows and 36 installable Codex selectors across 20 workflow plugins. The 36 selectors are the 32 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
+This repository exposes 33 canonical workflows and 37 installable Codex selectors across 21 workflow plugins. The 37 selectors are the 33 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
 
 Korean requests work with the same invocation rules as English.
 “리드미 갱신해줘” selects `gen-docs`. “빌드해서 내 컴퓨터에 다시 깔아줘”
@@ -30,7 +30,7 @@ install into the current project.
 npx skills add -y -g chann/skills --skill gen-docs
 ```
 
-Use `--skill <name>` with the actual skill name. The 36 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `bug-hunt`, `gen-docs`, `unslop`, `effective-writing`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
+Use `--skill <name>` with the actual skill name. The 37 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `bug-hunt`, `gen-docs`, `unslop`, `effective-writing`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `headver2`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
 
 Every skill works when installed alone. The four aliases are the one exception: each runs the installed `git-commit` with a fixed mode and refuses when `git-commit` is missing.
 
@@ -54,6 +54,7 @@ Every skill works when installed alone. The four aliases are the one exception: 
 | A page that wakes a bot | `npx skills add chann/skills --skill make-bot-ui` |
 | Reusable design rules from a visual reference | `npx skills add chann/skills --skill extract-taste` |
 | Bug hunting and research | `npx skills add chann/skills --skill bug-hunt --skill research-brief` |
+| Week-based versions | `npx skills add chann/skills --skill headver2` |
 | Skill authoring | `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions` |
 
 To inspect the available names first, run `npx skills add chann/skills -l --full-depth`.
@@ -79,7 +80,7 @@ A skill directory is `<plugin>/skills/<name>/`, the folder that holds `SKILL.md`
 
 For example, invoke the same skill with `/diff-summary --md` in Claude Code or Antigravity CLI, `$diff-summary --md` in Codex, or `/skill:diff-summary --md` in Pi.
 
-For the deepest per-skill detail, see each plugin's own README: [chann-mode](chann-mode/README.md), [understand](understand/README.md), [research-brief](research-brief/README.md), [recall](recall/README.md), [diff-summary](diff-summary/README.md), [plan-summary](plan-summary/README.md), [review-me](review-me/README.md), [swarm](swarm/README.md), [bug-hunt](bug-hunt/README.md), [doc-skill](doc-skill/README.md), [unslop](unslop/README.md), [no-comments](no-comments/README.md), [make-bot-ui](make-bot-ui/README.md), [build-reinstall](build-reinstall/README.md), [interrogate](interrogate/README.md), [git-skill](git-skill/README.md), [long-task](long-task/README.md), [handoff](handoff/README.md), and [skill-forge](skill-forge/README.md).
+For the deepest per-skill detail, see each plugin's own README: [chann-mode](chann-mode/README.md), [understand](understand/README.md), [research-brief](research-brief/README.md), [recall](recall/README.md), [diff-summary](diff-summary/README.md), [plan-summary](plan-summary/README.md), [review-me](review-me/README.md), [swarm](swarm/README.md), [bug-hunt](bug-hunt/README.md), [doc-skill](doc-skill/README.md), [unslop](unslop/README.md), [no-comments](no-comments/README.md), [make-bot-ui](make-bot-ui/README.md), [build-reinstall](build-reinstall/README.md), [interrogate](interrogate/README.md), [git-skill](git-skill/README.md), [headver2](headver2/README.md), [long-task](long-task/README.md), [handoff](handoff/README.md), and [skill-forge](skill-forge/README.md).
 
 ## Quick start
 
@@ -103,6 +104,7 @@ For the deepest per-skill detail, see each plugin's own README: [chann-mode](cha
 > /git-merge dev                           # merge this branch into dev
 > /git-cleanup                             # remove finished worktrees and merged branches
 > /git-resolve-conflicts                   # finish a conflicted merge or rebase
+> /headver2 add HeadVer2 to this app       # {head}.{yearweek}.{patch} versions
 > /gen-docs                                # generate/update project docs
 > /handoff frontend main...feature-api     # hand off backend API changes to client work
 > /handoff backend HEAD~5..HEAD            # hand off recent backend/server work
@@ -166,6 +168,7 @@ command reference below.
 | Merge | `/git-merge` | `$git-merge` |
 | Conflict resolution | `/git-resolve-conflicts` | `$git-resolve-conflicts` |
 | Worktree and branch cleanup | `/git-cleanup` | `$git-cleanup` |
+| Week-based versions | `/headver2` | `$headver2` |
 | Subagents and other coding agents | `/swarm` | `$swarm` |
 | Autonomous long task | `/long-task` | `$long-task` |
 | Handoff | `/handoff` | `$handoff` |
@@ -535,6 +538,14 @@ unrelated worktree files.
 
 **Cleanup.** `git-cleanup` removes a linked worktree only when it is not the main or current worktree, not locked, has an empty `git status --short`, and its non-protected branch tip is reachable from a protected branch. It then deletes merged branches with `git branch -d`, shows one plan for both, and leaves any refused item in place with the reason. Never `--force`, never `-D`.
 
+### headver2
+
+| Command | Action |
+|---|---|
+| `/headver2 [request]` | Add HeadVer2 (`{head}.{yearweek}.{patch}`) to a project, move it over from another scheme, issue the next version, or explain one |
+
+Codex invokes the same workflow as `$headver2 [request]`. `patch` restarts at 0 every ISO week and only a person raises `head`, in `.headver2`. The packaged `scripts/headver2.sh` is copied into the project: `bump` issues a version, `current` prints the last one, and `next` previews the coming one. A new version must sort above every released one, so a project on `{head}.{yymmdd}.{patch}` takes the last head plus 1. A library whose users depend on SemVer ranges is refused.
+
 ### long-task
 
 | Command | Action |
@@ -601,6 +612,7 @@ python3 skill-forge/skills/skill-audit/scripts/audit_skills.py --format markdown
 | `.plan-summaries/` | `plan-summary` | Korean + English Markdown sources, plus bilingual self-contained HTML unless `--md`; gitignored |
 | `.diffs/` | `diff-viewer` | HTML diff reports; gitignored |
 | `.handoffs/` | `handoff` | Markdown handoff documents |
+| `.headver2` | `headver2` | Head, time zone, and last issued version; commit it with the project |
 | `.agent/` | `long-task` | Working-memory and lifecycle state for a run |
 | `$XDG_CACHE_HOME/swarm/runs/<run-id>/` | `swarm` | Route rationale, each task result, and the call-tree report. Falls back to `~/.cache/swarm/runs/<run-id>/` |
 | `.work-summaries/` | `recall` | Markdown work reports, written only on request; gitignored |
@@ -699,4 +711,5 @@ commands.
 - A Git repository
 - Git 2.45+ for `diff-summary`
 - Python 3.10+ for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui`, and `prune-instructions` (standard library only — nothing to install)
+- A POSIX shell with `date` for the `headver2` script, as on macOS and Linux
 - `gh` is optional; `why` reads pull-request and issue threads through it, and a `recall` brief uses it for PR state

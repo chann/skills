@@ -44,6 +44,7 @@ PLUGIN_READMES = [
         "build-reinstall",
         "interrogate",
         "git-skill",
+        "headver2",
         "long-task",
         "handoff",
         "skill-forge",

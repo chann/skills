@@ -2,9 +2,9 @@
 
 [🇰🇷 Korean](README.ko.md)
 
-32 practical agent workflows and 36 installable Codex selectors, packaged across 20 plugins.
+33 practical agent workflows and 37 installable Codex selectors, packaged across 21 plugins.
 
-30 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
+31 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
 selector for `chann`, `review-me`, `gcr`, `gcpr`, `gcprm`, or `gcprd`.
 Each accepts Korean arguments, for example `$review-me 이 설계를 질문 하나씩 검토해줘`.
 
@@ -68,6 +68,7 @@ Eight stages, one row per workflow. Each name links to its plugin README.
 | ship | **[git-merge](git-skill/README.md)** | Merge the current branch into `main`, `dev`, or another local branch, then delete the source with `git branch -d` unless it is protected |
 | ship | **[git-resolve-conflicts](git-skill/README.md)** | Finish a stopped merge, rebase, cherry-pick, or revert without aborting it |
 | ship | **[git-cleanup](git-skill/README.md)** | Remove finished worktrees and delete local branches already merged into a protected branch |
+| ship | **[headver2](headver2/README.md)** | Version a project as `{head}.{yearweek}.{patch}`, where `patch` restarts every ISO week: add it, move over from another scheme, and issue versions |
 | delegate | **[swarm](swarm/README.md)** | Fan a job out to subagents or other installed coding agents and return one report with the route rationale and a call tree |
 | delegate | **[long-task](long-task/README.md)** | Run a multi-milestone project autonomously with parallel worktree subagents and milestone reviews |
 | delegate | **[handoff](handoff/README.md)** | Write a frontend, backend, or session handoff that separates proven state from unproven |
@@ -122,6 +123,7 @@ exception and need `git-commit` beside them.
 - Evidence-bound writing: `npx skills add chann/skills --skill effective-writing`
 - Comment cleanup: `npx skills add chann/skills --skill no-comments`
 - A page that wakes a bot: `npx skills add chann/skills --skill make-bot-ui`
+- Week-based versions: `npx skills add chann/skills --skill headver2`
 - Design rules from a screenshot or site: `npx skills add chann/skills --skill extract-taste`
 - Skill authoring: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
@@ -279,6 +281,12 @@ and counted. The review reports; it never applies fixes.
 
 `/gcr`, `/gcpr`, `/gcprm`, `/gcprd` and their `$` forms are explicit-only aliases of the
 four checkpoint modes. They need `git-commit` installed and refuse without it.
+
+### headver2 → [details](headver2/README.md)
+
+| Claude Code | Codex | Action |
+| --- | --- | --- |
+| `/headver2 [request]` | `$headver2 [request]` | Add HeadVer2 to a project, move it over, issue the next version, or explain one |
 
 ### long-task → [details](long-task/README.md)
 

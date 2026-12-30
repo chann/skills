@@ -39,6 +39,7 @@ export type SkillId =
   | "git-merge"
   | "git-resolve-conflicts"
   | "git-cleanup"
+  | "headver2"
   | "swarm"
   | "long-task"
   | "handoff"
@@ -285,6 +286,15 @@ export const skillDefinitions = [
     claudeSelector: "/git-cleanup",
     codexSelector: "$git-cleanup",
     tags: ["git", "branch", "worktree", "cleanup"],
+  },
+  {
+    id: "headver2",
+    title: "HeadVer2",
+    category: "ship",
+    packageDir: "headver2",
+    claudeSelector: "/headver2",
+    codexSelector: "$headver2",
+    tags: ["version", "versioning", "release", "build number", "iso week", "headver"],
   },
   {
     id: "swarm",

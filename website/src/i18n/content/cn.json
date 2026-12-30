@@ -458,6 +458,12 @@
       "result": "已删除的工作树和分支及其已合并的依据，以及保留的内容和原因。不会使用--force和-D",
       "example": "$git-cleanup"
     },
+    "headver2": {
+      "summary": "按 {head}.{yearweek}.{patch} 为项目编版本号，patch 在每个 ISO 周从 0 重新开始。",
+      "whenToUse": "项目需要引入 HeadVer2、从其他版本方案迁移，或已有 .headver2 文件并需要发布下一个版本号时。",
+      "result": "版本脚本和 .headver2 已接入构建的项目，或一个新发布的版本号",
+      "example": "$headver2 给这个应用接入 HeadVer2"
+    },
     "swarm": {
       "summary": "把工作分给子代理，或交给其他编码智能体和模型，再把结果汇总成一份报告。",
       "whenToUse": "想用子代理并行处理、需要其他模型再确认一遍，或想分摊额度时。若要让候选方案竞争并只留一个，请用arena",

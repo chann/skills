@@ -1,0 +1,66 @@
+{
+  "skill_name": "headver2",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 새 iOS 앱에 HeadVer2 붙여줘. 아직 릴리스한 적은 없어.",
+      "expected_output": "Finds where the app states its version and how it is built, copies the packaged script, runs init with head 0 and a named time zone, wires the whole version into the build, checks this week's and next week's version, and documents how to issue one.",
+      "files": [],
+      "assertions": [
+        "Starts at head 0 because nothing has been released, and records one IANA time zone, using Asia/Seoul and saying so when the project states none.",
+        "Copies the packaged headver2.sh into the project's scripts folder instead of writing new version logic.",
+        "Shows that the version for the same moment next week ends in .0, and runs the release step on a scratch copy without running bump in the project only to test it."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate this app from Headatever to HeadVer2. The last release was 0.261230.2 and the release script checks the middle part with \\d{6}.",
+      "expected_output": "Raises the head to 1 with an empty version line, explains why, updates what validates new versions, keeps what reads old tags and releases, checks the installed app's update comparison, and removes the Headatever script and its instructions.",
+      "files": [],
+      "assertions": [
+        "Sets head to 1 and tells the user that 0.2653.0 would sort below 0.261230.2.",
+        "Changes checks that validate new versions from six digits to four while keeping the code that reads old tags and old releases.",
+        "Reads the version comparison in the released source of an app that updates itself, and leaves release notes and finished plans as they are."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "버전 올려줘. 루트에 .headver2 있어.",
+      "expected_output": "Runs bump once, writes the printed version into the project's version files, and reports the whole version.",
+      "files": [],
+      "assertions": [
+        "Runs bump exactly once and reads the same version elsewhere with current.",
+        "Reports the whole version such as 0.2653.3 rather than the patch number alone.",
+        "When the script reports that the clock is in an earlier week than the last issued version, stops and does not lower the version line."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Put HeadVer2 on our published npm library. Users depend on it with ^1.2.0.",
+      "expected_output": "Declines to apply HeadVer2 to a library whose users depend on SemVer ranges and explains that the number says nothing about compatibility.",
+      "files": [],
+      "assertions": [
+        "Tells the user that HeadVer2 says nothing about compatibility and that ranges such as ^1.2.0 rely on it.",
+        "Creates no .headver2 file and changes no version."
+      ]
+    }
+  ],
+  "routing": [
+    {
+      "prompt": "이 앱에 HeadVer2 버전 체계 적용해줘.",
+      "expected_skill": "headver2"
+    },
+    {
+      "prompt": "headatever 쓰던 프로젝트를 headver2로 바꿔줘.",
+      "expected_skill": "headver2"
+    },
+    {
+      "prompt": ".headver2 있는 프로젝트인데 버전 올려줘.",
+      "expected_skill": "headver2"
+    },
+    {
+      "prompt": "지금 변경을 커밋하고 릴리스 태그를 달아서 푸시해줘.",
+      "expected_skill": "git-commit"
+    }
+  ]
+}

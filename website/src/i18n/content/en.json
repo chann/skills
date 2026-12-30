@@ -458,6 +458,12 @@
       "result": "Each worktree removed and branch deleted with the proof it was merged, plus what was kept and why. --force and -D are never used",
       "example": "$git-cleanup"
     },
+    "headver2": {
+      "summary": "Versions a project as {head}.{yearweek}.{patch}, where patch restarts at 0 every ISO week.",
+      "whenToUse": "When a project needs HeadVer2, moves to it from another scheme, or has a .headver2 file and needs its next version.",
+      "result": "The version script and .headver2 wired into the build, or a newly issued version",
+      "example": "$headver2 add HeadVer2 to this app"
+    },
     "swarm": {
       "summary": "Fans work out to subagents or hands it to another coding agent or model, then returns one report.",
       "whenToUse": "When you want parallel work through subagents, a second opinion from another model, or the load spread across quota. To race candidates for one winner, use arena",

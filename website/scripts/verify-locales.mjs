@@ -61,8 +61,8 @@ const { skillDefinitions, filterSkills } = await import(
 );
 const canonicalIds = skillDefinitions.map(({ id }) => id);
 
-if (canonicalIds.length !== 32 || new Set(canonicalIds).size !== 32) {
-  throw new Error(`Expected 32 unique canonical skill IDs, found ${canonicalIds.length}.`);
+if (canonicalIds.length !== 33 || new Set(canonicalIds).size !== 33) {
+  throw new Error(`Expected 33 unique canonical skill IDs, found ${canonicalIds.length}.`);
 }
 
 const localizedContent = Object.fromEntries(
@@ -99,7 +99,7 @@ for (const locale of requiredLocales) {
   const localizedIds = Object.keys(content.skills ?? {});
   const missing = canonicalIds.filter((id) => !localizedIds.includes(id));
   const extra = localizedIds.filter((id) => !canonicalIds.includes(id));
-  if (localizedIds.length !== 32 || missing.length || extra.length) {
+  if (localizedIds.length !== 33 || missing.length || extra.length) {
     throw new Error(
       `${locale}: skill IDs differ (missing: ${missing.join(", ") || "none"}; extra: ${extra.join(", ") || "none"}).`,
     );

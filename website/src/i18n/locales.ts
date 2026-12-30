@@ -51,7 +51,7 @@ export const supportedSectionHashes = new Set([
 ]);
 
 export function localeHref(locale: Locale, hash: string): string {
-  const shareable = supportedSectionHashes.has(hash) || /^#skill-[a-z-]+$/.test(hash);
+  const shareable = supportedSectionHashes.has(hash) || /^#skill-[a-z0-9-]+$/.test(hash);
   return `${localeRegistry[locale].path}${shareable ? hash : ""}`;
 }
 

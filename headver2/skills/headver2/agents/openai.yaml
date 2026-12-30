@@ -1,0 +1,4 @@
+interface:
+  display_name: "HeadVer2"
+  short_description: "Add HeadVer2 versions to a project and issue the next one"
+  default_prompt: "Use $headver2 to add HeadVer2 versioning to this project, or to issue its next version."

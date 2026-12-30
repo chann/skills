@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-소프트웨어 엔지니어링을 위한 32개의 실용적인 에이전트 워크플로와 36개의 설치 가능한 Codex selector를 20개 플러그인으로 제공합니다.
+소프트웨어 엔지니어링을 위한 33개의 실용적인 에이전트 워크플로와 37개의 설치 가능한 Codex selector를 21개 플러그인으로 제공합니다.
 
-30개 스킬은 “리드미 갱신해줘”처럼 한국어로 요청하면 됩니다. `chann`, `review-me`,
+31개 스킬은 “리드미 갱신해줘”처럼 한국어로 요청하면 됩니다. `chann`, `review-me`,
 `gcr`, `gcpr`, `gcprm`, `gcprd`는 명령 이름 뒤에 한국어 요청을 붙여 사용합니다.
 예를 들어 Codex에서는 `$review-me 이 설계를 질문 하나씩 검토해줘`라고 입력합니다.
 
@@ -67,6 +67,7 @@ $chann this endpoint got slow, find out why and fix it
 | ship | **[git-merge](git-skill/README.ko.md)** | 현재 브랜치를 `main`, `dev`, 다른 로컬 브랜치에 머지하고, 보호 브랜치가 아니면 `git branch -d`로 원본을 삭제 |
 | ship | **[git-resolve-conflicts](git-skill/README.ko.md)** | 충돌로 멈춘 머지, 리베이스, 체리픽, 되돌리기를 중단하지 않고 끝냄 |
 | ship | **[git-cleanup](git-skill/README.ko.md)** | 끝난 워크트리를 지우고, 보호 브랜치에 이미 머지된 로컬 브랜치를 삭제 |
+| ship | **[headver2](headver2/README.ko.md)** | 프로젝트 버전을 `{head}.{yearweek}.{patch}`로 매기고 `patch`는 ISO 주마다 다시 시작. 적용, 다른 체계에서 이전, 버전 발급 |
 | delegate | **[swarm](swarm/README.ko.md)** | 작업을 서브에이전트나 설치된 다른 코딩 에이전트에게 나눠 맡기고, 고른 이유와 호출 트리를 하나의 보고서로 정리 |
 | delegate | **[long-task](long-task/README.ko.md)** | 여러 마일스톤에 걸친 프로젝트를 병렬 worktree 서브에이전트와 마일스톤별 리뷰로 자율 진행 |
 | delegate | **[handoff](handoff/README.ko.md)** | 프론트엔드·백엔드·세션 인수인계 문서를 작성하고, 확인한 상태와 확인하지 못한 상태를 나눠 적음 |
@@ -120,6 +121,7 @@ Build를 쓰려면 명령의 `claude-code codex`를 아래 표의 해당 에이�
 - 근거에 맞는 글쓰기: `npx skills add chann/skills --skill effective-writing`
 - 주석 정리: `npx skills add chann/skills --skill no-comments`
 - 봇을 깨우는 페이지: `npx skills add chann/skills --skill make-bot-ui`
+- 주 단위 버전: `npx skills add chann/skills --skill headver2`
 - 참고 화면에서 디자인 규칙 추출: `npx skills add chann/skills --skill extract-taste`
 - 스킬 작성: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
@@ -278,6 +280,12 @@ Pi에서는 `/skill:diff-summary --md`처럼 `/skill:이름`을 사용합니다.
 `/gcr`, `/gcpr`, `/gcprm`, `/gcprd`와 각각의 `$` 형태는 네 체크포인트 모드의 별칭이며
 직접 호출할 때만 실행됩니다. `git-commit`이 설치되어 있어야 하고, 없으면
 실행을 거부합니다.
+
+### headver2 → [상세](headver2/README.ko.md)
+
+| Claude Code | Codex | 동작 |
+| --- | --- | --- |
+| `/headver2 [요청]` | `$headver2 [요청]` | 프로젝트에 HeadVer2를 적용하거나, 옮겨 오거나, 다음 버전을 발급하거나, 버전을 설명 |
 
 ### long-task → [상세](long-task/README.ko.md)
 

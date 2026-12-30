@@ -1,0 +1,5 @@
+{
+  "name": "headver2",
+  "description": "Version a project as {head}.{yearweek}.{patch}, where patch restarts at 0 every ISO week: add the version script, move a project over from another scheme, and issue versions.",
+  "version": "0.1.0"
+}
