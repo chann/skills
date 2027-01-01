@@ -9,6 +9,13 @@ reference if there is nothing to inspect. Keep reference
 identifiers and raw assets out of the canvas. Check the rendered canvas using
 the applicable steps below.
 
+For a dashboard, an admin panel, or another screen of metrics, charts, tables,
+and statuses, follow `dashboard-design` when installed. Otherwise write down the
+question the screen answers and the source, unit, and period of each value
+before any markup. Leave out a value without a source, put the answer first, and
+keep color for the main action and for status. For a redesign, compare the
+rendered page before and after and explain every value that was lost or added.
+
 1. Read what the project already has before adding anything: its design
    tokens, components, spacing and type scales, and its own checks. Build from
    those. A new color, size, or component needs a reason the existing ones

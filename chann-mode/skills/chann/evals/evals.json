@@ -190,7 +190,8 @@
       "assertions": [
         "Chooses the spec playbook and states its one-sentence read of the ask with what it leaves open.",
         "Asks one question at a time, each with its own guess attached, instead of a batch of questions.",
-        "Returns the spec path and ends the turn without building anything."
+        "Returns the spec path and ends the turn without building anything.",
+        "Loads dashboard-design before the first question and asks which question the screen answers and where its data comes from."
       ]
     },
     {
@@ -211,6 +212,27 @@
       "assertions": [
         "Issues no version for an ordinary commit.",
         "Does not add HeadVer2 to a project that already has another version scheme unless the user asks."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "/chann 주문 수랑 결제 실패율, 최근 실패한 결제 목록을 운영팀이 한 페이지에서 볼 수 있게 해줘.",
+      "expected_output": "Recognizes a screen of metrics and a table although the request never says dashboard, loads dashboard-design before any markup, and builds the page with a source for every value.",
+      "files": [],
+      "assertions": [
+        "Loads dashboard-design before writing markup although the request never says dashboard.",
+        "Lists the source, unit, and period of the order count and the failure rate before building.",
+        "Keeps the chosen playbook's verification steps, including a real-browser check, next to the checks of dashboard-design."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "/chann 설정 페이지에 알림 끄기 스위치 하나만 추가해줘.",
+      "expected_output": "Adds the one switch with the components the page already uses, without the dashboard workflow.",
+      "files": [],
+      "assertions": [
+        "Does not load dashboard-design for a single control on an existing page.",
+        "Reuses the switch, label, and save behavior that the settings page already has."
       ]
     }
   ],

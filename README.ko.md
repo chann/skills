@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-소프트웨어 엔지니어링을 위한 33개의 실용적인 에이전트 워크플로와 37개의 설치 가능한 Codex selector를 21개 플러그인으로 제공합니다.
+소프트웨어 엔지니어링을 위한 34개의 실용적인 에이전트 워크플로와 38개의 설치 가능한 Codex selector를 22개 플러그인으로 제공합니다.
 
-31개 스킬은 “리드미 갱신해줘”처럼 한국어로 요청하면 됩니다. `chann`, `review-me`,
+32개 스킬은 “리드미 갱신해줘”처럼 한국어로 요청하면 됩니다. `chann`, `review-me`,
 `gcr`, `gcpr`, `gcprm`, `gcprd`는 명령 이름 뒤에 한국어 요청을 붙여 사용합니다.
 예를 들어 Codex에서는 `$review-me 이 설계를 질문 하나씩 검토해줘`라고 입력합니다.
 
@@ -54,6 +54,7 @@ $chann this endpoint got slow, find out why and fix it
 | design | **[review-me](review-me/README.ko.md)** | 계획과 설계의 결정을 한 번에 하나씩 끝까지 검토. 직접 호출할 때만 실행 |
 | design | **[arena](swarm/README.ko.md)** | 하나의 산출물에 여러 시안을 경쟁시키고, 다른 벤더의 심사자가 점수를 매기면 가장 좋은 시안에 나머지의 장점을 옮겨 붙임 |
 | design | **[extract-taste](extract-taste/README.ko.md)** | 참고 화면에서 디자인 규칙과 CSS 토큰을 뽑아 다른 화면에도 쓸 수 있는 HTML 캔버스로 정리 |
+| design | **[dashboard-design](dashboard-design/README.ko.md)** | 지표, 차트, 표, 상태를 모은 화면을 답이 먼저 보이게 만들거나 고치고, 모든 값의 출처를 확인 |
 | build | **[bug-hunt](bug-hunt/README.ko.md)** | 버그를 재현하고 가설을 반증하며 원인을 좁힌 뒤, 먼저 실패한 검사로 수정을 고정 |
 | build | **[gen-docs](doc-skill/README.ko.md)** | README, 한국어 README, 아키텍처, 사용법 문서를 기존 문체를 유지하며 생성하거나 갱신 |
 | build | **[unslop](unslop/README.ko.md)** | AI가 쓴 한국어·영어 글을 뜻은 그대로 두고 사람이 쓴 것처럼 고쳐 씀 |
@@ -123,6 +124,7 @@ Build를 쓰려면 명령의 `claude-code codex`를 아래 표의 해당 에이�
 - 봇을 깨우는 페이지: `npx skills add chann/skills --skill make-bot-ui`
 - 주 단위 버전: `npx skills add chann/skills --skill headver2`
 - 참고 화면에서 디자인 규칙 추출: `npx skills add chann/skills --skill extract-taste`
+- 대시보드와 관리자 화면: `npx skills add chann/skills --skill dashboard-design`
 - 스킬 작성: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
 설치 가능한 이름을 먼저 보려면 `npx skills add chann/skills -l --full-depth`를 실행하세요.
@@ -233,6 +235,14 @@ Pi에서는 `/skill:diff-summary --md`처럼 `/skill:이름`을 사용합니다.
 | Claude Code | Codex | 동작 |
 |---|---|---|
 | `/extract-taste [참고 자료 또는 요청]` | `$extract-taste [참고 자료 또는 요청]` | 재사용할 디자인 캔버스를 `taste/`에 저장 |
+
+### dashboard-design → [상세](dashboard-design/README.ko.md)
+
+| Claude Code | Codex | 동작 |
+| --- | --- | --- |
+| `/dashboard-design [요청]` | `$dashboard-design [요청]` | 지표, 차트, 표, 상태를 모은 화면을 만들거나, 값을 빠뜨리거나 지어내지 않고 다시 디자인 |
+
+“관리자 페이지 만들어줘” 같은 요청에도 자동으로 실행되고, `chann`도 같은 작업에서 이 스킬을 불러옵니다.
 
 ### make-bot-ui → [상세](make-bot-ui/README.ko.md)
 

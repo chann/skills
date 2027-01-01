@@ -647,12 +647,12 @@ class RootDocsTests(unittest.TestCase):
                     self.assertIn(mode, text)
 
     def test_published_skill_count_matches_packaged_skills(self) -> None:
-        self.assertEqual(37, len(list(ROOT.glob("*/skills/*/SKILL.md"))))
+        self.assertEqual(38, len(list(ROOT.glob("*/skills/*/SKILL.md"))))
         expected_counts = {
-            ROOT / "README.md": "33 practical agent workflows and 37 installable Codex selectors",
-            ROOT / "README.ko.md": "33개의 실용적인 에이전트 워크플로와 37개의 설치 가능한 Codex selector",
-            ROOT / "USAGE.md": "33 canonical workflows and 37 installable Codex selectors",
-            ROOT / "ARCHITECTURE.md": "expose 33 canonical workflows through 37 installable Codex selectors",
+            ROOT / "README.md": "34 practical agent workflows and 38 installable Codex selectors",
+            ROOT / "README.ko.md": "34개의 실용적인 에이전트 워크플로와 38개의 설치 가능한 Codex selector",
+            ROOT / "USAGE.md": "34 canonical workflows and 38 installable Codex selectors",
+            ROOT / "ARCHITECTURE.md": "expose 34 canonical workflows through 38 installable Codex selectors",
         }
         for path, phrase in expected_counts.items():
             with self.subTest(path=path.relative_to(ROOT)):

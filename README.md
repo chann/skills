@@ -2,9 +2,9 @@
 
 [🇰🇷 Korean](README.ko.md)
 
-33 practical agent workflows and 37 installable Codex selectors, packaged across 21 plugins.
+34 practical agent workflows and 38 installable Codex selectors, packaged across 22 plugins.
 
-31 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
+32 skills accept natural Korean requests such as “리드미 갱신해줘”. Use an explicit
 selector for `chann`, `review-me`, `gcr`, `gcpr`, `gcprm`, or `gcprd`.
 Each accepts Korean arguments, for example `$review-me 이 설계를 질문 하나씩 검토해줘`.
 
@@ -55,6 +55,7 @@ Eight stages, one row per workflow. Each name links to its plugin README.
 | design | **[review-me](review-me/README.md)** | Review a plan or design one decision at a time until nothing is left unresolved; explicit-only |
 | design | **[arena](swarm/README.md)** | Race several attempts at one artifact, have a judge from another vendor score them, and graft the best parts onto one base |
 | design | **[extract-taste](extract-taste/README.md)** | Extract reusable design rules and CSS tokens from visual references into a standalone HTML canvas |
+| design | **[dashboard-design](dashboard-design/README.md)** | Build or redesign a screen of metrics, charts, tables, and statuses so the answer comes first and every value traces to a source |
 | build | **[bug-hunt](bug-hunt/README.md)** | Diagnose a broken behavior by reproducing it, falsifying hypotheses in a ledger, and pinning the fix with a check that fails first |
 | build | **[gen-docs](doc-skill/README.md)** | Generate or update README, Korean README, architecture, and usage docs while preserving existing prose |
 | build | **[unslop](unslop/README.md)** | Rewrite AI-written Korean or English text so it reads like a person wrote it, without changing its meaning |
@@ -125,6 +126,7 @@ exception and need `git-commit` beside them.
 - A page that wakes a bot: `npx skills add chann/skills --skill make-bot-ui`
 - Week-based versions: `npx skills add chann/skills --skill headver2`
 - Design rules from a screenshot or site: `npx skills add chann/skills --skill extract-taste`
+- Dashboards and admin screens: `npx skills add chann/skills --skill dashboard-design`
 - Skill authoring: `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions`
 
 To inspect the available names first, run `npx skills add chann/skills -l --full-depth`.
@@ -235,6 +237,14 @@ The reviewer prompt reports. Accepted deletions are applied afterwards. A reject
 | Claude Code | Codex | Action |
 |---|---|---|
 | `/extract-taste [reference or request]` | `$extract-taste [reference or request]` | Save a reusable design canvas under `taste/` |
+
+### dashboard-design → [details](dashboard-design/README.md)
+
+| Claude Code | Codex | Action |
+| --- | --- | --- |
+| `/dashboard-design [request]` | `$dashboard-design [request]` | Build a screen of metrics, charts, tables, and statuses, or redesign one without losing or inventing a value |
+
+It also starts from plain requests such as "build an admin panel", and `chann` loads it for the same work.
 
 ### make-bot-ui → [details](make-bot-ui/README.md)
 

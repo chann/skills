@@ -26,6 +26,7 @@ export type SkillId =
   | "review-me"
   | "arena"
   | "extract-taste"
+  | "dashboard-design"
   | "bug-hunt"
   | "gen-docs"
   | "unslop"
@@ -168,6 +169,15 @@ export const skillDefinitions = [
     claudeSelector: "/extract-taste",
     codexSelector: "$extract-taste",
     tags: ["design", "visual style", "design tokens", "screenshot", "canvas", "디자인 취향"],
+  },
+  {
+    id: "dashboard-design",
+    title: "Dashboard Design",
+    category: "design",
+    packageDir: "dashboard-design",
+    claudeSelector: "/dashboard-design",
+    codexSelector: "$dashboard-design",
+    tags: ["dashboard", "admin panel", "ui", "metrics", "charts", "design tokens", "대시보드", "백오피스"],
   },
   {
     id: "bug-hunt",

@@ -65,7 +65,7 @@ class ChannModeSkillPackageTests(unittest.TestCase):
             (PACKAGE / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
         self.assertEqual("chann-mode", metadata["name"])
-        self.assertEqual("0.8.0", metadata["version"])
+        self.assertEqual("0.9.0", metadata["version"])
         self.assertIn("playbooks", metadata["description"])
 
     def test_skill_is_explicit_only_on_both_selectors(self) -> None:
@@ -196,7 +196,7 @@ class ChannModeSkillPackageTests(unittest.TestCase):
                 self.assertGreaterEqual(len(item["assertions"]), 2)
         joined = json.dumps(evals, ensure_ascii=False)
         for gate in ("bug-hunt", "interrogate", "worker.md", "worktree", "blocked",
-                     "security playbook", "hold-the-quality-bar", "spec playbook", "headver2"):
+                     "security playbook", "hold-the-quality-bar", "spec playbook", "headver2", "dashboard-design"):
             with self.subTest(gate=gate):
                 self.assertIn(gate, joined)
 
@@ -204,9 +204,10 @@ class ChannModeSkillPackageTests(unittest.TestCase):
         # Fails until the sibling revamp branches that add these skills are merged.
         packaged = {path.parent.name for path in ROOT.glob("*/skills/*/SKILL.md")}
         routed = {name for names, _ in routing_rows() for name in names}
-        self.assertEqual(32, len(routed))
+        self.assertEqual(33, len(routed))
         self.assertIn((["extract-taste"], "ui"), routing_rows())
         self.assertIn((["headver2"], "shipping"), routing_rows())
+        self.assertIn((["dashboard-design"], "ui"), routing_rows())
         self.assertTrue({"no-comments", "make-bot-ui"} <= routed)
         for names, playbook in routing_rows():
             if playbook == "review":

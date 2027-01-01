@@ -135,6 +135,7 @@ the skill that already owned it.
 | New or changed behavior | none, inline | feature |
 | Design an API, a module boundary, or a public interface | none, inline | api-design |
 | Build or change an interface a person operates | none, inline | ui |
+| Build or restyle a dashboard, admin panel, or any screen of metrics, charts, tables, and statuses | `dashboard-design` | ui |
 | Extract reusable design rules from a visual reference | `extract-taste` | ui |
 | Match an authorized visual baseline across a migration | none, inline | visual-parity |
 | Structure changes, behavior does not | none, inline | refactoring |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dashboard Design"
+  short_description: "Build or redesign a data screen whose every value has a real source"
+  default_prompt: "Use $dashboard-design to build or redesign this dashboard without losing or inventing any value."

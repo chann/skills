@@ -380,6 +380,12 @@
       "result": "A standalone HTML file under taste/ with CSS tokens, design rules, visual examples, and an original application",
       "example": "$extract-taste extract the visual style of this screenshot"
     },
+    "dashboard-design": {
+      "summary": "Builds or redesigns a screen of metrics, charts, tables, and statuses. Every value traces to a source, and a comparison lists anything lost or invented.",
+      "whenToUse": "When you want an admin panel, a monitoring page, or several metrics on one screen, or an existing dashboard made clearer",
+      "result": "A working screen in the project's own stack, the source of each key value, what changed or was removed, and the width, theme, and contrast checks",
+      "example": "$dashboard-design redesign this admin page and keep all of its data"
+    },
     "bug-hunt": {
       "summary": "Reproduce first, falsify hypotheses in a ledger, and pin the fix with a check that failed first.",
       "whenToUse": "When a bug's cause is not obvious, a test fails intermittently, or something suddenly got slower",

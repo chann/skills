@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 const websiteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repositoryRoot = path.resolve(websiteRoot, "..");
 const catalogPath = path.join(websiteRoot, "src", "data", "skills.ts");
-const expectedWorkflowCount = 33;
-const expectedSelectorCount = 37;
+const expectedWorkflowCount = 34;
+const expectedSelectorCount = 38;
 const requiredPlanSummaryIds = ["plan-summary"];
 
 async function exists(target) {

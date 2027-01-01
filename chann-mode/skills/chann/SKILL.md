@@ -50,6 +50,7 @@ next, when to pause, and the final reply.
 | New or changed behavior | none, inline | feature |
 | Design an API, a module boundary, or a public interface | none, inline | api-design |
 | Build or change an interface a person operates | none, inline | ui |
+| Build or restyle a dashboard, admin panel, or any screen of metrics, charts, tables, and statuses | `dashboard-design` | ui |
 | Extract reusable design rules from a visual reference | `extract-taste` | ui |
 | Match an authorized visual baseline across a migration | none, inline | visual-parity |
 | Structure changes, behavior does not | none, inline | refactoring |
@@ -77,6 +78,12 @@ next, when to pause, and the final reply.
 | Stopping, resuming, catching up | `handoff`, `recall`, `catchup` | pause-and-pickup |
 | Docs and prose | `gen-docs`, `effective-writing`, `unslop` | docs |
 | Writing or fixing a skill, capturing lessons | `skill-forge`, `skill-audit`, `reflect` | authoring-a-skill |
+
+Load `dashboard-design` in whichever playbook you chose as soon as the work is
+likely to put several metrics, charts, tables, or statuses on one screen, even
+when nobody says dashboard. Load it before the first question in spec, the
+first unit in plan, and the first markup everywhere else. One control or one
+form on an existing page does not need it.
 
 Use the project or host tools for the surface being verified. A project
 screenshot harness or host browser driver can prove UI behavior, and a real

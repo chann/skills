@@ -36,6 +36,7 @@ PLUGIN_READMES = [
         "plan-summary",
         "review-me",
         "swarm",
+        "dashboard-design",
         "bug-hunt",
         "doc-skill",
         "unslop",

@@ -1,6 +1,6 @@
 # skills — Usage
 
-This repository exposes 33 canonical workflows and 37 installable Codex selectors across 21 workflow plugins. The 37 selectors are the 33 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
+This repository exposes 34 canonical workflows and 38 installable Codex selectors across 22 workflow plugins. The 38 selectors are the 34 workflows plus the four aliases `gcr`, `gcpr`, `gcprm`, and `gcprd`.
 
 Korean requests work with the same invocation rules as English.
 “리드미 갱신해줘” selects `gen-docs`. “빌드해서 내 컴퓨터에 다시 깔아줘”
@@ -30,7 +30,7 @@ install into the current project.
 npx skills add -y -g chann/skills --skill gen-docs
 ```
 
-Use `--skill <name>` with the actual skill name. The 37 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `bug-hunt`, `gen-docs`, `unslop`, `effective-writing`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `headver2`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
+Use `--skill <name>` with the actual skill name. The 38 names are `chann`, `how`, `why`, `research-brief`, `recall`, `catchup`, `diff-summary`, `diff-viewer`, `plan-summary`, `review-me`, `arena`, `extract-taste`, `dashboard-design`, `bug-hunt`, `gen-docs`, `unslop`, `effective-writing`, `no-comments`, `make-bot-ui`, `build-reinstall`, `interrogate`, `blast-radius`, `git-commit`, `gcr`, `gcpr`, `gcprm`, `gcprd`, `git-merge`, `git-resolve-conflicts`, `git-cleanup`, `headver2`, `swarm`, `long-task`, `handoff`, `skill-forge`, `skill-audit`, `reflect`, and `prune-instructions`. Plugin directories such as `git-skill` and `understand` are not names; pass the skill inside them.
 
 Every skill works when installed alone. The four aliases are the one exception: each runs the installed `git-commit` with a fixed mode and refuses when `git-commit` is missing.
 
@@ -53,6 +53,7 @@ Every skill works when installed alone. The four aliases are the one exception: 
 | Comment cleanup | `npx skills add chann/skills --skill no-comments` |
 | A page that wakes a bot | `npx skills add chann/skills --skill make-bot-ui` |
 | Reusable design rules from a visual reference | `npx skills add chann/skills --skill extract-taste` |
+| Dashboards and admin screens | `npx skills add chann/skills --skill dashboard-design` |
 | Bug hunting and research | `npx skills add chann/skills --skill bug-hunt --skill research-brief` |
 | Week-based versions | `npx skills add chann/skills --skill headver2` |
 | Skill authoring | `npx skills add chann/skills --skill skill-forge --skill skill-audit --skill reflect --skill prune-instructions` |
@@ -80,7 +81,7 @@ A skill directory is `<plugin>/skills/<name>/`, the folder that holds `SKILL.md`
 
 For example, invoke the same skill with `/diff-summary --md` in Claude Code or Antigravity CLI, `$diff-summary --md` in Codex, or `/skill:diff-summary --md` in Pi.
 
-For the deepest per-skill detail, see each plugin's own README: [chann-mode](chann-mode/README.md), [understand](understand/README.md), [research-brief](research-brief/README.md), [recall](recall/README.md), [diff-summary](diff-summary/README.md), [plan-summary](plan-summary/README.md), [review-me](review-me/README.md), [swarm](swarm/README.md), [bug-hunt](bug-hunt/README.md), [doc-skill](doc-skill/README.md), [unslop](unslop/README.md), [no-comments](no-comments/README.md), [make-bot-ui](make-bot-ui/README.md), [build-reinstall](build-reinstall/README.md), [interrogate](interrogate/README.md), [git-skill](git-skill/README.md), [headver2](headver2/README.md), [long-task](long-task/README.md), [handoff](handoff/README.md), and [skill-forge](skill-forge/README.md).
+For the deepest per-skill detail, see each plugin's own README: [chann-mode](chann-mode/README.md), [understand](understand/README.md), [research-brief](research-brief/README.md), [recall](recall/README.md), [diff-summary](diff-summary/README.md), [plan-summary](plan-summary/README.md), [review-me](review-me/README.md), [swarm](swarm/README.md), [dashboard-design](dashboard-design/README.md), [bug-hunt](bug-hunt/README.md), [doc-skill](doc-skill/README.md), [unslop](unslop/README.md), [no-comments](no-comments/README.md), [make-bot-ui](make-bot-ui/README.md), [build-reinstall](build-reinstall/README.md), [interrogate](interrogate/README.md), [git-skill](git-skill/README.md), [headver2](headver2/README.md), [long-task](long-task/README.md), [handoff](handoff/README.md), and [skill-forge](skill-forge/README.md).
 
 ## Quick start
 
@@ -157,6 +158,7 @@ command reference below.
 | Narration-comment cleanup | `/no-comments` | `$no-comments` |
 | Bot UI over a webhook | `/make-bot-ui` | `$make-bot-ui` |
 | Design canvas from a visual reference | `/extract-taste` | `$extract-taste` |
+| Dashboard or admin screen | `/dashboard-design` | `$dashboard-design` |
 | Build and reinstall | `/build-reinstall` | `$build-reinstall` |
 | Adversarial code review | `/interrogate` | `$interrogate` |
 | Change blast radius | `/blast-radius` | `$blast-radius` |
@@ -438,6 +440,14 @@ HTML canvas under `taste/<style-name>/index.html` with CSS tokens, design rules,
 working examples, and an original application. The canvas opens offline and
 omits identifying reference details. See the [package README](extract-taste/README.md).
 
+### dashboard-design
+
+| Command | Action |
+|---|---|
+| `/dashboard-design [request]` | Build a screen of metrics, charts, tables, and statuses, or redesign one from code, HTML, or a screenshot |
+
+Codex invokes the same workflow as `$dashboard-design [request]`. It also starts from a plain request such as “관리자 페이지 만들어줘”, even when nobody says dashboard, and `chann` loads it for the same work. The skill lists the content and the source of each value before any markup, and a metric without a source stays off the screen. The product's design system decides the look; without one, `assets/dashboard.css` supplies light and dark tokens. For a redesign, `scripts/compare_content.py before.html after.html` lists words, numbers, links, field names, and test ids that were lost or added. See the [package README](dashboard-design/README.md).
+
 ### make-bot-ui
 
 | Command | Action |
@@ -710,6 +720,6 @@ commands.
 - An agent platform that supports skills (Claude Code, Codex, Antigravity CLI, Grok Build, Pi, Gemini CLI, GitHub Copilot CLI, OpenCode, …)
 - A Git repository
 - Git 2.45+ for `diff-summary`
-- Python 3.10+ for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui`, and `prune-instructions` (standard library only — nothing to install)
+- Python 3.10+ for `interrogate`, `diff-summary`, `diff-viewer`, `plan-summary`, `git-commit rewrite`, `swarm`, `long-task`, `skill-audit`, `make-bot-ui`, `dashboard-design`, and `prune-instructions` (standard library only — nothing to install)
 - A POSIX shell with `date` for the `headver2` script, as on macOS and Linux
 - `gh` is optional; `why` reads pull-request and issue threads through it, and a `recall` brief uses it for PR state
